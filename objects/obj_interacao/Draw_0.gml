@@ -5,8 +5,11 @@ var x_text = x;
 var y_text = y + offset_y;
 
 // parte digitada
-draw_set_color(c_lime);
-draw_text(x_text, y_text, string_copy(palavra, 1, indice_char));
+if (ativo && indice_char > 0)
+{
+    draw_set_color(c_lime);
+    draw_text(x_text, y_text, string_copy(palavra, 1, indice_char));
+}
 
 // parte restante
 draw_set_color(c_white);

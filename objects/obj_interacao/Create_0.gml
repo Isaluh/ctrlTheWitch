@@ -20,5 +20,6 @@ palavra = palavras_comida[i];
 offset_y = -32;        // altura do texto acima do objeto
 
 // ===== LOCAL =====
-//item_x = 0
-//item_y = 0
+area_aprox = 16;
+item_x = x;
+item_y = y - area_aprox;
