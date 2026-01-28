@@ -1,43 +1,41 @@
-if (alvo_item != noone && instance_exists(alvo_item))
+if (array_length(alvos_lista) > 0)
 {
-    var local_item = alvo_item; // salva referência segura
+    var alvo_atual = alvos_lista[0];
 
-    // Pega a instância do controller
-    var ctrl = instance_find(obj_path_controller, 0);
-    if (!instance_exists(ctrl)) exit;
-    if (!variable_instance_exists(ctrl, "grid")) exit;
-
-    var grid = ctrl.grid;
-
-    // Cria path se necessário
-    if (path == -1)
+    if (instance_exists(alvo_atual))
     {
-        path = path_add();
-        var alvo_x = local_item.item_x;
-        var alvo_y = local_item.item_y;
+        var dist = point_distance(x, y, alvo_atual.item_x, alvo_atual.item_y);
 
-        var ok = mp_grid_path(grid, path, x, y, alvo_x, alvo_y, true);
-        if (ok) path_start(path, velocidade, path_action_stop, false);
+        if (dist > alvo_atual.area_aprox)
+        {
+            mp_potential_step(
+                alvo_atual.item_x,
+                alvo_atual.item_y,
+                velocidade,
+                false
+            );
+        }
         else
         {
-            path_delete(path);
-            path = -1;
-            alvo_item = noone;
+            // Chegou no alvo, remove da lista
+            array_delete(alvos_lista, 0, 1);
         }
     }
-
-    // Checa aproximação
-    if (point_distance(x, y, local_item.item_x, local_item.item_y) <= 16)
+    else
     {
-        path_end();
-        path_delete(path);
-        path = -1;
-
-        if (instance_exists(local_item))
-        {
-            with (local_item) instance_destroy();
-        }
-
-        alvo_item = noone;
+        // Se o alvo não existir mais, remove da lista para evitar travar
+        array_delete(alvos_lista, 0, 1);
     }
 }
+else
+{
+    speed = 0; 
+}
+
+function adicionar_alvo(novo_alvo)
+{
+    array_push(alvos_lista, novo_alvo);
+}
+
+
+

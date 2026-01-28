@@ -56,14 +56,26 @@ if (tecla != "")
             completo = true;
             ativo = false;
 
-            // ação final (temporária)
-            show_debug_message("COMPLETO: " + palavra);
+            // Remove da lista de palavras em uso
+            var idx = global.array_index_of(global.palavras_em_uso, palavra);
+			if (idx != -1)
+			{
+			    global.palavras_em_uso = global.array_remove(global.palavras_em_uso, idx);
+			}
+
+			// pegar nova palavra
+			palavra = global.pegar_palavra();
+            indice_char = 0;
+            ativo = false;
         }
     }
     else
     {
-        // erro de digitação
-        show_debug_message("ERRO");
+        // adicionar a lista de palavras erradas
+        if (!array_contains(global.palavras_erradas, palavra))
+        {
+            array_push(global.palavras_erradas, palavra);
+        }
     }
 
     // limpa a tecla
