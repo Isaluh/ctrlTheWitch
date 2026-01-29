@@ -60,3 +60,25 @@ global.array_remove = function(arr, idx)
         if (i != idx) array_push(new_arr, arr[i]);
     return new_arr;
 };
+
+enum TIPO_INTERACAO{
+	ITEM,
+	NPC
+}
+
+enum TIPO_ITEM {
+    POCAO,
+    FEITICO,
+    VARINHA,
+    AMULETO
+}
+
+enum TIPO_NPC{
+	ARANHA,
+	FANTASMA
+}
+
+
+global.inventario = ds_list_create();
+global.inventario_aberto = false;
+global.slot_selecionado = 0;

@@ -1,0 +1,12 @@
+event_inherited();
+
+item_data = {
+    id: TIPO_ITEM.FEITICO,
+    sprite: spr_feitico,
+	minigame_tipo: "FEITICO",
+	tipo: TIPO_INTERACAO.ITEM,
+	palavras: {
+        variam: true,
+        fixa: ""
+    }
+};

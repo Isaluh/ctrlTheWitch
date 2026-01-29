@@ -18,7 +18,12 @@ if (array_length(alvos_lista) > 0)
         else
         {
             // Chegou no alvo, remove da lista
-            array_delete(alvos_lista, 0, 1);
+			if (ds_list_find_index(global.inventario, alvo_atual.item_data) == -1)
+			{
+				ds_list_add(global.inventario, alvo_atual.item_data);
+			}
+
+			array_delete(alvos_lista, 0, 1);
         }
     }
     else
