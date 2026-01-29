@@ -1,5 +1,3 @@
-show_debug_message("obj_game create")
-
 // Lista completa de palavras
 global.palavras_disponiveis = [
     "queijo",

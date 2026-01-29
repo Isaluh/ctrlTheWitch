@@ -1,21 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"obj_sopabola",
+  "%Name":"obj_parada",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_sopabola",
+  "name":"obj_parada",
   "overriddenProperties":[],
   "parent":{
     "name":"objects",
     "path":"folders/objects.yy",
   },
-  "parentObjectId":{
-    "name":"obj_interacao",
-    "path":"objects/obj_interacao/obj_interacao.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -34,9 +30,9 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_sopabola",
-    "path":"sprites/spr_sopabola/spr_sopabola.yy",
+    "name":"spr_parada",
+    "path":"sprites/spr_parada/spr_parada.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }
