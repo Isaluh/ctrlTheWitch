@@ -5,6 +5,9 @@ indice_char = 0;       // qual letra o jogador está digitando
 ativo = false;         // se este objeto está sendo digitado
 completo = false;   // se a palavra já foi concluída
 
+palavra_ativa = ""
+palavras_validas = ds_list_create();
+
 // valores normais
 mana_base = 10;          // quanto paga normalmente
 tempo_base = 300;        // paciência base (frames)

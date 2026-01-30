@@ -1,117 +1,136 @@
-/// Step Event de obj_interacao
+// ===== STEP EVENT - DIGITAÇÃO DE PALAVRAS =====
 
-// --- captura a tecla digitada ---
+// Pega a última tecla pressionada
 var tecla = keyboard_lastchar;
 if (tecla == "") exit; // nada foi digitado
 
-// --- backspace = reset ---
+// Cria a lista de palavras válidas temporária
+//var palavras_validas = ds_list_create();
+ds_list_clear(palavras_validas);
+
+// ===== BACKSPACE =====
 if (keyboard_check_pressed(vk_backspace))
 {
+    // Reseta completamente
     with (obj_interacao)
     {
         indice_char = 0;
         completo = false;
         ativo = false;
     }
-    keyboard_lastchar = "";
-    show_debug_message("RESET");
+    
+    digitado = "";            // limpa tudo que foi digitado
+    keyboard_lastchar = "";   // limpa tecla
+    ds_list_clear(palavras_validas);
+    
+    show_debug_message("RESET"); 
     exit;
 }
 
-// --- ativa uma palavra se nenhuma estiver ativa ---
-// verifica se alguém já está ativo
-var alguem_ativo = false;
-with (obj_interacao)
-{
-    if (ativo) alguem_ativo = true;
+// ===== ACUMULA TECLAS DIGITADAS =====
+if (!variable_instance_exists(id, "digitado")) {
+    digitado = ""; // inicializa
 }
 
-// --- lista de instâncias que ainda podem receber a letra digitada ---
-var palavras_validas = ds_list_create();
+digitado += tecla;          
+keyboard_lastchar = "";   
 
-with (obj_interacao)
+// ===== FILTRA PALAVRAS VÁLIDAS =====
+show_debug_message(ativo)
+if(!ativo){
+	show_debug_message("listando palavras validas")
+	for (var i = 0; i < ds_list_size(global.palavras.em_uso); i++)
+	{
+	    var palavra = global.palavras.em_uso[| i];
+
+	    // Compara o início da palavra com tudo que foi digitado
+	    if (string_copy(palavra, 1, string_length(digitado)) == digitado)
+	    {
+	        // Verifica condições extras
+	        //if (!completo && item_data.palavra.visivel && !item_data.palavra.bloqueada)
+	        //{
+	        //    ds_list_add(palavras_validas, palavra);
+	        //}
+			ds_list_add(palavras_validas, palavra);
+	    }
+	}
+}
+
+// ===== DEBUG =====
+for (var i = 0; i < ds_list_size(palavras_validas); i++)
 {
-    if (!completo && item_data.palavra.visivel && !item_data.palavra.bloqueada)
-    {
-        // pega a letra esperada de acordo com o índice
-        var letra_esperada = string_char_at(palavra_final, indice_char + 1);
+    show_debug_message(palavras_validas[| i]);
+}
 
-        // se a letra bate com a tecla digitada, ainda é válida
-        if (letra_esperada == tecla)
+
+if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
+	show_debug_message("verificando palavra")
+    var palavra_unica = palavras_validas[| 0];
+    ativo = true;
+	if(palavra_ativa == ""){
+		palavra_ativa = palavra_unica
+	}
+    //show_debug_message("definitiva");
+	//show_debug_message(palavra_ativa)
+    
+    // Sincroniza o indice_char com o tamanho que o jogador acertou até agora
+    indice_char = string_length(digitado);
+	
+	//show_debug_message(indice_char)
+	//show_debug_message(string_length(digitado))
+	//show_debug_message(indice_char <= string_length(palavra_ativa))
+    // Percorre a última tecla digitada
+    if (indice_char <= string_length(palavra_ativa))
+    {
+		//show_debug_message("entrei pra aumentar")
+		//show_debug_message(indice_char)
+        var letra_correta = string_char_at(palavra_ativa, indice_char);
+        // letra que o jogador acabou de digitar é a última de digitado
+        var ultima_letra = string_char_at(digitado, string_length(digitado));
+		
+		//show_debug_message(letra_correta)
+		//show_debug_message(ultima_letra)
+		//show_debug_message(ultima_letra == letra_correta)
+		// letra correta
+        if (ultima_letra == letra_correta)
         {
-            ds_list_add(palavras_validas, id);
+            // Palavra completa
+            if (indice_char == string_length(palavra_ativa))
+            {
+                completo = true;
+		        ativo = false;
+				digitado = ""
+				palavra_ativa = ""
+
+		        // Remove da lista de palavras em uso
+		        var idx = ds_list_find_index(global.palavras.em_uso, palavra_final);
+		        if (idx != -1)
+		            ds_list_delete(global.palavras.em_uso, idx);
+
+		        // pegar nova palavra
+		        palavra_final = scr_pegar_palavra();
+		        indice_char = 0;
+		        ativo = false;
+				show_debug_message("sim esta completo")
+				show_debug_message(completo)
+				exit;
+            }
+        }
+        else
+        {
+			// fazer a tremidinha
+			if (ds_list_find_index(global.palavras.erradas, palavra_ativa) == -1) {
+			    ds_list_add(global.palavras.erradas, palavra_ativa);
+			}
+			
+			indice_char--
+            digitado = string_copy(palavra_ativa, 1, indice_char);
+			//show_debug_message(digitado)
         }
     }
 }
 
-// --- se nenhuma palavra pode continuar, registra erro ---
-if (ds_list_size(palavras_validas) == 0)
-{
-    // Cria lista de palavras erradas se ainda não existir
-    if (!ds_exists(global.palavras.erradas, ds_type_list))
-        global.palavras.erradas = ds_list_create();
 
-    // só adiciona se ainda não estiver na lista
-    if (ds_list_find_index(global.palavras.erradas, tecla) == -1)
-        ds_list_add(global.palavras.erradas, tecla);
-
-    ds_list_destroy(palavras_validas);
-    keyboard_lastchar = "";
-    exit;
+if(keyboard_check_pressed(vk_escape)){
+	show_debug_message(palavra_final)
 }
-
-// --- ativa a primeira palavra válida se ninguém estiver ativo ---
-if (!alguem_ativo)
-{
-    for (var i = 0; i < ds_list_size(palavras_validas); i++)
-    {
-        var inst_id = palavras_validas[| i];
-        with (inst_id)
-        {
-            ativo = true;
-        }
-        break; // só ativa a primeira
-    }
-}
-
-ds_list_destroy(palavras_validas);
-
-// --- processa letra da palavra ativa ---
-if (!ativo || completo) exit; // ninguém está ativo ou já terminou
-
-var letra_esperada = string_char_at(palavra_final, indice_char + 1);
-
-if (tecla == letra_esperada)
-{
-    // letra correta
-    indice_char++;
-
-    // palavra completa?
-    if (indice_char >= string_length(palavra_final))
-    {
-        completo = true;
-        ativo = false;
-
-        // Remove da lista de palavras em uso
-        var idx = ds_list_find_index(global.palavras.em_uso, palavra_final);
-        if (idx != -1)
-            ds_list_delete(global.palavras.em_uso, idx);
-
-        // pegar nova palavra
-        palavra_final = scr_pegar_palavra();
-        indice_char = 0;
-        ativo = false;
-    }
-}
-else
-{
-    // letra incorreta, registra na lista de palavras erradas
-    if (!ds_exists(global.palavras.erradas, ds_type_list))
-        global.palavras.erradas = ds_list_create();
-
-    if (ds_list_find_index(global.palavras.erradas, palavra_final) == -1)
-        ds_list_add(global.palavras.erradas, palavra_final);
-}
-
-// --- limpa a tecla para o próximo Step ---
-keyboard_lastchar = "";

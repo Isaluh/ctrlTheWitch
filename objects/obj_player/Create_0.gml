@@ -1,2 +1,2 @@
 velocidade = 3;
-alvos_lista = [];
+alvos_lista = ds_list_create();
