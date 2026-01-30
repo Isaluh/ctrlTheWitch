@@ -5,8 +5,8 @@ item_data = {
     sprite: spr_feitico,
 	minigame_tipo: "FEITICO",
 	tipo: TIPO_INTERACAO.ITEM,
-	palavras: {
-        variam: true,
-        fixa: ""
-    }
+	palavra: {
+        visivel: true,
+        bloqueada: false
+    },
 };

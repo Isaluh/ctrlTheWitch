@@ -5,8 +5,8 @@ item_data = {
     sprite: spr_pocao,
 	tipo: TIPO_INTERACAO.ITEM,
 	minigame_tipo: "POCAO",
-	palavras: {
-        variam: true,
-        fixa: ""
-    }
+	palavra: {
+        visivel: true,
+        bloqueada: false
+    },
 };

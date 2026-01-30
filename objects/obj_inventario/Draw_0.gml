@@ -1,13 +1,4 @@
-// escolhe sprite do slot
-if (slot_index == global.slot_selecionado)
-{
-	draw_sprite(spr_slot, 0, x, y);
-	//draw_sprite(spr_slot_selecionado, 0, x, y);
-}
-else
-{
-	draw_sprite(spr_slot, 0, x, y);
-}
+draw_sprite(spr_slot, 0, x, y);
 
 // ===============================
 // DESENHA ITEM NO SLOT

@@ -12,7 +12,7 @@ if (parada != noone && instance_exists(parada))
         mp_potential_step(
             dx,
             dy,
-            velocidade,
+            item_data.velocidade,
             false // não ignora sólidos
         );
     }

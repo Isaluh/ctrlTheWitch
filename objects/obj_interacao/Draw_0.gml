@@ -8,15 +8,15 @@ var y_text = y + offset_y;
 if (ativo && indice_char > 0)
 {
     draw_set_color(c_lime);
-    draw_text(x_text, y_text, string_copy(palavra, 1, indice_char));
+    draw_text(x_text, y_text, string_copy(palavra_final, 1, indice_char));
 }
 
 // parte restante
 draw_set_color(c_white);
 draw_text(
-    x_text + string_width(string_copy(palavra, 1, indice_char)),
+    x_text + string_width(string_copy(palavra_final, 1, indice_char)),
     y_text,
-    string_copy(palavra, indice_char + 1, string_length(palavra))
+    string_copy(palavra_final, indice_char + 1, string_length(palavra_final))
 );
 
 // reset de cor (boa prática)

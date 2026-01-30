@@ -5,8 +5,8 @@ item_data = {
     sprite: spr_varinha,
 	tipo: TIPO_INTERACAO.ITEM,
 	minigame_tipo: "VARINHA",
-	palavras: {
-        variam: true,
-        fixa: ""
-    }
+	palavra: {
+        visivel: true,
+        bloqueada: false
+    },
 };

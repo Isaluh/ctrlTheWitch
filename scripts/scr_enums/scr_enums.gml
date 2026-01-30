@@ -1,0 +1,32 @@
+enum TIPO_INTERACAO {
+    ITEM,
+    NPC
+}
+
+enum TIPO_ITEM {
+    POCAO,
+    FEITICO,
+    VARINHA,
+    AMULETO
+}
+
+enum TIPO_NPC {
+    GATO,
+    FANTASMA, 
+    ARANHA,
+    LOBISOMEM,
+    FRANKENSTEIN,
+    VAMPIRO,
+    ZOMBIE,
+    HUMANO_ENTREGADOR,
+    FADA,
+    DEMONIO,
+    ELFO
+}
+
+
+enum ESTADO_NPC {
+    ENTRANDO,
+    ESPERANDO,
+    INDO_EMBORA
+}

@@ -5,8 +5,8 @@ item_data = {
     sprite: spr_amuleto,
 	tipo: TIPO_INTERACAO.ITEM,
 	minigame_tipo: "AMULETO",
-	palavras: {
-        variam: true,
-        fixa: ""
-    }
+	palavra: {
+        visivel: true,
+        bloqueada: false
+    },
 };
