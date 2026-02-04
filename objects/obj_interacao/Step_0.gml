@@ -20,6 +20,7 @@ if (keyboard_check_pressed(vk_backspace))
     }
     
     digitado = "";            // limpa tudo que foi digitado
+	palavra_ativa = "";
     keyboard_lastchar = "";   // limpa tecla
     ds_list_clear(palavras_validas);
     
@@ -36,9 +37,9 @@ digitado += tecla;
 keyboard_lastchar = "";   
 
 // ===== FILTRA PALAVRAS VÁLIDAS =====
-show_debug_message(ativo)
+//show_debug_message(ativo)
 if(!ativo){
-	show_debug_message("listando palavras validas")
+	//show_debug_message("listando palavras validas")
 	for (var i = 0; i < ds_list_size(global.palavras.em_uso); i++)
 	{
 	    var palavra = global.palavras.em_uso[| i];
@@ -57,10 +58,10 @@ if(!ativo){
 }
 
 // ===== DEBUG =====
-for (var i = 0; i < ds_list_size(palavras_validas); i++)
-{
-    show_debug_message(palavras_validas[| i]);
-}
+//for (var i = 0; i < ds_list_size(palavras_validas); i++)
+//{
+//    show_debug_message(palavras_validas[| i]);
+//}
 
 
 if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
@@ -70,8 +71,8 @@ if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
 	if(palavra_ativa == ""){
 		palavra_ativa = palavra_unica
 	}
-    show_debug_message("definitiva");
-	show_debug_message(palavra_ativa)
+    //show_debug_message("definitiva");
+	//show_debug_message(palavra_ativa)
     
     // Sincroniza o indice_char com o tamanho que o jogador acertou até agora
     indice_char = string_length(digitado);
@@ -125,7 +126,7 @@ if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
 			
 			indice_char--
             digitado = string_copy(palavra_ativa, 1, indice_char);
-			show_debug_message(digitado)
+			//show_debug_message(digitado)
         }
     }
 }
