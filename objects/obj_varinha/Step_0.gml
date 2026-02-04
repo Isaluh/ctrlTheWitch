@@ -1,7 +1,7 @@
 event_inherited(); // herda o Step do pai
 
-show_debug_message("esta completo? varinha")
-show_debug_message(completo)
+//show_debug_message("esta completo? varinha")
+//show_debug_message(completo)
 if (completo)
 {
     if (instance_exists(obj_player))

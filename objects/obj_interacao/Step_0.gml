@@ -64,14 +64,14 @@ for (var i = 0; i < ds_list_size(palavras_validas); i++)
 
 
 if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
-	show_debug_message("verificando palavra")
+	//show_debug_message("verificando palavra")
     var palavra_unica = palavras_validas[| 0];
     ativo = true;
 	if(palavra_ativa == ""){
 		palavra_ativa = palavra_unica
 	}
-    //show_debug_message("definitiva");
-	//show_debug_message(palavra_ativa)
+    show_debug_message("definitiva");
+	show_debug_message(palavra_ativa)
     
     // Sincroniza o indice_char com o tamanho que o jogador acertou até agora
     indice_char = string_length(digitado);
@@ -111,8 +111,8 @@ if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
 		        palavra_final = scr_pegar_palavra();
 		        indice_char = 0;
 		        ativo = false;
-				show_debug_message("sim esta completo")
-				show_debug_message(completo)
+				//show_debug_message("sim esta completo")
+				//show_debug_message(completo)
 				exit;
             }
         }
@@ -125,7 +125,7 @@ if(ds_list_size(palavras_validas) == 1 || palavra_ativa != ""){
 			
 			indice_char--
             digitado = string_copy(palavra_ativa, 1, indice_char);
-			//show_debug_message(digitado)
+			show_debug_message(digitado)
         }
     }
 }
