@@ -27,6 +27,7 @@
     {"id":{"name":"obj_amuleto","path":"objects/obj_amuleto/obj_amuleto.yy",},},
     {"id":{"name":"obj_colisao","path":"objects/obj_colisao/obj_colisao.yy",},},
     {"id":{"name":"obj_controller","path":"objects/obj_controller/obj_controller.yy",},},
+    {"id":{"name":"obj_digitacao_controller","path":"objects/obj_digitacao_controller/obj_digitacao_controller.yy",},},
     {"id":{"name":"obj_feitico","path":"objects/obj_feitico/obj_feitico.yy",},},
     {"id":{"name":"obj_game","path":"objects/obj_game/obj_game.yy",},},
     {"id":{"name":"obj_interacao","path":"objects/obj_interacao/obj_interacao.yy",},},

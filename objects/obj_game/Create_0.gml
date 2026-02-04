@@ -45,3 +45,5 @@ global.estado_jogo = {
     minigame : false,
 	compra   : false
 };
+
+global.interacao_foco = noone;
