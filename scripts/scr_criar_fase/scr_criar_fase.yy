@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"regras_npc",
+  "%Name":"scr_criar_fase",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"regras_npc",
+  "name":"scr_criar_fase",
   "parent":{
     "name":"scripts",
     "path":"folders/scripts.yy",

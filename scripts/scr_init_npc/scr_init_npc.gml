@@ -15,5 +15,5 @@ function scr_init_npc(_tipo_npc)
     tempo_paciencia = tempo_base * regra.tempo_mult;
 
     // aplica regra na palavra
-    palavra_final = regra.modificar_palavra(palavra_base);
+    palavra_final = regra.modificar_palavra(palavra_final);
 }

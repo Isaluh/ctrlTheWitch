@@ -33,7 +33,8 @@ global.pegar_palavra = scr_pegar_palavra;
 global.inventario = ds_list_create();
 
 //Estado do jogo
-global.fase = 1;
+global.fases = [];
+global.fase_atual = noone; //1
 global.slots_max = 2;
 
 global.mana = 0;
@@ -47,3 +48,10 @@ global.estado_jogo = {
 };
 
 global.interacao_foco = noone;
+
+// carrega dados
+scr_dados_fases();
+scr_regras_npc();
+
+// inicia jogo
+scr_iniciar_fase(0);

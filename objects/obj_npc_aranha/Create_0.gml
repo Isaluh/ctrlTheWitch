@@ -25,4 +25,4 @@ item_data = {
     }
 };
 
-//scr_init_npc(tipo_npc);
+scr_init_npc(tipo_npc);

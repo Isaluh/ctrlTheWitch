@@ -17,7 +17,7 @@ if (slot_index < ds_list_size(global.inventario))
 	var scale_x = sprite_width  / spr_w;
 	var scale_y = sprite_height / spr_h;
 
-	var scale = min(scale_x, scale_y) * 0.8; // 0.8 = margem
+	var scale = min(scale_x, scale_y) * 0.5; // 0.5 = margem
 
 	draw_sprite_ext(
 	    item.sprite,
