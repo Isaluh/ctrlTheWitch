@@ -42,6 +42,7 @@
     {"id":{"name":"scr_criar_fase","path":"scripts/scr_criar_fase/scr_criar_fase.yy",},},
     {"id":{"name":"scr_dados_fases","path":"scripts/scr_dados_fases/scr_dados_fases.yy",},},
     {"id":{"name":"scr_enums","path":"scripts/scr_enums/scr_enums.yy",},},
+    {"id":{"name":"scr_estado_fase","path":"scripts/scr_estado_fase/scr_estado_fase.yy",},},
     {"id":{"name":"scr_iniciar_fase","path":"scripts/scr_iniciar_fase/scr_iniciar_fase.yy",},},
     {"id":{"name":"scr_init_npc","path":"scripts/scr_init_npc/scr_init_npc.yy",},},
     {"id":{"name":"scr_pegar_palavra","path":"scripts/scr_pegar_palavra/scr_pegar_palavra.yy",},},

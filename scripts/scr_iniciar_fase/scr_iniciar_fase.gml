@@ -1,11 +1,17 @@
 function scr_iniciar_fase(_idx)
 {
     global.fase_atual = global.fases[_idx];
+	
+	global.estado_fase = scr_estado_fase(fase_atual);
 
     global.fase = global.fase_atual.id;
     global.slots_max = global.fase_atual.slots_max;
     global.mana = 0;
     global.mana_max = global.fase_atual.mana_objetivo;
+	global.fase_tempo = fase.tempo_max;
+	
+	global.estado_jogo.fase   = true;
+    global.estado_jogo.compra = false;
 
 	show_debug_message("Fase atual: " + string(global.fase));
     show_debug_message("Slots máximos: " + string(global.slots_max));
