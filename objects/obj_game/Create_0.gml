@@ -35,10 +35,6 @@ global.inventario = ds_list_create();
 //Estado do jogo
 global.fases = [];
 global.fase_atual = noone; //1
-global.slots_max = 2;
-
-global.mana = 0;
-global.mana_max = 0;
 
 global.estado_jogo = {
     cutscene : false,

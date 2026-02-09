@@ -12,6 +12,7 @@
   "Folders":[
     {"$GMFolder":"","%Name":"objects","folderPath":"folders/objects.yy","name":"objects","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"scripts","folderPath":"folders/scripts.yy","name":"scripts","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"scripts_fase","folderPath":"folders/scripts/scripts_fase.yy","name":"scripts_fase","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"sprites","folderPath":"folders/sprites.yy","name":"sprites","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[],
@@ -43,6 +44,7 @@
     {"id":{"name":"scr_dados_fases","path":"scripts/scr_dados_fases/scr_dados_fases.yy",},},
     {"id":{"name":"scr_enums","path":"scripts/scr_enums/scr_enums.yy",},},
     {"id":{"name":"scr_estado_fase","path":"scripts/scr_estado_fase/scr_estado_fase.yy",},},
+    {"id":{"name":"scr_finalizar_fase","path":"scripts/scr_finalizar_fase/scr_finalizar_fase.yy",},},
     {"id":{"name":"scr_iniciar_fase","path":"scripts/scr_iniciar_fase/scr_iniciar_fase.yy",},},
     {"id":{"name":"scr_init_npc","path":"scripts/scr_init_npc/scr_init_npc.yy",},},
     {"id":{"name":"scr_pegar_palavra","path":"scripts/scr_pegar_palavra/scr_pegar_palavra.yy",},},

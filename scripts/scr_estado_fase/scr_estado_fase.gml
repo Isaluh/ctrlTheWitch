@@ -2,15 +2,11 @@ function scr_estado_fase(_fase_dados)
 {
     return {
         fase_dados : _fase_dados,
-
-        // HUD runtime
-        mana_atual : 0,
-        tempo_restante : _fase_dados.tempo_max,
-
-        // Performance
+		
+		mana_pego : 0,
+        mana_compra : 0,
+		fase_completa : false,
         palavras_erradas : [],
-        mana_compras : 0, // 0 a 3
-
-        concluida : false
+		quantidade_palavras_usadas : 0
     };
 }

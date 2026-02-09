@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_estado_fase",
   "parent":{
-    "name":"scripts",
-    "path":"folders/scripts.yy",
+    "name":"scripts_fase",
+    "path":"folders/scripts/scripts_fase.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
