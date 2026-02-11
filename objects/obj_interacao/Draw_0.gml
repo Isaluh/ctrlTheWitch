@@ -1,6 +1,5 @@
 draw_self();
 
-
 var y_txt = y + offset_y;
 var txt_x = x - string_width(palavra_final) / 2;
 var ctrl = obj_digitacao_controller;

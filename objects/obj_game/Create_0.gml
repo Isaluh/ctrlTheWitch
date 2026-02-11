@@ -1,3 +1,18 @@
+//Estado do jogo
+global.estado_jogo = {
+	menu: true,
+    cutscene : false,
+	inicio_fase : false,
+    fase : false,
+	fim_fase : false,
+	pause : false,
+    minigame : false,
+	compra   : false
+};
+
+global.fases = [];
+global.fase_atual = noone;
+
 // Palavras
 global.palavras = {};
 global.palavras.disponiveis = ds_list_create();
@@ -28,22 +43,10 @@ ds_list_add(global.palavras.disponiveis,
 );
 
 global.pegar_palavra = scr_pegar_palavra;
+global.interacao_foco = noone;
 
 // Inventario
 global.inventario = ds_list_create();
-
-//Estado do jogo
-global.fases = [];
-global.fase_atual = noone; //1
-
-global.estado_jogo = {
-    cutscene : false,
-    fase : true,
-    minigame : false,
-	compra   : false
-};
-
-global.interacao_foco = noone;
 
 // carrega dados
 scr_dados_fases();
