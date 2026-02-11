@@ -9,4 +9,7 @@ item_data = {
         visivel: true,
         bloqueada: false
     },
+	visivel : false
 };
+
+atualizar_visibilidade_por_fase();

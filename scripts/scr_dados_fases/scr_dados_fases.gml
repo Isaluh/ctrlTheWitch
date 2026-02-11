@@ -4,12 +4,10 @@ function scr_dados_fases()
 
     // ===== FASE 1 =====
     global.fases[0] = scr_criar_fase(1, {
-		slots            : 2, //tirar
 		tempo            : 240,
 		mana_objetivo    : 15,
 		itens_tipos      : [TIPO_ITEM.VELA_RITUALISTICA, TIPO_ITEM.ESCAMAS_DE_DRAGAO],
         npc_tipos        : [TIPO_NPC.FRANKENSTEIN],
-        melhorias_tipos  : [] //tirar
     });
 
     // ===== FASES 2 ATÉ 10 =====
@@ -66,23 +64,19 @@ function scr_dados_fases()
         }
 
         global.fases[i] = scr_criar_fase(i + 1, {
-			slots           : fase_anterior.slots, //tirar
 			tempo           : fase_anterior.tempo,
 			mana_objetivo   : fase_anterior.mana_objetivo + 10,
 			itens_tipos     : juntar_arrays(fase_anterior.itens_tipos, novos_itens),
             npc_tipos       : juntar_arrays(fase_anterior.npc_tipos, novos_npcs),
-            melhorias_tipos : juntar_arrays(fase_anterior.melhorias_tipos, novas_melhorias) //tirar
         });
     }
 
     // ===== FASE BÔNUS =====
     global.fase_bonus = scr_criar_fase(11, {
-		slots           : 2, //tirar
 		tempo           : 240,
 		mana_objetivo   : 999,
 		itens_tipos     : global.fases[9].itens_tipos,
         npc_tipos       : global.fases[9].npc_tipos,
-        melhorias_tipos : global.fases[9].melhorias_tipos //tirar
     });
 }
 

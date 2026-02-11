@@ -37,3 +37,5 @@ for (var i = 0; i < array_length(opcoes_menu); i++) {
 if (alvo != noone) {
     draw_set_color(c_green);
 }
+
+draw_set_color(c_white);

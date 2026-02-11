@@ -10,6 +10,7 @@ global.estado_jogo = {
 	compra   : false
 };
 
+// Fases
 global.fases = [];
 global.fase_atual = noone;
 
@@ -44,6 +45,9 @@ ds_list_add(global.palavras.disponiveis,
 
 global.pegar_palavra = scr_pegar_palavra;
 global.interacao_foco = noone;
+global.slots = 2
+global.melhorias_tipos = []
+global.mana_compra = 0
 
 // Inventario
 global.inventario = ds_list_create();

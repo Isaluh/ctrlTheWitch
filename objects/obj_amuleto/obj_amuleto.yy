@@ -8,8 +8,8 @@
   "name":"obj_amuleto",
   "overriddenProperties":[],
   "parent":{
-    "name":"objects",
-    "path":"folders/objects.yy",
+    "name":"itens",
+    "path":"folders/objects/itens.yy",
   },
   "parentObjectId":{
     "name":"obj_interacao",

@@ -22,7 +22,8 @@ item_data = {
     },
     pedido: {
         visivel: false
-    }
+    },
+	visivel : false
 };
 
 scr_init_npc(tipo_npc);
