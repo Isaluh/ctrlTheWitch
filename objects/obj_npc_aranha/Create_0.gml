@@ -26,4 +26,4 @@ item_data = {
 	visivel : false
 };
 
-scr_init_npc(tipo_npc);
+atualizar_visibilidade_por_fase();
