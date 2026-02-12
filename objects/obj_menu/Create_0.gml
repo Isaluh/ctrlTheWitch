@@ -1,5 +1,6 @@
-digitado = "";
 opcoes_menu = ["Novo Jogo", "Fases", "Ajustes", "Créditos", "Sair"]
-opcoes_escrita = ["Novo", "Fases", "Ajustes", "Créditos", "Sair"]
-alvo = noone;
-palavras_validas = ds_list_create();
+opcoes_escrita = ds_list_create();
+
+ds_list_add(opcoes_escrita,
+    "Novo", "Fases", "Ajustes", "Créditos", "Sair"
+);

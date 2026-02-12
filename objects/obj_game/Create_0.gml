@@ -1,14 +1,5 @@
 //Estado do jogo
-global.estado_jogo = {
-	menu: true,
-    cutscene : false,
-	inicio_fase : false,
-    fase : false,
-	fim_fase : false,
-	pause : false,
-    minigame : false,
-	compra   : false
-};
+global.estado_atual_jogo = ESTADO_JOGO.MENU
 
 // Fases
 global.fases = [];
@@ -57,4 +48,4 @@ scr_dados_fases();
 scr_regras_npc();
 
 // inicia jogo
-scr_iniciar_fase(0);
+//scr_iniciar_fase(0);

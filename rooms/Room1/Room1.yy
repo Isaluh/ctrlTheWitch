@@ -30,7 +30,6 @@
     {"name":"inst_40DDC22A","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_649BE5CA","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_528F3736","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_460E3B09","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_6878510C","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_5E738B84","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_5C985DE2","path":"rooms/Room1/Room1.yy",},
@@ -44,7 +43,6 @@
   "isDnd":false,
   "layers":[
     {"$GMRInstanceLayer":"","%Name":"Controllers","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_460E3B09","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_460E3B09","objectId":{"name":"obj_digitacao_controller","path":"objects/obj_digitacao_controller/obj_digitacao_controller.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":16.0,},
         {"$GMRInstance":"v4","%Name":"inst_50507482","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_50507482","objectId":{"name":"obj_npc_controller","path":"objects/obj_npc_controller/obj_npc_controller.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},
         {"$GMRInstance":"v4","%Name":"inst_6878510C","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6878510C","objectId":{"name":"obj_inventario_controller","path":"objects/obj_inventario_controller/obj_inventario_controller.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":32.0,},
       ],"layers":[],"name":"Controllers","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
