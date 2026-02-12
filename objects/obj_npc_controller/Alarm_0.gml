@@ -12,7 +12,16 @@ for (var i = 0; i < total; i++) {
 
 // se achou parada, cria npc
 if (parada != noone) {
-    var npc = instance_create_layer(-64, parada.y, "npcs", obj_npc_aranha);
+
+    var fase = global.fases[global.fase_atual];
+    var npcs_disponiveis = fase.npc_tipos;
+
+    var idx = irandom(array_length(npcs_disponiveis) - 1);
+    var tipo_sorteado = npcs_disponiveis[idx];
+
+    var obj_npc = scr_get_obj_por_tipo_npc(tipo_sorteado);
+
+    var npc = instance_create_layer(-64, parada.y, "npcs", obj_npc);
     
     npc.parada = parada;
     parada.disponivel = false;

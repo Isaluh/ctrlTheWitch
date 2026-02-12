@@ -40,7 +40,9 @@ enum TIPO_MELHORIAS {
 
 
 enum ESTADO_NPC {
-    ENTRANDO,
+    INDO_PARADA,
     ESPERANDO,
-    INDO_EMBORA
+    INDO_CAIXA,
+    PAGANDO,
+    SAINDO
 }

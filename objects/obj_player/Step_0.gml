@@ -22,6 +22,7 @@ if (ds_list_size(alvos_lista) > 0)
 			if(alvo_atual.item_data.minigame_tipo != ""){
 				show_debug_message("com minigame")
 				//se erro -> tira da lista e exit;
+				exit;
 			}
 			
             if (ds_list_find_index(global.inventario, alvo_atual.item_data) == -1)

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_get_obj_por_tipo_npc",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_get_obj_por_tipo_npc",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

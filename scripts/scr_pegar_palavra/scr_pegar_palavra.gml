@@ -14,6 +14,7 @@ function scr_pegar_palavra()
 
         if (ds_list_find_index(uso, p) == -1)
         {
+			show_debug_message(p)
             ds_list_delete(disp, idx);
             ds_list_add(uso, p);
             return p;
