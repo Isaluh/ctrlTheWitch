@@ -23,11 +23,9 @@ function scr_iniciar_fase(_idx)
 
     global.estado_fase =
         scr_estado_fase(global.fases[_idx]);
-
-    global.estado_jogo.fase     = true;
 	
 	show_debug_message("Fase atual: " + string(fase.id));
 	show_debug_message("Slots máximos: " + string(fase.slots));
 	show_debug_message("Mana objetivo: " + string(fase.mana_objetivo));
-	show_debug_message("Em fase: " + string(global.estado_jogo.fase));
+	show_debug_message("Em fase: " + string(global.estado_atual_jogo));
 }

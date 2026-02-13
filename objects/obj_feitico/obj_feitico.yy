@@ -11,7 +11,10 @@
     "name":"itens",
     "path":"folders/objects/itens.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_interacao_item",
+    "path":"objects/obj_interacao_item/obj_interacao_item.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

@@ -1,3 +1,3 @@
-digitado = "";
-alvo = noone;
-palavras_validas = ds_list_create();
+global.digitado = "";
+global.alvo = noone;
+global.palavras_validas = ds_list_create();

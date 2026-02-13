@@ -6,10 +6,10 @@ item_data = {
 	minigame_tipo: "FEITICO",
 	tipo: TIPO_INTERACAO.ITEM,
 	palavra: {
-        visivel: true,
+        visivel: false,
         bloqueada: false
     },
 	visivel: false
 };
 
-atualizar_visibilidade_por_fase();
+atualizar_visibilidade_itens();

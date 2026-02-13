@@ -47,5 +47,4 @@ global.inventario = ds_list_create();
 scr_dados_fases();
 scr_regras_npc();
 
-// inicia jogo
-//scr_iniciar_fase(0);
+

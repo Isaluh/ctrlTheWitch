@@ -6,10 +6,10 @@ item_data = {
 	tipo: TIPO_INTERACAO.ITEM,
 	minigame_tipo: "",
 	palavra: {
-        visivel: true,
+        visivel: false,
         bloqueada: false
     },
 	visivel : false
 };
 
-atualizar_visibilidade_por_fase();
+atualizar_visibilidade_itens();
