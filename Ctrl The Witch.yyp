@@ -45,7 +45,7 @@
     {"id":{"name":"obj_game","path":"objects/obj_game/obj_game.yy",},},
     {"id":{"name":"obj_gato","path":"objects/obj_gato/obj_gato.yy",},},
     {"id":{"name":"obj_grimorio","path":"objects/obj_grimorio/obj_grimorio.yy",},},
-    {"id":{"name":"obj_interacao_item","path":"objects/obj_interacao_item/obj_interacao_item.yy",},},
+    {"id":{"name":"obj_interacao","path":"objects/obj_interacao/obj_interacao.yy",},},
     {"id":{"name":"obj_inventario_controller","path":"objects/obj_inventario_controller/obj_inventario_controller.yy",},},
     {"id":{"name":"obj_inventario","path":"objects/obj_inventario/obj_inventario.yy",},},
     {"id":{"name":"obj_lagrima","path":"objects/obj_lagrima/obj_lagrima.yy",},},

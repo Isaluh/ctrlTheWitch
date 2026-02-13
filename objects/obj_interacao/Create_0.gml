@@ -21,4 +21,16 @@ function atualizar_visibilidade_itens()
     }
 }
 
+function atualizar_visibilidade_npc()
+{
+    var fase = global.fases[global.fase_atual];
+    item_data.visivel = array_contains(fase.npc_tipos, item_data.id);
+    
+	//COLOCAR ESTADO E APARTIR DE ESTADO CRIAR PALAVRA
+	
+    //if (item_data.visivel)
+    //{
+    //    palavra_final = scr_pegar_palavra();
+    //}
+}
 

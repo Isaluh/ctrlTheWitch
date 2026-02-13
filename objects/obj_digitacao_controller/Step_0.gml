@@ -53,7 +53,7 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.FASE:
-            with (obj_interacao_item)
+            with (obj_interacao)
 		    {
 				ds_list_clear(global.palavras_validas);
 

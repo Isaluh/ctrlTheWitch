@@ -12,7 +12,10 @@
     "name":"npcs",
     "path":"folders/objects/npcs.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_interacao",
+    "path":"objects/obj_interacao/obj_interacao.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
