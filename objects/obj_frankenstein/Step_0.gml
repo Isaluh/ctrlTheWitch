@@ -26,7 +26,9 @@ if (parada != noone && instance_exists(parada))
         vspeed = 0;
 		
 		item_data.estado = ESTADO_NPC.ESPERANDO_PEDIDO
-		palavra_final = scr_pegar_palavra();
+		nova_palavra = scr_pegar_palavra();
+		// fazer essa modificação
+		palavra_final = global.regras_npc[tipo_npc].modificar_palavra(nova_palavra)
 		show_debug_message(palavra_final)
 		item_data.palavra.visivel = true
 		// palavra so desbloqueia se tiver algum item do pedido no inventario

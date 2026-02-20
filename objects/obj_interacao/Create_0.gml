@@ -29,8 +29,9 @@ function atualizar_visibilidade_npc()
 {
 	show_debug_message("Ja tem palavra?")
 	show_debug_message(palavra_final)
-    //var fase = global.fases[global.fase_atual];
-    //item_data.visivel = array_contains(fase.npc_tipos, item_data.id);
+    var fase = global.fases[global.fase_atual];
+    item_data.visivel = array_contains(fase.npc_tipos, item_data.id);
+	palavra_final =  "";
 	
     //if (item_data.visivel)
     //{
