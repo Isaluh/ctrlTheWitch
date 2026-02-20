@@ -26,4 +26,4 @@ item_data = {
 	visivel : false
 };
 
-atualizar_visibilidade_por_fase();
+atualizar_visibilidade_npc()

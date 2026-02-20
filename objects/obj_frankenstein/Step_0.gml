@@ -24,9 +24,14 @@ if (parada != noone && instance_exists(parada))
         speed = 0;
         hspeed = 0;
         vspeed = 0;
-
-        // chegou na parada
-        // aqui entra estado ESPERANDO / digitação
+		
+		item_data.estado = ESTADO_NPC.ESPERANDO_PEDIDO
+		palavra_final = scr_pegar_palavra();
+		show_debug_message(palavra_final)
+		item_data.palavra.visivel = true
+		// palavra so desbloqueia se tiver algum item do pedido no inventario
+		item_data.balao_pedido.visivel = true
+		item_data.pedido.visivel = true
     }
 }
 

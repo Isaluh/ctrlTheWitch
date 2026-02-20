@@ -1,4 +1,4 @@
-// Pega a última tecla pressionada
+ // Pega a última tecla pressionada
 var tecla = keyboard_lastchar;
 if (tecla == "") exit;
 keyboard_lastchar = "";

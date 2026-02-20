@@ -12,4 +12,4 @@ item_data = {
 	visivel : false
 };
 
-atualizar_visibilidade_itens();
+atualizar_visibilidade_itens()

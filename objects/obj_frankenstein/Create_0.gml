@@ -23,7 +23,8 @@ item_data = {
     pedido: {
         visivel: false
     },
-	visivel : false
+	visivel : false,
+	estado: ESTADO_NPC.DE_FORA
 };
 
-atualizar_visibilidade_por_fase();
+atualizar_visibilidade_npc()
