@@ -6,6 +6,20 @@ var y_txt = y + offset_y;
 var txt_x = x - string_width(palavra_final) / 2;
 
 
+// PALAVRA BLOQUEADA
+if (item_data.palavra.bloqueada)
+{
+    draw_set_alpha(0.8);
+    draw_set_color(c_white);
+
+    draw_text(txt_x, y_txt, palavra_final);
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+
+    exit;
+}
+
 // PALAVRA ATIVA
 if (global.alvo == id)
 {

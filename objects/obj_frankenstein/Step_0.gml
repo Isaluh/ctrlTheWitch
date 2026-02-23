@@ -1,4 +1,4 @@
-event_inherited();
+ event_inherited();
 
 if (parada != noone && instance_exists(parada))
 {
@@ -39,15 +39,36 @@ if(item_data.estado == ESTADO_NPC.ESPERANDO_PEDIDO && palavra_final == ""){
 		
 	show_debug_message(palavra_final)
 	item_data.palavra.visivel = true
-	//criar pedido aleatorio
-	
-	// Popular pedido_atual (teste fixo)
-	item_data.pedido_atual = [];
 
-	array_push(item_data.pedido_atual, spr_vela);
-	array_push(item_data.pedido_atual, spr_escama);
-		
-	// palavra so desbloqueia se tiver algum item do pedido no inventario
+	
+	item_data.pedido_atual = [];
+	item_data.pedido_atual = scr_pegar_pedido(global.fase_atual, 1, 2);
+	
 	item_data.balao_pedido.visivel = true
 	item_data.pedido.visivel = true
+}
+
+
+//ajustar isso
+if (item_data.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
+{
+    var desbloqueia = false;
+
+    for (var i = 0; i < array_length(item_data.pedido_atual); i++)
+    {
+        var item_pedido = item_data.pedido_atual[i];
+
+        for (var j = 0; j < ds_list_size(global.inventario); j++)
+        {
+            if (global.inventario[| j] == item_pedido)
+            {
+                desbloqueia = true;
+                break;
+            }
+        }
+
+        if (desbloqueia) break;
+    }
+
+    item_data.palavra.bloqueada = !desbloqueia;
 }
