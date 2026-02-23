@@ -47,28 +47,3 @@ if(item_data.estado == ESTADO_NPC.ESPERANDO_PEDIDO && palavra_final == ""){
 	item_data.balao_pedido.visivel = true
 	item_data.pedido.visivel = true
 }
-
-
-//ajustar isso
-if (item_data.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
-{
-    var desbloqueia = false;
-
-    for (var i = 0; i < array_length(item_data.pedido_atual); i++)
-    {
-        var item_pedido = item_data.pedido_atual[i];
-
-        for (var j = 0; j < ds_list_size(global.inventario); j++)
-        {
-            if (global.inventario[| j] == item_pedido)
-            {
-                desbloqueia = true;
-                break;
-            }
-        }
-
-        if (desbloqueia) break;
-    }
-
-    item_data.palavra.bloqueada = !desbloqueia;
-}

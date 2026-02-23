@@ -1,4 +1,4 @@
-palavra_final = noone;
+  palavra_final = noone;
 completo = false;
 
 // altura do texto acima do objeto

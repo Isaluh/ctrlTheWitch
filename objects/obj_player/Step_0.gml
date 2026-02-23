@@ -25,10 +25,15 @@ if (ds_list_size(alvos_lista) > 0)
 				exit;
 			}
 			
-            if (ds_list_find_index(global.inventario, alvo_atual.item_data) == -1)
-            {
-                ds_list_add(global.inventario, alvo_atual.item_data);
-            }
+            ds_list_add(global.inventario, alvo_atual.item_data);
+			
+			with(obj_interacao){
+				if(item_data.tipo == TIPO_INTERACAO.NPC && item_data.pedido.visivel == true){
+					show_debug_message(string(item_data.sprite))
+					show_debug_message("indo pra interacao")
+					verificar_pedido_inventario()
+				}
+			}
 
             // Remove da lista de alvos
             ds_list_delete(alvos_lista, 0);
