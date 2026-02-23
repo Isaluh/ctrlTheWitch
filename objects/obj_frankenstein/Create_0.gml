@@ -10,7 +10,7 @@ item_data = {
     id: TIPO_NPC.FRANKENSTEIN,
     sprite: spr_frankenstein,
 	tipo: TIPO_INTERACAO.NPC,
-	pedido_atual: noone,
+	pedido_atual: [],
 	velocidade : 2,
 	parada : noone,
 	palavra: {

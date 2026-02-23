@@ -47,7 +47,7 @@ function scr_regras_npc(){
 	};
 
 
-	// ANTASMA
+	// FANTASMA
 	// Palavra termina com "BOO"
 	global.regras_npc[TIPO_NPC.FANTASMA] = {
 	    tempo_mult : 1.2,
@@ -60,7 +60,7 @@ function scr_regras_npc(){
 	};
 
 
-	// ANHA
+	// ARANHA
 	// Impaciente, paga mais
 	global.regras_npc[TIPO_NPC.ARANHA] = {
 	    tempo_mult : 0.8,
@@ -73,7 +73,7 @@ function scr_regras_npc(){
 	};
 
 
-	// OBISOMEM
+	// LOBISOMEM
 	// No meio da palavra tem "AUU"
 	global.regras_npc[TIPO_NPC.LOBISOMEM] = {
 	    tempo_mult : 1,
@@ -101,7 +101,7 @@ function scr_regras_npc(){
 	};
 
 
-	// OMBIE
+	// ZOMBIE
 	// Só grunhidos (VARIÁVEL)
 	global.regras_npc[TIPO_NPC.ZOMBIE] = {
 	    tempo_mult : 1.2,
@@ -113,9 +113,20 @@ function scr_regras_npc(){
 	        return global.lista_grunhidos[| i];
 	    }
 	};
+	
+	// FRANKENSTEIN
+	global.regras_npc[TIPO_NPC.FRANKENSTEIN] = {
+		tempo_mult : 1,
+		dinheiro_mult : 0.8,
+
+		modificar_palavra : function(palavra)
+		{
+		    return palavra;
+		}
+	};
 
 
-	// ADA
+	// FADA
 	// Exibida, tudo em maiúsculo
 	global.regras_npc[TIPO_NPC.FADA] = {
 	    tempo_mult : 0.9,
@@ -150,7 +161,7 @@ function scr_regras_npc(){
 
 	    modificar_palavra : function(palavra)
 	    {
-	        return global.pegar_palavra();
+	        return palavra
 	    }
 	};
 

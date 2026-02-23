@@ -33,11 +33,10 @@ function atualizar_visibilidade_npc()
     item_data.visivel = array_contains(fase.npc_tipos, item_data.id);
 	palavra_final =  "";
 	
-    //if (item_data.visivel)
-    //{
-	//	 show_debug_message(string(item_data.id))
-		 
-    //    //palavra_final = scr_pegar_palavra();
-    //}
+    if (item_data.visivel)
+    {
+		 show_debug_message(string(tipo_npc))
+		 scr_init_npc(tipo_npc);
+    }
 }
 
