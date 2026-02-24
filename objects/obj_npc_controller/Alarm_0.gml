@@ -1,3 +1,8 @@
+// agenda próximo spawn
+alarm[0] = spawn_delay;
+
+if(global.estado_atual_jogo != ESTADO_JOGO.FASE) exit;
+
 var parada = noone;
 
 // procura uma parada disponível
@@ -27,6 +32,3 @@ if (parada != noone) {
     parada.disponivel = false;
     parada.npcAtual = npc;
 }
-
-// agenda próximo spawn
-alarm[0] = spawn_delay;

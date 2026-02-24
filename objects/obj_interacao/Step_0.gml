@@ -11,17 +11,15 @@ if (completo)
 
 function verificar_pedido_inventario()
 {
-	show_debug_message("esta aqui")
     var desbloqueia = false;
 
     for (var i = 0; i < array_length(item_data.pedido_atual); i++)
     {
         var item_pedido = item_data.pedido_atual[i];
-		show_debug_message(item_pedido)
 
         for (var j = 0; j < ds_list_size(global.inventario); j++)
         {
-            if (global.inventario[| j] == item_pedido)
+            if (global.inventario[| j].sprite == item_pedido)
             {
                 desbloqueia = true;
                 break;

@@ -1,0 +1,108 @@
+var estado = global.estado_atual_jogo;
+
+if (estado == ESTADO_JOGO.INICIO_FASE || estado == ESTADO_JOGO.FIM_FASE)
+{
+    var w = display_get_gui_width();
+    var h = display_get_gui_height();
+    var cx = w * 0.5;
+    var cy = h * 0.5;
+
+    // Fundo escuro
+    draw_set_alpha(0.6);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, w, h, false);
+    draw_set_alpha(1);
+
+    // Painel
+    draw_set_color(c_white);
+    draw_rectangle(cx-250, cy-180, cx+250, cy+180, false);
+
+    draw_set_font(fnt_textos);
+    draw_set_valign(fa_middle);
+
+    // Decide qual usar
+    var lista_info;
+    var lista_opcoes;
+
+    if (estado == ESTADO_JOGO.INICIO_FASE)
+    {
+        lista_info = info_inicio_fase;
+        lista_opcoes = opcoes_inicio_fase;
+    }
+    else
+    {
+        lista_info = info_fim_fase;
+        lista_opcoes = opcoes_fim_fase;
+    }
+
+    var espacamento = 40;
+    var total = array_length(lista_info);
+    var inicio_y = cy - ((total - 1) * espacamento) * 0.5;
+
+    for (var i = 0; i < total; i++)
+    {
+        var texto_visual = lista_info[i];
+        var y_pos = inicio_y + i * espacamento;
+
+        var eh_opcao = (ds_list_find_index(lista_opcoes, texto_visual) != -1);
+
+        if (eh_opcao)
+        {
+            var len = string_length(global.digitado);
+            var palavra_valida = false;
+
+            if (ds_list_find_index(global.palavras_validas, texto_visual) != -1)
+                palavra_valida = true;
+
+            if (global.alvo == texto_visual)
+                palavra_valida = true;
+
+            if (palavra_valida && len > 0)
+            {
+                // 🔥 DESENHO CORRETO CENTRALIZADO
+                draw_set_halign(fa_left);
+
+                var largura_total = string_width(texto_visual);
+                var x_esquerda = cx - largura_total * 0.5;
+
+                var parte_verde = string_copy(texto_visual, 1, len);
+                var resto = string_copy(texto_visual, len + 1, string_length(texto_visual));
+
+                // Parte verde
+                draw_text_color(
+                    x_esquerda,
+                    y_pos,
+                    parte_verde,
+                    c_lime, c_lime, c_lime, c_lime,
+                    1
+                );
+
+                // Resto preto
+                draw_set_color(c_black);
+                draw_text(
+                    x_esquerda + string_width(parte_verde),
+                    y_pos,
+                    resto
+                );
+            }
+            else
+            {
+                draw_set_halign(fa_center);
+                draw_set_color(c_black);
+                draw_text(cx, y_pos, texto_visual);
+            }
+        }
+        else
+        {
+            // Texto não digitável (ex: "Fase 1")
+            draw_set_halign(fa_center);
+            draw_set_color(c_black);
+            draw_text(cx, y_pos, texto_visual);
+        }
+    }
+	
+	draw_set_alpha(1);
+	draw_set_color(c_white);
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
+}

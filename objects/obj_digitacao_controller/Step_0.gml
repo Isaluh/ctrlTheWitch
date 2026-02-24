@@ -49,7 +49,24 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.INICIO_FASE:
-            show_debug_message("INICIO_FASE ativo");
+            with (obj_fase_controller)
+	        {
+	            // Limpa a lista de palavras válidas antes de verificar
+	            ds_list_clear(global.palavras_validas);
+
+	            // Loop pelas opções de escrita (ds_list)
+	            var tamanho = ds_list_size(opcoes_inicio_fase);
+	            for (var i = 0; i < tamanho; i++)
+	            {
+	                var palavra = ds_list_find_value(opcoes_inicio_fase, i);
+
+	                // Se o que o jogador digitou bate com o começo da palavra
+	                if (string_copy(palavra, 1, string_length(tentativa)) == tentativa)
+	                {
+	                    ds_list_add(lista_teste, palavra);
+	                }
+	            }
+	        }
             break;
 
         case ESTADO_JOGO.FASE:
@@ -76,7 +93,24 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.FIM_FASE:
-            show_debug_message("FIM_FASE ativo");
+             with (obj_fase_controller)
+	        {
+	            // Limpa a lista de palavras válidas antes de verificar
+	            ds_list_clear(global.palavras_validas);
+
+	            // Loop pelas opções de escrita (ds_list)
+	            var tamanho = ds_list_size(opcoes_fim_fase);
+	            for (var i = 0; i < tamanho; i++)
+	            {
+	                var palavra = ds_list_find_value(opcoes_fim_fase, i);
+
+	                // Se o que o jogador digitou bate com o começo da palavra
+	                if (string_copy(palavra, 1, string_length(tentativa)) == tentativa)
+	                {
+	                    ds_list_add(lista_teste, palavra);
+	                }
+	            }
+	        }
             break;
 
         case ESTADO_JOGO.COMPRA:
@@ -148,7 +182,22 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.INICIO_FASE:
-        show_debug_message("INICIO_FASE ativo");
+        palavra = global.alvo;
+		idx = string_length(global.digitado) + 1;
+
+		if (string_char_at(palavra, idx) == tecla)
+		{
+		    global.digitado += tecla;
+
+		    // completou
+		    if (idx == string_length(palavra))
+		    {
+				with(obj_fase_controller){fase_ir_para(palavra)}
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+		    }
+		}
         break;
 
     case ESTADO_JOGO.FASE:
@@ -190,7 +239,22 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.FIM_FASE:
-        show_debug_message("FIM_FASE ativo");
+        palavra = global.alvo;
+		idx = string_length(global.digitado) + 1;
+
+		if (string_char_at(palavra, idx) == tecla)
+		{
+		    global.digitado += tecla;
+
+		    // completou
+		    if (idx == string_length(palavra))
+		    {
+				with(obj_fase_controller){fase_ir_para(palavra)}
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+		    }
+		}
         break;
 
     case ESTADO_JOGO.COMPRA:

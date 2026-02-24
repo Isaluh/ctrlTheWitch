@@ -39,6 +39,7 @@
     {"id":{"name":"obj_escama","path":"objects/obj_escama/obj_escama.yy",},},
     {"id":{"name":"obj_fada","path":"objects/obj_fada/obj_fada.yy",},},
     {"id":{"name":"obj_fantasma","path":"objects/obj_fantasma/obj_fantasma.yy",},},
+    {"id":{"name":"obj_fase_controller","path":"objects/obj_fase_controller/obj_fase_controller.yy",},},
     {"id":{"name":"obj_feitico","path":"objects/obj_feitico/obj_feitico.yy",},},
     {"id":{"name":"obj_frankenstein","path":"objects/obj_frankenstein/obj_frankenstein.yy",},},
     {"id":{"name":"obj_frasco","path":"objects/obj_frasco/obj_frasco.yy",},},

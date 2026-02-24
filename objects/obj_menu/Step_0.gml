@@ -2,9 +2,9 @@ function menu_ir_para(alvo){
 	if (alvo == "Novo") {
 		// futuramente é primeiro a cutscene
 		// depois inicio fase
-		global.estado_atual_jogo = ESTADO_JOGO.FASE
+		//global.estado_atual_jogo = ESTADO_JOGO.FASE
+		global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
 		global.fase_atual = 0
-		scr_iniciar_fase(global.fase_atual)
 		room_goto(Room1)
         // Aqui você pode chamar a função para iniciar o jogo
     } else if (alvo == "Fases") {

@@ -40,7 +40,6 @@ if(item_data.estado == ESTADO_NPC.ESPERANDO_PEDIDO && palavra_final == ""){
 	show_debug_message(palavra_final)
 	item_data.palavra.visivel = true
 
-	
 	item_data.pedido_atual = [];
 	item_data.pedido_atual = scr_pegar_pedido(global.fase_atual, 1, 2);
 	
