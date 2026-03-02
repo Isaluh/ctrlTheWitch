@@ -77,6 +77,7 @@
     {"id":{"name":"scr_pegar_palavra","path":"scripts/scr_pegar_palavra/scr_pegar_palavra.yy",},},
     {"id":{"name":"scr_pegar_pedido","path":"scripts/scr_pegar_pedido/scr_pegar_pedido.yy",},},
     {"id":{"name":"scr_regras_npc","path":"scripts/scr_regras_npc/scr_regras_npc.yy",},},
+    {"id":{"name":"scr_tempo_formatado","path":"scripts/scr_tempo_formatado/scr_tempo_formatado.yy",},},
     {"id":{"name":"spr_amuleto","path":"sprites/spr_amuleto/spr_amuleto.yy",},},
     {"id":{"name":"spr_balao_pedido","path":"sprites/spr_balao_pedido/spr_balao_pedido.yy",},},
     {"id":{"name":"spr_cinzas","path":"sprites/spr_cinzas/spr_cinzas.yy",},},

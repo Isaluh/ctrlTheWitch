@@ -19,4 +19,20 @@ function fase_ir_para(alvo){
 		//se fase atual for a ultima n tem proximo -> ou vai direto pra bonus
 		scr_iniciar_fase(global.fase_atual)
     }
+	
+}
+
+//Tempo
+if (global.estado_atual_jogo == ESTADO_JOGO.FASE) {
+    global.estado_fase.tempo_correndo += 1 / room_speed;
+
+    var tempo_total = global.fases[global.fase_atual].tempo;
+    var tempo_passado = global.estado_fase.tempo_correndo;
+    var tempo_restante = max(0, tempo_total - tempo_passado);
+
+    if (tempo_restante <= 0) {
+        
+        global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE;
+        // funções de finalização, mostrar tela de fim, sei lá.
+    }
 }

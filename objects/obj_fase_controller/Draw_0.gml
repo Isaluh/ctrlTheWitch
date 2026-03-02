@@ -106,3 +106,19 @@ if (estado == ESTADO_JOGO.INICIO_FASE || estado == ESTADO_JOGO.FIM_FASE)
 	draw_set_halign(fa_left);
 	draw_set_valign(fa_top);
 }
+
+
+//Tempo
+if (estado == ESTADO_JOGO.FASE) {
+    var tempo_total = global.fases[global.fase_atual].tempo;
+    var tempo_passado = global.estado_fase.tempo_correndo;
+    var tempo_restante = max(0, tempo_total - tempo_passado);
+
+    var texto_tempo = scr_tempo_formatado(tempo_restante);
+
+    draw_set_font(fnt_textos);
+    draw_set_color(c_white);
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+    draw_text(1200, 32, texto_tempo);
+}

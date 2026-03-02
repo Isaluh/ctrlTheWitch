@@ -4,7 +4,7 @@ function scr_dados_fases()
 
     // ===== FASE 1 =====
     global.fases[0] = scr_criar_fase(1, {
-		tempo            : 240,
+		tempo            : 30,
 		mana_objetivo    : 15,
 		itens_tipos      : [TIPO_ITEM.VELA_RITUALISTICA, TIPO_ITEM.ESCAMAS_DE_DRAGAO],
         npc_tipos        : [TIPO_NPC.FRANKENSTEIN],
