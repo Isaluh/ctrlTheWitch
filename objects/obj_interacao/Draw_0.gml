@@ -70,8 +70,8 @@ draw_text(txt_x, y_txt, palavra_final);
 
 
 //VER AREA APROX
-//draw_set_color(c_purple);
-//draw_set_alpha(0.4);
-//draw_circle(item_x, item_y, area_aprox, false);
+draw_set_color(c_purple);
+draw_set_alpha(0.4);
+draw_circle(item_x, item_y, area_aprox, false);
 
-//draw_set_alpha(1);
+draw_set_alpha(1);

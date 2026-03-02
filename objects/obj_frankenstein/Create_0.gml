@@ -2,8 +2,8 @@ tipo_npc = TIPO_NPC.FRANKENSTEIN;
 
 event_inherited();
 
-image_xscale = 0.1;
-image_yscale = 0.1;
+image_xscale = 0.2;
+image_yscale = 0.2;
 
 
 item_data = {

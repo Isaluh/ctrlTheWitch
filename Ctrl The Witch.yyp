@@ -88,7 +88,7 @@
     {"id":{"name":"spr_escama","path":"sprites/spr_escama/spr_escama.yy",},},
     {"id":{"name":"spr_fada","path":"sprites/spr_fada/spr_fada.yy",},},
     {"id":{"name":"spr_fantasma","path":"sprites/spr_fantasma/spr_fantasma.yy",},},
-    {"id":{"name":"spr_fase_1","path":"sprites/spr_fase_1/spr_fase_1.yy",},},
+    {"id":{"name":"spr_fase","path":"sprites/spr_fase/spr_fase.yy",},},
     {"id":{"name":"spr_feitico","path":"sprites/spr_feitico/spr_feitico.yy",},},
     {"id":{"name":"spr_frankenstein","path":"sprites/spr_frankenstein/spr_frankenstein.yy",},},
     {"id":{"name":"spr_frasco","path":"sprites/spr_frasco/spr_frasco.yy",},},

@@ -1,11 +1,11 @@
-  palavra_final = noone;
+palavra_final = noone;
 completo = false;
 
 // altura do texto acima do objeto
 offset_y = -50;
 
 //local item / npc
-area_aprox = 70;
+area_aprox = 50;
 item_x = x;
 item_y = y;
 

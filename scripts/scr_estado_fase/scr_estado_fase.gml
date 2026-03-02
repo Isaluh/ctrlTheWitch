@@ -11,8 +11,7 @@ function scr_estado_fase(_fase_dados)
 		quantidade_clientes_atendidos : 0,
 		wpm : 0,
 		precisao : 0,
-		fase_completa : false
-		
-		
+		fase_completa : false,
+		npc_restantes : _fase_dados.npc_total,
     };
 }
