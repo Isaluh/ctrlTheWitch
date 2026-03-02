@@ -24,12 +24,13 @@ function fase_ir_para(alvo){
 
 //Tempo
 if (global.estado_atual_jogo == ESTADO_JOGO.FASE) {
-    global.estado_fase.tempo_correndo += 1 / room_speed;
+    global.estado_fase.tempo_correndo += delta_time / 1000000;
 
     var tempo_total = global.fases[global.fase_atual].tempo;
     var tempo_passado = global.estado_fase.tempo_correndo;
     var tempo_restante = max(0, tempo_total - tempo_passado);
 
+	//se tempo acabar e n tiver mais nenhum npc na tela, fim fase (tempo acabou n libera mais npc)
     if (tempo_restante <= 0) {
         
         global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE;
