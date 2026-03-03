@@ -37,3 +37,17 @@ if (global.estado_atual_jogo == ESTADO_JOGO.FASE) {
         // funções de finalização, mostrar tela de fim, sei lá.
     }
 }
+
+if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
+{
+    var objetivo = global.fases[global.fase_atual].mana_objetivo;
+    
+    // velocidade de enchimento (mana por segundo)
+    var velocidade = objetivo / 5; // enche em 5 segundos
+    
+    global.estado_fase.mana_pego += velocidade * (delta_time / 1000000);
+    
+    // trava no máximo
+    if (global.estado_fase.mana_pego > objetivo)
+        global.estado_fase.mana_pego = objetivo;
+}

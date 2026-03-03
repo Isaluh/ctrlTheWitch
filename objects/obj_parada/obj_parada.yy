@@ -34,5 +34,5 @@
     "path":"sprites/spr_parada/spr_parada.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

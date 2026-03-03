@@ -120,5 +120,70 @@ if (estado == ESTADO_JOGO.FASE) {
     draw_set_color(c_white);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
-    draw_text(1200, 32, texto_tempo);
+    draw_text(40, 226, texto_tempo);
 }
+
+// mana
+if (global.estado_atual_jogo != ESTADO_JOGO.FASE) exit;
+
+var margem = 32;
+var largura = 300;
+var altura = 26;
+
+// posição canto superior direito
+var x1 = display_get_gui_width() - largura - margem;
+var y1 = margem;
+var x2 = x1 + largura;
+var y2 = y1 + altura;
+
+var objetivo = global.fases[global.fase_atual].mana_objetivo;
+var mana = clamp(global.estado_fase.mana_pego, 0, objetivo);
+
+// porcentagem preenchida
+var porcentagem = mana / objetivo;
+var largura_preenchida = largura * porcentagem;
+
+// ===== CORES =====
+var cor_fundo = make_color_rgb(15, 25, 55);
+var cor_barra = make_color_rgb(70, 210, 255);
+
+// fundo
+draw_set_color(cor_fundo);
+draw_roundrect(x1, y1, x2, y2, false);
+
+// preenchimento
+draw_set_color(cor_barra);
+draw_roundrect(x1, y1, x1 + largura_preenchida, y2, false);
+
+// ===== DIVISÕES =====
+var divisao_largura = largura / 3;
+var valor_divisao = objetivo / 3;
+
+draw_set_color(c_white);
+draw_set_halign(fa_center);
+draw_set_valign(fa_top);
+
+for (var i = 1; i <= 3; i++)
+{
+    var xx = x1 + divisao_largura * i;
+    var valor = round(valor_divisao * i);
+    
+    // ===== DESENHAR BARRINHA (só 15 e 30) =====
+    if (i < 3)
+    {
+        draw_set_color(c_white);
+        draw_line(xx, y1, xx, y2);
+    }
+    
+    // ===== PINTAR NÚMERO SE JÁ PASSOU =====
+    if (mana >= valor)
+        draw_set_color(make_color_rgb(70, 210, 255)); // dourado ativado
+    else
+        draw_set_color(c_white); // ainda não atingido
+    
+    draw_text(xx, y2 + 6, string(valor));
+}
+
+draw_set_color(c_white);
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);
