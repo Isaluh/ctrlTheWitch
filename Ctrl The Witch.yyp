@@ -107,6 +107,7 @@
     {"id":{"name":"spr_runa","path":"sprites/spr_runa/spr_runa.yy",},},
     {"id":{"name":"spr_vampiro","path":"sprites/spr_vampiro/spr_vampiro.yy",},},
     {"id":{"name":"spr_varinha","path":"sprites/spr_varinha/spr_varinha.yy",},},
+    {"id":{"name":"spr_vela_tempo","path":"sprites/spr_vela_tempo/spr_vela_tempo.yy",},},
     {"id":{"name":"spr_vela","path":"sprites/spr_vela/spr_vela.yy",},},
     {"id":{"name":"spr_zombie","path":"sprites/spr_zombie/spr_zombie.yy",},},
   ],

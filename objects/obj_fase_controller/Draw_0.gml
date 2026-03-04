@@ -108,7 +108,22 @@ if (estado == ESTADO_JOGO.INICIO_FASE || estado == ESTADO_JOGO.FIM_FASE)
 }
 
 
-//Tempo
+////Tempo
+//if (estado == ESTADO_JOGO.FASE) {
+//    var tempo_total = global.fases[global.fase_atual].tempo;
+//    var tempo_passado = global.estado_fase.tempo_correndo;
+//    var tempo_restante = max(0, tempo_total - tempo_passado);
+
+//    var texto_tempo = scr_tempo_formatado(tempo_restante);
+
+//    draw_set_font(fnt_textos);
+//    draw_set_color(c_white);
+//    draw_set_halign(fa_left);
+//    draw_set_valign(fa_top);
+//    draw_text(40, 226, texto_tempo);
+//}
+
+// ===== VELA DE TEMPO =====
 if (estado == ESTADO_JOGO.FASE) {
     var tempo_total = global.fases[global.fase_atual].tempo;
     var tempo_passado = global.estado_fase.tempo_correndo;
@@ -116,11 +131,31 @@ if (estado == ESTADO_JOGO.FASE) {
 
     var texto_tempo = scr_tempo_formatado(tempo_restante);
 
+    // Posição da vela
+    var vela_x = 29;               
+    var vela_y = 213;              // mais para cima
+    var vela_largura = 60;        // maior largura
+    var vela_altura = 300;        // maior altura
+
+    // Calcula altura visível da vela (quanto já "queimou")
+    var proporcao_restante = tempo_restante / tempo_total;
+    var altura_visivel = vela_altura * proporcao_restante;
+
+    // Desenha a vela "acesa" usando sprite esticado
+    draw_sprite_stretched(
+        spr_vela_tempo, 0,
+        vela_x,
+        vela_y + (vela_altura - altura_visivel), // começa de cima
+        vela_largura,
+        altura_visivel
+    );
+
+    // Texto do tempo embaixo da vela
     draw_set_font(fnt_textos);
     draw_set_color(c_white);
-    draw_set_halign(fa_left);
+    draw_set_halign(fa_center);
     draw_set_valign(fa_top);
-    draw_text(40, 226, texto_tempo);
+    draw_text(vela_x + vela_largura * 0.5, vela_y + vela_altura + 10, texto_tempo);
 }
 
 // mana
