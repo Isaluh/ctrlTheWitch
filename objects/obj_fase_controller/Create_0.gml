@@ -11,3 +11,10 @@ opcoes_fim_fase = ds_list_create();
 ds_list_add(opcoes_fim_fase,
     "Menu", "Tentar", "Próximo"
 );
+
+pause_fase = ["Menu", "Tentar de novo", "Continuar"]
+opcoes_pause_fase = ds_list_create();
+
+ds_list_add(opcoes_pause_fase,
+    "Menu", "Tentar", "Continuar"
+);

@@ -3,6 +3,11 @@ var tecla = keyboard_lastchar;
 if (tecla == "") exit;
 keyboard_lastchar = "";
 
+if(keyboard_check_pressed(vk_escape)){
+	global.digitado = "";
+	global.estado_atual_jogo = ESTADO_JOGO.PAUSE
+}
+
 // Apagar (backspace)
 if (keyboard_check_pressed(vk_backspace))
 {

@@ -33,9 +33,9 @@
 //    parada.npcAtual = npc;
 //}
 
-if(global.estado_atual_jogo != ESTADO_JOGO.FASE) exit;
 if (npc_restantes <= 0) exit;
 
+var fase = global.fases[global.fase_atual]; 
 // progresso da fase (0 → 1)
 var progresso = global.estado_fase.tempo_correndo / fase.tempo;
 
@@ -43,30 +43,27 @@ var progresso = global.estado_fase.tempo_correndo / fase.tempo;
 // 🎯 DEFINIR INTERVALO DINÂMICO
 // =============================
 
+var tempo_fase_frames = fase.tempo * delta_time / 1000000;
+var intervalo_base = tempo_fase_frames / fase.npc_total;
+
 var intervalo;
 
 // BLOCO 1 — Início (0%–30%) → leve
 if (progresso < 0.3)
 {
-    intervalo = irandom_range(90, 120);
-}
-
-// BLOCO 2 — Meio (30%–75%) → ritmo principal
+    intervalo = intervalo_base * random_range(0.9, 1.2);
+}// BLOCO 2 — Meio (30%–75%) → ritmo principal
 else if (progresso < 0.75)
 {
-    intervalo = irandom_range(60, 90);
-}
-
-// BLOCO 3 — Final (75%–95%) → pico
+    intervalo = intervalo_base * random_range(0.6, 0.9);
+}// BLOCO 3 — Final (75%–95%) → pico
 else if (progresso < 0.95)
 {
-    intervalo = irandom_range(40, 70);
-}
-
-// FINALZINHO (últimos segundos) → respiro
+    intervalo = intervalo_base * random_range(0.4, 0.7);
+}// FINALZINHO (últimos segundos) → respiro
 else
 {
-    intervalo = irandom_range(80, 120);
+    intervalo = intervalo_base * random_range(0.8, 1.3);
 }
 
 // =============================

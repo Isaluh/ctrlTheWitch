@@ -1,6 +1,8 @@
 var estado = global.estado_atual_jogo;
 
-if (estado == ESTADO_JOGO.INICIO_FASE || estado == ESTADO_JOGO.FIM_FASE)
+if (estado == ESTADO_JOGO.INICIO_FASE 
+|| estado == ESTADO_JOGO.FIM_FASE 
+|| estado == ESTADO_JOGO.PAUSE)
 {
     var w = display_get_gui_width();
     var h = display_get_gui_height();
@@ -25,15 +27,20 @@ if (estado == ESTADO_JOGO.INICIO_FASE || estado == ESTADO_JOGO.FIM_FASE)
     var lista_opcoes;
 
     if (estado == ESTADO_JOGO.INICIO_FASE)
-    {
-        lista_info = info_inicio_fase;
-        lista_opcoes = opcoes_inicio_fase;
-    }
-    else
-    {
-        lista_info = info_fim_fase;
-        lista_opcoes = opcoes_fim_fase;
-    }
+	{
+		lista_info = info_inicio_fase;
+		lista_opcoes = opcoes_inicio_fase;
+	}
+	else if (estado == ESTADO_JOGO.FIM_FASE)
+	{
+		lista_info = info_fim_fase;
+		lista_opcoes = opcoes_fim_fase;
+	}
+	else if (estado == ESTADO_JOGO.PAUSE)
+	{
+		lista_info = pause_fase;
+		lista_opcoes = opcoes_pause_fase;
+	}
 
     var espacamento = 40;
     var total = array_length(lista_info);

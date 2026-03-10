@@ -7,8 +7,8 @@ function scr_dados_fases()
 		tempo            : 120,
 		mana_objetivo    : 15,
 		
-		npc_total : 18,
-		npc_spawn_duplo_chance : 10,
+		npc_total : 14,
+		npc_spawn_duplo_chance : 8,
 	
 		itens_tipos      : [TIPO_ITEM.VELA_RITUALISTICA, TIPO_ITEM.ESCAMAS_DE_DRAGAO],
         npc_tipos        : [TIPO_NPC.FRANKENSTEIN],
@@ -68,11 +68,11 @@ function scr_dados_fases()
         }
 
         global.fases[i] = scr_criar_fase(i + 1, {
-			tempo           : fase_anterior.tempo,
+			tempo           : fase_anterior.tempo + (i >= 5 ? 10 : 0),
 			mana_objetivo   : fase_anterior.mana_objetivo + 10,
 			
-			npc_total : 18 + (i * 3),
-			npc_spawn_duplo_chance : 10 + (i * 3),
+			npc_total : 14 + (i * 4),
+			npc_spawn_duplo_chance : 8 + (i * 4),
 			
 			itens_tipos     : juntar_arrays(fase_anterior.itens_tipos, novos_itens),
             npc_tipos       : juntar_arrays(fase_anterior.npc_tipos, novos_npcs),
@@ -81,11 +81,11 @@ function scr_dados_fases()
 
     // ===== FASE BÔNUS =====
     global.fase_bonus = scr_criar_fase(11, {
-		tempo           : 200,
+		tempo           : 170,
 		mana_objetivo   : 999,
 		
-		npc_total : 80,
-		npc_spawn_duplo_chance : 55,
+		npc_total : 50,
+		npc_spawn_duplo_chance : 44,
 		
 		itens_tipos     : global.fases[9].itens_tipos,
         npc_tipos       : global.fases[9].npc_tipos,
