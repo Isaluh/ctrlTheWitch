@@ -46,3 +46,30 @@ if(item_data.estado == ESTADO_NPC.ESPERANDO_PEDIDO && palavra_final == ""){
 	item_data.balao_pedido.visivel = true
 	item_data.pedido.visivel = true
 }
+
+if(item_data.estado == ESTADO_NPC.INDO_CAIXA)
+{
+    show_debug_message("devo ir caixa");
+
+    //var dx = item_data.parada_caixa.parada_x;
+    //var dy = item_data.parada_caixa.parada_y;
+    //var dist = point_distance(x, y, dx, dy);
+
+    //if (dist > 4)
+    //{
+    //    mp_potential_step(dx, dy, item_data.velocidade, false);
+    //}
+    //else
+    //{
+    //    x = dx;
+    //    y = dy;
+    //    speed = 0;
+    //    hspeed = 0;
+    //    vspeed = 0;
+
+    //    item_data.estado = ESTADO_NPC.PAGANDO; // estado final
+    //    item_data.parada_caixa.disponivel = true; // libera a caixa
+    //    item_data.parada_caixa.npcAtual = noone;
+    //    show_debug_message("NPC chegou na caixa");
+    //}
+}
