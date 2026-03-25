@@ -114,7 +114,11 @@ if (ds_list_size(alvos_lista) > 0)
 				    }
 
 				    // 4️⃣ Mudar estado do NPC
+					show_debug_message(alvo_atual);
+					show_debug_message(id); // dentro do NPC
 				    alvo_atual.item_data.estado = ESTADO_NPC.INDO_CAIXA;
+					show_debug_message(alvo_atual.item_data.sprite)
+					show_debug_message(alvo_atual.item_data.estado)
 				}
 
 				show_debug_message("entregou itens pro NPC");

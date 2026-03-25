@@ -81,6 +81,7 @@ for (var s = 0; s < quantidade_spawn; s++)
         npc.parada = parada;
         parada.disponivel = false;
         parada.npcAtual = npc;
+		npc.item_data.estado = ESTADO_NPC.INDO_PARADA;
 
         npc_restantes--;
         npc_vivos++;
