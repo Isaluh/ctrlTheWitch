@@ -23,7 +23,8 @@ var by = y + deslocamento_y - altura_balao - 10;
 draw_sprite_stretched(spr_balao_pedido, 0, bx, by, largura_balao, altura_balao);
 
 // 🔹 Desenha os itens dentro do balão
-var qtd = array_length(item_data.pedido_atual);
+var pedido = item_data.pedido_atual;
+var qtd = array_length(pedido);
 if (qtd > 0)
 {
     var margem = 16;
@@ -34,7 +35,8 @@ if (qtd > 0)
     var maior_altura = 0;
     for (var i = 0; i < qtd; i++)
     {
-        var h = sprite_get_height(item_data.pedido_atual[i]);
+        var spr = pedido[i].sprite;
+        var h = sprite_get_height(spr);
         if (h > maior_altura) maior_altura = h;
     }
 
@@ -44,7 +46,7 @@ if (qtd > 0)
     var largura_itens = 0;
     for (var i = 0; i < qtd; i++)
     {
-        var spr = item_data.pedido_atual[i];
+        var spr = pedido[i].sprite;
         largura_itens += sprite_get_width(spr) * scale;
         if (i > 0) largura_itens += espacamento;
     }
@@ -56,7 +58,9 @@ if (qtd > 0)
 
     for (var i = 0; i < qtd; i++)
     {
-        var spr = item_data.pedido_atual[i];
+        var item = pedido[i];
+        var spr = item.sprite;
+
         var item_w = sprite_get_width(spr) * scale;
         var item_h = sprite_get_height(spr) * scale;
 

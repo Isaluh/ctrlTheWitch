@@ -51,6 +51,20 @@ switch(item_data.estado)
             item_data.palavra.visivel = true;
 
             item_data.pedido_atual = scr_pegar_pedido(global.fase_atual, 1, 2);
+			
+			var valor_total = 0;
+	        for (var i = 0; i < array_length(item_data.pedido_atual); i++)
+	        {
+	            var item = item_data.pedido_atual[i];
+	            valor_total += item.valor;
+
+	            show_debug_message("Item: " + string(item.tipo) + " | valor: " + string(item.valor));
+	        }
+
+	        item_data.valor_pedido = valor_total;
+
+	        show_debug_message("Total: " + string(valor_total));
+			
 
             item_data.balao_pedido.visivel = true;
             item_data.pedido.visivel = true;
@@ -71,6 +85,7 @@ switch(item_data.estado)
     // 🔵 3. Indo pra caixa
     case ESTADO_NPC.INDO_CAIXA:
     {
+		item_data.palavra.visivel = false
         var p = item_data.parada_caixa;
 
         if (p != noone && instance_exists(p))
@@ -108,17 +123,20 @@ switch(item_data.estado)
     // 🟣 4. Pagando
     case ESTADO_NPC.PAGANDO:
     {
-		item_data.balao_pedido.visivel = true
-		item_data.palavra.visivel = true
-		item_data.pedido.visivel = true
-		item_data.pedido_atual = [spr_mana]
-        // lógica futura (tempo, dinheiro, etc)
+        item_data.balao_pedido.visivel = true;
+        item_data.palavra.visivel = true;
+        item_data.pedido.visivel = true;
     }
     break;
 	
 	// 🟠 Saindo
     case ESTADO_NPC.SAINDO:
 	{
+		item_data.pedido_atual = []
+		item_data.balao_pedido.visivel = false
+		item_data.palavra.visivel = false
+		item_data.pedido.visivel = false
+		
 	    // Direção de saída: do ponto atual para a entrada
 	    //var dx = entrada_x;
 	    //var dy = entrada_y;

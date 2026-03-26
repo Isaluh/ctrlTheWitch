@@ -2,6 +2,7 @@ if (!item_data.visivel) exit;
 
 draw_self();
 
+if(!item_data.palavra.visivel) exit;
 var y_txt = y + offset_y;
 var txt_x = x - string_width(palavra_final) / 2;
 

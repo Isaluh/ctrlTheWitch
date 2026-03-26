@@ -19,7 +19,7 @@ function verificar_pedido_inventario()
 
         for (var j = 0; j < ds_list_size(global.inventario); j++)
         {
-            if (global.inventario[| j].sprite == item_pedido)
+            if (global.inventario[| j].sprite == item_pedido.sprite)
             {
                 desbloqueia = true;
                 break;

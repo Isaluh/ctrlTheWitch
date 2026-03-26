@@ -59,71 +59,119 @@ if (ds_list_size(alvos_lista) > 0)
 				var estado_npc = alvo_atual.item_data.estado;
 				var pedido = alvo_atual.item_data.pedido_atual;
 
-				// percorre o pedido do NPC
-				for (var i = array_length(pedido) - 1; i >= 0; i--)
-				{
-				    var item_pedido = pedido[i];
+                /// =========================
+                /// 🟡 ESPERANDO PEDIDO
+                /// =========================
+                if (estado_npc == ESTADO_NPC.ESPERANDO_PEDIDO)
+                {
+                    // percorre o pedido do NPC
+                    for (var i = array_length(pedido) - 1; i >= 0; i--)
+                    {
+                        var item_pedido = pedido[i];
+                        show_debug_message("qro ver")
+                        show_debug_message(item_pedido)
+                        show_debug_message(item_pedido.sprite)
 
-				    // procura no inventário
-				    for (var j = ds_list_size(global.inventario) - 1; j >= 0; j--)
+                        // procura no inventário
+                        for (var j = ds_list_size(global.inventario) - 1; j >= 0; j--)
+                        {
+                            var item_inv = global.inventario[| j];
+
+                            if (item_inv.sprite == item_pedido.sprite)
+                            {
+                                // remove do inventário
+                                ds_list_delete(global.inventario, j);
+
+                                // remove do pedido
+                                array_delete(pedido, i, 1);
+
+                                break;
+                            }
+                        }
+                    }
+
+                    alvo_atual.item_data.pedido_atual = pedido;
+
+                    if (array_length(pedido) == 0)
+                    {
+                        show_debug_message("pedido completo");
+
+                        alvo_atual.item_data.pedido.visivel = false;
+                        alvo_atual.item_data.balao_pedido.visivel = false;
+                        alvo_atual.item_data.palavra.visivel = false;
+
+                        var total_caixas = instance_number(obj_parada_caixa);
+                        var parada_vazia = noone;
+
+                        for (var i = 0; i < total_caixas; i++)
+                        {
+                            var caixa = instance_find(obj_parada_caixa, i);
+
+                            if (caixa.disponivel)
+                            {
+                                parada_vazia = caixa;
+                                parada_vazia.disponivel = false;
+                                parada_vazia.npcAtual = alvo_atual;
+                                break;
+                            }
+                        }
+
+                        if (parada_vazia != noone)
+                        {
+                            alvo_atual.item_data.parada_caixa = parada_vazia;
+                        }
+
+                        alvo_atual.item_data.estado = ESTADO_NPC.INDO_CAIXA;
+                    }
+
+                    show_debug_message("entregou itens pro NPC");
+                }
+
+                /// =========================
+                /// 🟢 PAGANDO
+                /// =========================
+                else if (estado_npc == ESTADO_NPC.PAGANDO)
+                {
+                    // 🔹 pega regra do NPC
+				    var regra = global.regras_npc[alvo_atual.tipo_npc];
+				    if (is_undefined(regra)) regra = global.regra_padrao;
+
+				    // 🔹 paciência percentual
+				    var perc_paciencia = alvo_atual.item_data.paciencia / alvo_atual.item_data.paciencia_max;
+
+				    // 🔹 porcentagem de pagamento do NPC
+				    var perc_pagamento = regra.dinheiro_mult; // ex: 0.5 = 50%
+
+				    // 🔹 valor final
+				    var valor_base = alvo_atual.item_data.valor_pedido;
+				    var valor_final = floor(valor_base * perc_pagamento * perc_paciencia);
+
+				    // 🔹 adiciona ao mana da fase
+				    if (!is_undefined(global.estado_fase))
+				        global.estado_fase.mana_pego += valor_final;
+
+				    show_debug_message("Recebeu mana do NPC: " + string(valor_final));
+				    show_debug_message("Mana total da fase: " + string(global.estado_fase.mana_pego));
+
+				    // 🔹 atualizar pedido para mostrar apenas mana
+				    alvo_atual.item_data.pedido_atual = [
+				        { tipo: noone, sprite: spr_mana, valor: valor_final }
+				    ];
+
+				    // 🔹 guarda valor pago no NPC (para UI, se precisar)
+				    alvo_atual.item_data.valor_pedido = valor_final;
+
+				    // 🔹 libera a caixa
+				    if (instance_exists(alvo_atual.item_data.parada))
 				    {
-				        var item_inv = global.inventario[| j];
-
-				        if (item_inv.sprite == item_pedido)
-				        {
-				            // remove do inventário
-				            ds_list_delete(global.inventario, j);
-
-				            // remove do pedido
-				            array_delete(pedido, i, 1);
-
-				            break;
-				        }
-				    }
-				}
-
-				// atualiza o pedido no NPC
-				alvo_atual.item_data.pedido_atual = pedido;
-				if (array_length(pedido) == 0)
-				{
-				    show_debug_message("pedido completo");
-
-				    // esconde UI do pedido
-				    alvo_atual.item_data.pedido.visivel = false;
-				    alvo_atual.item_data.balao_pedido.visivel = false;
-					
-					alvo_atual.item_data.palavra.visivel = false;
-					
-
-				    var total_caixas = instance_number(obj_parada_caixa);
-				    var parada_vazia = noone;
-				    for (var i = 0; i < total_caixas; i++)
-				    {
-				        var caixa = instance_find(obj_parada_caixa, i);
-				        if (caixa.disponivel)
-				        {
-				            parada_vazia = caixa;
-				            parada_vazia.disponivel = false;
-				            parada_vazia.npcAtual = alvo_atual;
-				            break;
-				        }
+				        alvo_atual.item_data.parada.disponivel = true;
+				        alvo_atual.item_data.parada.npcAtual = noone;
 				    }
 
-				    if (parada_vazia != noone)
-				    {
-				        alvo_atual.item_data.parada_caixa = parada_vazia;
-				    }
-
-				    // 4️⃣ Mudar estado do NPC
-					show_debug_message(alvo_atual);
-					show_debug_message(id); // dentro do NPC
-				    alvo_atual.item_data.estado = ESTADO_NPC.INDO_CAIXA;
-					show_debug_message(alvo_atual.item_data.sprite)
-					show_debug_message(alvo_atual.item_data.estado)
-				}
-
-				show_debug_message("entregou itens pro NPC");
-			}
+				    // 🔹 muda estado do NPC para SAINDO
+				    alvo_atual.item_data.estado = ESTADO_NPC.SAINDO;
+                }
+            }
 			else
 			{
 				// comportamento normal (item → inventário)
@@ -153,10 +201,11 @@ else
     speed = 0;
 }
 
+// ===============================
 // adicionar alvo
+// ===============================
 function adicionar_alvo(novo_alvo)
 {
-	show_debug_message("adicionando alvo")
-	show_debug_message(object_get_name(novo_alvo.object_index));
+    show_debug_message("adicionando alvo: " + object_get_name(novo_alvo.object_index));
     ds_list_add(alvos_lista, novo_alvo);
 }

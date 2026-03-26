@@ -16,10 +16,10 @@ function scr_pegar_pedido(_fase_index, _min_itens, _max_itens)
     {
         var tipo_sorteado = itens_disponiveis[irandom(array_length(itens_disponiveis) - 1)];
 
-        // converte TIPO_ITEM em sprite
-        var spr = scr_get_spr_item(tipo_sorteado);
+        // 🔥 cria o item completo
+        var item = scr_itens(tipo_sorteado);
 
-        array_push(pedido, spr);
+        array_push(pedido, item);
     }
 
     return pedido;
