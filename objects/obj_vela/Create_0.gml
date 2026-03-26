@@ -3,6 +3,7 @@ event_inherited();
 item_data = {
     id: TIPO_ITEM.VELA_RITUALISTICA,
     sprite: spr_vela,
+	valor: 10,
 	tipo: TIPO_INTERACAO.ITEM,
 	minigame_tipo: "",
 	palavra: {

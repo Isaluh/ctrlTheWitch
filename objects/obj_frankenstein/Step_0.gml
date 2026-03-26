@@ -55,6 +55,15 @@ switch(item_data.estado)
             item_data.balao_pedido.visivel = true;
             item_data.pedido.visivel = true;
         }
+		
+		var dec_por_frame = 0.1; // quanto paciência diminui por step
+	    item_data.paciencia = max(item_data.paciencia - dec_por_frame, 0);
+
+	    // Opcional: se acabar a paciência, NPC vai embora
+	    if (item_data.paciencia <= 0)
+	    {
+	        item_data.estado = ESTADO_NPC.SAINDO;
+	    }
     }
     break;
 
@@ -106,4 +115,28 @@ switch(item_data.estado)
         // lógica futura (tempo, dinheiro, etc)
     }
     break;
+	
+	// 🟠 Saindo
+    case ESTADO_NPC.SAINDO:
+	{
+	    // Direção de saída: do ponto atual para a entrada
+	    //var dx = entrada_x;
+	    //var dy = entrada_y;
+	    var dx = 507;
+	    var dy = 769;
+
+	    var dist = point_distance(x, y, dx, dy);
+
+	    if (dist > 4)
+	    {
+	        // movimenta o NPC em direção à entrada
+	        mp_potential_step(dx, dy, item_data.velocidade, false);
+	    }
+	    else
+	    {
+	        // chegou no ponto de saída → destruir
+	        instance_destroy();
+	    }
+	}
+	break;
 }

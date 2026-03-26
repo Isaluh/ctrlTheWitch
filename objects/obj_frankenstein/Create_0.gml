@@ -12,6 +12,10 @@ item_data = {
     id: TIPO_NPC.FRANKENSTEIN,
     sprite: spr_frankenstein,
 	tipo: TIPO_INTERACAO.NPC,
+	valor_pedido: 0,
+	paciencia: 0,
+	paciencia_max: 30,
+	pedido_original: [],
 	pedido_atual: [],
 	velocidade : 2,
 	parada : noone,
@@ -29,4 +33,12 @@ item_data = {
 	estado: ESTADO_NPC.DE_FORA
 };
 
-atualizar_visibilidade_npc()
+// pegar a regra do NPC
+var regra = global.regras_npc[tipo_npc];
+
+// calcular paciência aplicando o tempo_mult
+item_data.paciencia_max = ceil(global.paciencia_base * (regra != undefined ? regra.tempo_mult : 1));
+item_data.paciencia = item_data.paciencia_max;
+show_debug_message(item_data.paciencia_max)
+
+atualizar_visibilidade_npc();

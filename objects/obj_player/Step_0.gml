@@ -56,6 +56,7 @@ if (ds_list_size(alvos_lista) > 0)
             // Se for NPC → entrega itens
 			if (alvo_atual.item_data.tipo == TIPO_INTERACAO.NPC)
 			{
+				var estado_npc = alvo_atual.item_data.estado;
 				var pedido = alvo_atual.item_data.pedido_atual;
 
 				// percorre o pedido do NPC
