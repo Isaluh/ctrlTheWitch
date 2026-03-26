@@ -3,7 +3,6 @@ parada_y = y;
 disponivel = true;
 npcAtual = noone;
 
-//colocar na instancia
 tipo = TIPO_PARADA.UNICA;
 
 palavra = {
@@ -20,5 +19,3 @@ pedido = {
 	itens : [],
 	visivel : false
 }
-
-subParadas = [];

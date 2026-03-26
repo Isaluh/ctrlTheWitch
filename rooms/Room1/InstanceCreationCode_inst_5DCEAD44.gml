@@ -1,0 +1,2 @@
+paradaPai = noone;
+ehAssento = true;
