@@ -19,3 +19,7 @@ pedido = {
 	itens : [],
 	visivel : false
 }
+
+
+paradaPai = noone;
+

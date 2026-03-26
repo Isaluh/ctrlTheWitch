@@ -1,2 +1,2 @@
-paradaPai = noone;
+idMesaPai = noone;
 ehAssento = false;
