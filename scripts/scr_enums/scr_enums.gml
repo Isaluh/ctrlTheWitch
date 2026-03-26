@@ -30,6 +30,12 @@ enum TIPO_ITEM {
 }
 
 
+enum TIPO_PARADA {
+    UNICA,
+    MESA,
+    APROXIMACAO
+}
+
 enum TIPO_NPC {
     GATO,
     FANTASMA, 
