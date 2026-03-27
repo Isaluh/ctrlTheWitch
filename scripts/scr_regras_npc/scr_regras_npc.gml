@@ -96,7 +96,7 @@ function scr_regras_npc(){
 	    modificar_palavra : function(palavra)
 	    {
 	        return string_upper(string_copy(palavra, 1, 1)) +
-	               string_copy(palavra, 2, 1);
+				string_copy(palavra, 2, string_length(palavra) - 1);
 	    }
 	};
 

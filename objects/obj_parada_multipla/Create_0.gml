@@ -19,5 +19,3 @@ pedido = {
 }
 
 subParadas = [];
-
-//show_debug_message(array_length(subParadas));
