@@ -15,43 +15,43 @@ if (ehAssento && paradaPai == noone && idMesaPai != noone) {
     }
 }
 
-//if (!ehAssento && npcAtual != noone && !pedido.visivel)
-//{
-//    // =============================
-//    // 🧠 PEGAR REGRA DO NPC
-//    // =============================
-//    var tipo = npcAtual.tipo_npc; // ⚠️ garante que o NPC tenha isso
-//    var regra = global.regras_npc[tipo];
+if (!ehAssento && npcAtual != noone && !palavra.visivel)
+{
+	if(npcAtual.estado = ESTADO_NPC.ESPERANDO_PEDIDO){
+		show_debug_message("sim im waiting")
+		
+		var tipo = npcAtual.variante; // ⚠️ garante que o NPC tenha isso
+	    var regra = npcAtual.regra;
 
 
-//    // =============================
-//    // 🔤 GERAR PALAVRA
-//    // =============================
-//    var palavra_base = scr_pegar_palavra();
+	    var palavra_base = scr_pegar_palavra();
 
-//    if (palavra_base != "")
-//    {
-//        var palavra_final = regra.modificar_palavra(palavra_base);
+	    if (palavra_base != "")
+	    {
+	        var palavra_final = regra.modificar_palavra(palavra_base);
 
-//        palavra.texto = palavra_final;
-//        palavra.visivel = true;
-//    }
+	        palavra.texto = palavra_final;
+	        palavra.visivel = true;
+	    }
+	}
 
-//    // =============================
-//    // 🍔 GERAR PEDIDO
-//    // =============================
-//    var fase_index = global.fase_atual;
+    
 
-//    var min_itens = 1;
-//    var max_itens = 3;
+    // =============================
+    // 🍔 GERAR PEDIDO
+    // =============================
+    //var fase_index = global.fase_atual;
 
-//    var pedido_gerado = scr_pegar_pedido(fase_index, min_itens, max_itens);
+    //var min_itens = 1;
+    //var max_itens = 3;
 
-//    pedido.itens = pedido_gerado;
-//    pedido.visivel = true;
+    //var pedido_gerado = scr_pegar_pedido(fase_index, min_itens, max_itens);
 
-//    // =============================
-//    // 💬 UI
-//    // =============================
-//    balao.visivel = true;
-//}
+    //pedido.itens = pedido_gerado;
+    //pedido.visivel = true;
+
+    //// =============================
+    //// 💬 UI
+    //// =============================
+    //balao.visivel = true;
+}

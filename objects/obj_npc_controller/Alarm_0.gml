@@ -196,15 +196,15 @@
 
 if (npc_restantes <= 0)
 {
-    show_debug_message("Todos NPCs spawnados! Saindo do script...");
+    //show_debug_message("Todos NPCs spawnados! Saindo do script...");
     exit;
 }
 
 // =============================
 // 📊 PROGRESSO DA FASE
 var progresso = global.estado_fase.tempo_correndo / fase.tempo;
-show_debug_message("Progresso da fase: " + string(progresso));
-show_debug_message("NPCs restantes antes do spawn: " + string(npc_restantes));
+//show_debug_message("Progresso da fase: " + string(progresso));
+//show_debug_message("NPCs restantes antes do spawn: " + string(npc_restantes));
 
 // =============================
 // ⏱ INTERVALO DINÂMICO
@@ -212,19 +212,19 @@ var intervalo_base = (fase.tempo * room_speed) / fase.npc_total;
 var intervalo;
 
 if (progresso < 0.3){
-    show_debug_message("Bloco 1: spawn inicial (intervalo mais espaçado)");
+    //show_debug_message("Bloco 1: spawn inicial (intervalo mais espaçado)");
     intervalo = intervalo_base * random_range(0.9, 1.2);
 }
 else if (progresso < 0.75){
-    show_debug_message("Bloco 2: spawn médio (intervalo mais rápido)");
+    //show_debug_message("Bloco 2: spawn médio (intervalo mais rápido)");
     intervalo = intervalo_base * random_range(0.6, 0.9);
 }
 else if (progresso < 0.95){
-    show_debug_message("Bloco 3: spawn intenso (intervalo mínimo)");
+    //show_debug_message("Bloco 3: spawn intenso (intervalo mínimo)");
     intervalo = intervalo_base * random_range(0.4, 0.7);
 }
 else{
-    show_debug_message("Bloco final: spawn fase final (intervalo variável)");
+    //show_debug_message("Bloco final: spawn fase final (intervalo variável)");
     intervalo = intervalo_base * random_range(0.8, 1.3);
 }
 
@@ -240,23 +240,23 @@ if (progresso > 0.4 && npc_restantes > 1)
 
 if (spawn_duplo)
 {
-    show_debug_message("Tentativa de SPAWN DUPLO...");
+    //show_debug_message("Tentativa de SPAWN DUPLO...");
     var mesa = pegar_parada_livre("duplo"); // só pega mesas de 2 assentos
     if (mesa != noone)
     {
         spawn_npc("duplo", mesa);
         spawn_npc("duplo", mesa);
-        show_debug_message("SPAWN DUPLO ativado na mesa " + string(mesa));
+        //show_debug_message("SPAWN DUPLO ativado na mesa " + string(mesa));
     }
     else
     {
-        show_debug_message("Nenhuma mesa de 2 assentos disponível, spawn normal");
+        //show_debug_message("Nenhuma mesa de 2 assentos disponível, spawn normal");
         spawn_npc("normal");
     }
 }
 else
 {
-    show_debug_message("Spawn normal");
+    //show_debug_message("Spawn normal");
     spawn_npc("normal");
 }
 
@@ -265,7 +265,7 @@ else
 if (irandom(100) < 15)
 {
     intervalo += 40;
-    show_debug_message("Micro pausa aplicada (+40 frames)");
+    //show_debug_message("Micro pausa aplicada (+40 frames)");
 }
 
 // =============================
@@ -273,7 +273,7 @@ if (irandom(100) < 15)
 if (npc_restantes > 0)
 {
     alarm[0] = intervalo;
-    show_debug_message("Próximo spawn agendado em: " + string(intervalo) + " frames");
+    //show_debug_message("Próximo spawn agendado em: " + string(intervalo) + " frames");
 }
 else
 {
@@ -286,18 +286,32 @@ else
 
 function spawn_npc(tipo_spawn, mesa_alvo)
 {
-    show_debug_message("Spawnando NPC do tipo: " + tipo_spawn);
+    //show_debug_message("Spawnando NPC do tipo: " + tipo_spawn);
     var parada;
-    if (tipo_spawn == "duplo" && !is_undefined(mesa_alvo))
-        parada = mesa_alvo; // mesa já passada
-    else
+	if (tipo_spawn == "duplo" && !is_undefined(mesa_alvo))
+    {
+        // pega um assento livre da mesa
+        var assentos = mesa_alvo.subParadas;
+
+        for (var i = 0; i < array_length(assentos); i++)
+        {
+            var a = assentos[i];
+
+            if (instance_exists(a) && a.disponivel)
+            {
+                parada = a;
+                break;
+            }
+        }
+    }
+    else {
         parada = pegar_parada_livre(tipo_spawn);
 
-	show_debug_message(parada.ehAssento)
-	show_debug_message(parada.area_x)
+	//show_debug_message(parada.ehAssento)
+	//show_debug_message(parada.area_x)
     if (parada == noone)
     {
-        show_debug_message("Nenhuma parada livre disponível para spawn de NPC");
+        //show_debug_message("Nenhuma parada livre disponível para spawn de NPC");
         return;
     }
 
@@ -309,7 +323,7 @@ function spawn_npc(tipo_spawn, mesa_alvo)
     npc.parada = parada;
     npc.visivel = true;
     parada.disponivel = false;
-	show_debug_message(parada.disponivel)
+	//show_debug_message(parada.disponivel)
     parada.npcAtual = npc;
 
     npc.estado = ESTADO_NPC.INDO_PARADA;
@@ -317,7 +331,7 @@ function spawn_npc(tipo_spawn, mesa_alvo)
     npc_restantes--;
     npc_vivos++;
 
-    show_debug_message("NPC spawnado. Restam " + string(npc_restantes) + " NPCs.");
+    //show_debug_message("NPC spawnado. Restam " + string(npc_restantes) + " NPCs.");
 }
 
 // =============================
@@ -334,21 +348,44 @@ function pegar_parada_livre(tipo_spawn)
         if (tipo_spawn == "normal")
         {
             // Apenas paradas únicas ou mesas pequenas
-            if (variante == TIPO_PARADA.UNICA){
-				show_debug_message(parada.area_x)
+            if (variante == TIPO_PARADA.UNICA && !ehAssento){
                 array_push(livres, id);
 			}
             else if (variante == TIPO_PARADA.MESA && array_length(subParadas) == 1){
-                array_push(livres, id);
+				for (var i = 0; i < array_length(subParadas); i++)
+				{
+				    var assento = subParadas[i];
+
+				    if (instance_exists(assento) && assento.disponivel)
+				    {
+				        array_push(livres, assento);
+				    }
+				}
 			}
         }
         else if (tipo_spawn == "duplo")
-        {
-            // Apenas mesas de 2 assentos livres
-            if (variante == TIPO_PARADA.MESA && array_length(subParadas) == 2)
-                array_push(livres, id);
-        }
-    }
+		{
+		    if (variante == TIPO_PARADA.MESA && array_length(subParadas) == 2)
+		    {
+		        var livres_count = 0;
+
+		        for (var i = 0; i < array_length(subParadas); i++)
+		        {
+		            var assento = subParadas[i];
+
+		            if (instance_exists(assento) && assento.disponivel)
+		            {
+		                livres_count++;
+		            }
+		        }
+
+		        if (livres_count >= 2)
+		        {
+		            array_push(livres, id);
+		        }
+		    }
+		}
+	}
 
     if (array_length(livres) == 0) return noone;
 
@@ -362,4 +399,5 @@ function escolher_tipo_npc()
 {
     var lista = fase.npc_tipos;
     return lista[irandom(array_length(lista) - 1)];
+}
 }
