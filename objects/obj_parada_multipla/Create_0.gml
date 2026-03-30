@@ -1,7 +1,4 @@
-parada_x = x;
-parada_y = y;
-
-tipo = TIPO_PARADA.MESA;
+variante = TIPO_PARADA.MESA;
 
 palavra = {
 	texto : "",

@@ -1,8 +1,16 @@
-if (ehAssento && other.paradaPai == noone) {
-    with (obj_parada_multipla) {
-        if (idMesa == other.idMesaPai) {
+if (ehAssento && paradaPai == noone && idMesaPai != noone) {
+    
+    // Procura a mesa com id correspondente
+    with (obj_parada) {
+        if (variante == TIPO_PARADA.MESA && idMesa == other.idMesaPai) {
+            
+            // Seta a mesa como "pai" da parada
             other.paradaPai = id;
+            
+            // Adiciona este assento na lista de subParadas da mesa
             array_push(subParadas, other.id);
+			show_debug_message("Assento " + string(other.id) + " associado à mesa " + string(id));
+            show_debug_message("SubParadas da mesa " + string(id) + ": " + string(array_length(subParadas)));
         }
     }
 }

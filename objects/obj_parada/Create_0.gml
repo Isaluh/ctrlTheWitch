@@ -1,9 +1,6 @@
-parada_x = x;
-parada_y = y;
-disponivel = true;
-npcAtual = noone;
+event_inherited();
 
-tipo = TIPO_PARADA.UNICA;
+npcAtual = noone;
 
 palavra = {
 	texto : "",
@@ -20,6 +17,5 @@ pedido = {
 	visivel : false
 }
 
-
 paradaPai = noone;
-
+subParadas = [];

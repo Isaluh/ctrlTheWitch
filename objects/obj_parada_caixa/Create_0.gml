@@ -1,4 +1,4 @@
-parada_x = x
-parada_y = y
-disponivel = true
-npcAtual = noone
+event_inherited();
+
+variante = TIPO_PARADA.APROXIMACAO
+npcs = ds_list_create()
