@@ -32,10 +32,20 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 	    }
 	    break;
 
+	    // 🟢 2. Esperando pedido
+	    case ESTADO_NPC.ESPERANDO_PEDIDO:
+	    {
+			
+			var dec_por_frame = 0.1;
+		    tempo.correndo = max(tempo.correndo - dec_por_frame, 0);
 
-	//    // 🟢 2. Esperando pedido
-	//    case ESTADO_NPC.ESPERANDO_PEDIDO:
-	//    {
+		    // Opcional: se acabar a paciência, NPC vai embora
+		    if (tempo.correndo <= 0)
+		    {
+		        estado = ESTADO_NPC.SAINDO;
+		    }
+			
+			
 	//        if (palavra_final == "")
 	//        {
 	//            var nova_palavra = scr_pegar_palavra();
@@ -77,8 +87,8 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 	//	    {
 	//	        item_data.estado = ESTADO_NPC.SAINDO;
 	//	    }
-	//    }
-	//    break;
+	    }
+	    break;
 
 
 	//    // 🔵 3. Indo pra caixa
@@ -128,33 +138,33 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 	//    }
 	//    break;
 	
-	//	// 🟠 Saindo
-	//    case ESTADO_NPC.SAINDO:
-	//	{
+		// 🟠 Saindo
+	    case ESTADO_NPC.SAINDO:
+		{
 	//		item_data.pedido_atual = []
 	//		item_data.balao_pedido.visivel = false
 	//		item_data.palavra.visivel = false
 	//		item_data.pedido.visivel = false
 		
-	//	    // Direção de saída: do ponto atual para a entrada
-	//	    //var dx = entrada_x;
-	//	    //var dy = entrada_y;
-	//	    var dx = 507;
-	//	    var dy = 769;
+		    // Direção de saída: do ponto atual para a entrada
+		    //var dx = entrada_x;
+		    //var dy = entrada_y;
+		    var dx = 507;
+		    var dy = 769;
 
-	//	    var dist = point_distance(x, y, dx, dy);
+		    var dist = point_distance(x, y, dx, dy);
 
-	//	    if (dist > 4)
-	//	    {
-	//	        // movimenta o NPC em direção à entrada
-	//	        mp_potential_step(dx, dy, item_data.velocidade, false);
-	//	    }
-	//	    else
-	//	    {
-	//	        // chegou no ponto de saída → destruir
-	//	        instance_destroy();
-	//	    }
-	//	}
-	//	break;
+		    if (dist > 4)
+		    {
+		        // movimenta o NPC em direção à entrada
+		        mp_potential_step(dx, dy, velocidade, false);
+		    }
+		    else
+		    {
+		        // chegou no ponto de saída → destruir
+		        instance_destroy();
+		    }
+		}
+		break;
 	}
 }

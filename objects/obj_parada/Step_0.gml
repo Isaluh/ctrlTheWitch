@@ -15,43 +15,34 @@ if (ehAssento && paradaPai == noone && idMesaPai != noone) {
     }
 }
 
-if (!ehAssento && npcAtual != noone && !palavra.visivel)
+if (npcAtual != noone && npcAtual.estado == ESTADO_NPC.ESPERANDO_PEDIDO) 
 {
-	if(npcAtual.estado = ESTADO_NPC.ESPERANDO_PEDIDO){
-		show_debug_message("sim im waiting")
-		
-		var tipo = npcAtual.variante; // ⚠️ garante que o NPC tenha isso
-	    var regra = npcAtual.regra;
-
-
-	    var palavra_base = scr_pegar_palavra();
-
-	    if (palavra_base != "")
-	    {
-	        var palavra_final = regra.modificar_palavra(palavra_base);
-
-	        palavra.texto = palavra_final;
-	        palavra.visivel = true;
-	    }
-	}
-
-    
-
-    // =============================
-    // 🍔 GERAR PEDIDO
-    // =============================
-    //var fase_index = global.fase_atual;
-
-    //var min_itens = 1;
-    //var max_itens = 3;
-
-    //var pedido_gerado = scr_pegar_pedido(fase_index, min_itens, max_itens);
-
-    //pedido.itens = pedido_gerado;
-    //pedido.visivel = true;
-
-    //// =============================
-    //// 💬 UI
-    //// =============================
-    //balao.visivel = true;
+    if (!ehAssento && !palavra.visivel) 
+    {
+        var palavra_base = scr_pegar_palavra();
+        if (palavra_base != "")
+        {
+            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
+            palavra.texto = palavra_final;
+            palavra.visivel = true;
+        }
+		var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+		pedido.itens = pedido_gerado;
+		pedido.visivel = true;
+		balao.visivel = true;
+    }
+    else if (ehAssento && paradaPai != noone && !paradaPai.palavra.visivel) 
+    {
+        var palavra_base = scr_pegar_palavra();
+        if (palavra_base != "")
+        {
+            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
+            paradaPai.palavra.texto = palavra_final;
+            paradaPai.palavra.visivel = true;
+        }
+		var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+		paradaPai.pedido.itens = pedido_gerado;
+		paradaPai.pedido.visivel = true;
+		paradaPai.balao.visivel = true;
+    }
 }
