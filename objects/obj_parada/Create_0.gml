@@ -3,6 +3,7 @@ event_inherited();
 npcAtual = noone;
 
 palavra = {
+	original: "",
 	texto : "",
 	visivel: false,
 	bloqueada: true,

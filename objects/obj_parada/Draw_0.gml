@@ -80,23 +80,42 @@ if (!ehAssento && balao.visivel)
     }
 }
 
-if(npcAtual == noone) exit;
+var npc_para_barra = noone;
 
-var npc_para_barra;
-if (ehAssento && paradaPai != noone && array_length(paradaPai.subParadas) > 0)
+// =============================
+// 🪑 PARÁVEL
+if (ehParavel && paradaPai == noone)
 {
-    // pega o npcAtual do primeiro assento da mesa
-    var primeiro_assento_id = paradaPai.subParadas[0];
-    with (id == primeiro_assento_id) {
-        npc_para_barra = npcAtual;
-    }
+    if (!instance_exists(npcAtual)) exit;
+
+    npc_para_barra = npcAtual;
 }
 else
 {
-    npc_para_barra = npcAtual;
+    // =============================
+    // 🍽️ MESA (não parável)
+
+    var achou = false;
+
+    for (var i = 0; i < array_length(subParadas); i++)
+    {
+        var a = subParadas[i];
+
+        if (instance_exists(a) && instance_exists(a.npcAtual))
+        {
+            npc_para_barra = a.npcAtual;
+            achou = true;
+            break;
+        }
+    }
+
+    if (!achou) exit;
 }
 
-if (npc_para_barra != noone && npc_para_barra.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
+// =============================
+// 🎯 DESENHO DA BARRA
+
+if (instance_exists(npc_para_barra) && npc_para_barra.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
 {
     var barra_largura = 60;
     var barra_altura = 8;
@@ -107,13 +126,11 @@ if (npc_para_barra != noone && npc_para_barra.estado == ESTADO_NPC.ESPERANDO_PED
     var bx_barra = x - barra_largura/2;
     var by_barra = offset_y_barra;
 
-    // fundo da barra
     draw_set_color(c_black);
     draw_rectangle(bx_barra - 1, by_barra - 1, bx_barra + barra_largura + 1, by_barra + barra_altura + 1, false);
 
-    // barra de progresso
     draw_set_color(c_yellow);
     draw_rectangle(bx_barra, by_barra, bx_barra + barra_largura * perc, by_barra + barra_altura, false);
 
-    draw_set_color(c_white); // reset
+    draw_set_color(c_white);
 }

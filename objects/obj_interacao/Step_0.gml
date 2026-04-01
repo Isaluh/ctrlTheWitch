@@ -43,6 +43,24 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 		    if (tempo.correndo <= 0)
 		    {
 		        estado = ESTADO_NPC.SAINDO;
+				var p = 0
+				if(parada.ehAssento){
+					p = parada.paradaPai
+					parada.disponivel = true
+					parada.npcAtual = noone
+				}else{
+					p = parada
+				}
+				scr_devolver_palavra(p.palavra.original)
+				p.disponivel = true
+				p.balao.visivel = false
+				p.palavra.texto = ""
+				p.palavra.visivel = false
+				p.palavra.bloqueada = true
+				p.pedido.itens = []
+				p.pedido.visivel = false
+				p.npcAtual = noone
+				p.palavra.original = ""
 		    }
 			
 			

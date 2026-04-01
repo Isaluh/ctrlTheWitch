@@ -129,6 +129,11 @@ function spawn_npc(tipo_spawn, mesa_alvo)
     parada.disponivel = false;
 	//show_debug_message(parada.disponivel)
     parada.npcAtual = npc;
+	
+	if (parada.ehAssento)
+	{
+	    parada.paradaPai.disponivel = false;
+	}
 
     npc.estado = ESTADO_NPC.INDO_PARADA;
 

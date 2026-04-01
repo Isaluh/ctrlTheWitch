@@ -22,6 +22,7 @@ if (npcAtual != noone && npcAtual.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
         var palavra_base = scr_pegar_palavra();
         if (palavra_base != "")
         {
+			palavra.original = palavra_base
             var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
             palavra.texto = palavra_final;
             palavra.visivel = true;
