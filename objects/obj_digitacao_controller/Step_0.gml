@@ -38,12 +38,12 @@ if (global.alvo == noone)
 	            var tamanho = ds_list_size(opcoes_escrita);
 	            for (var i = 0; i < tamanho; i++)
 	            {
-	                var palavra = ds_list_find_value(opcoes_escrita, i);
+	                var p = ds_list_find_value(opcoes_escrita, i);
 
 	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(palavra, 1, string_length(tentativa)) == tentativa)
+	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
 	                {
-	                    ds_list_add(lista_teste, palavra);
+	                    ds_list_add(lista_teste, p);
 	                }
 	            }
 	        }
@@ -63,31 +63,52 @@ if (global.alvo == noone)
 	            var tamanho = ds_list_size(opcoes_inicio_fase);
 	            for (var i = 0; i < tamanho; i++)
 	            {
-	                var palavra = ds_list_find_value(opcoes_inicio_fase, i);
+	                var p = ds_list_find_value(opcoes_inicio_fase, i);
 
 	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(palavra, 1, string_length(tentativa)) == tentativa)
+	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
 	                {
-	                    ds_list_add(lista_teste, palavra);
+	                    ds_list_add(lista_teste, p);
 	                }
 	            }
 	        }
             break;
 
         case ESTADO_JOGO.FASE:
-            with (obj_interacao)
+			with (obj_interacao)
 		    {
 				ds_list_clear(global.palavras_validas);
-
-		        if (string_copy(palavra_final, 1, string_length(tentativa)) == tentativa)
-		        {
-					if (!completo && !item_data.palavra.bloqueada)
+				
+				if(tipo_interacao == TIPO_INTERACAO.ITEM){
+					show_debug_message(palavra.texto)
+					show_debug_message(tentativa)
+					if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
 			        {
-			            ds_list_add(lista_teste, id);
-			        }
-		        }
+						show_debug_message("entrou: " + string(palavra.texto))
+						if (!completo && !palavra.bloqueada)
+				        {
+							show_debug_message("nao completa e nao bloqueada")
+				            ds_list_add(lista_teste, id);
+				        }
+					}
+				}
 		    }
-            break;
+            //with (obj_parada)
+		    //{
+			//	ds_list_clear(global.palavras_validas);
+			//	show_debug_message(palavra.texto)
+			//	show_debug_message(tentativa)
+		    //    if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
+		    //    {
+			//		show_debug_message("entrou: " + string(palavra.texto))
+			//		if (!completo && !palavra.bloqueada)
+			//        {
+			//			show_debug_message("nao completa e nao bloqueada")
+			//            ds_list_add(lista_teste, id);
+			//        }
+		    //    }
+		    //}
+            //break;
 
         case ESTADO_JOGO.MINIGAME:
             show_debug_message("MINIGAME ativo");
@@ -107,12 +128,12 @@ if (global.alvo == noone)
 	            var tamanho = ds_list_size(opcoes_fim_fase);
 	            for (var i = 0; i < tamanho; i++)
 	            {
-	                var palavra = ds_list_find_value(opcoes_fim_fase, i);
+	                var p = ds_list_find_value(opcoes_fim_fase, i);
 
 	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(palavra, 1, string_length(tentativa)) == tentativa)
+	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
 	                {
-	                    ds_list_add(lista_teste, palavra);
+	                    ds_list_add(lista_teste, p);
 	                }
 	            }
 	        }
@@ -164,17 +185,17 @@ if (global.alvo == noone)
 
 switch (global.estado_atual_jogo) {
     case ESTADO_JOGO.MENU:
-		var palavra = global.alvo;
+		var p = global.alvo;
 		var idx = string_length(global.digitado) + 1;
 
-		if (string_char_at(palavra, idx) == tecla)
+		if (string_char_at(p, idx) == tecla)
 		{
 		    global.digitado += tecla;
 
 		    // completou
-		    if (idx == string_length(palavra))
+		    if (idx == string_length(p))
 		    {
-				with(obj_menu){menu_ir_para(palavra)}
+				with(obj_menu){menu_ir_para(p)}
 		        global.digitado = "";
 		        global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);
@@ -187,17 +208,17 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.INICIO_FASE:
-        palavra = global.alvo;
+        p = global.alvo;
 		idx = string_length(global.digitado) + 1;
 
-		if (string_char_at(palavra, idx) == tecla)
+		if (string_char_at(p, idx) == tecla)
 		{
 		    global.digitado += tecla;
 
 		    // completou
-		    if (idx == string_length(palavra))
+		    if (idx == string_length(p))
 		    {
-				with(obj_fase_controller){fase_ir_para(palavra)}
+				with(obj_fase_controller){fase_ir_para(p)}
 		        global.digitado = "";
 		        global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);
@@ -206,19 +227,20 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.FASE:
-        palavra = global.alvo.palavra_final;
+        p = global.alvo.palavra.texto;
 		idx = string_length(global.digitado) + 1;
 
-		if (string_char_at(palavra, idx) == tecla)
+		if (string_char_at(p, idx) == tecla)
 		{
 		    global.digitado += tecla;
 
 		    // completou
-		    if (idx == string_length(palavra))
+		    if (idx == string_length(p))
 		    {
 				global.alvo.completo = true
 				global.digitado = ""
-				global.alvo.palavra_final = scr_pegar_palavra()
+				//so quando player chegar q muda palavra
+				//global.alvo.palavra_final = scr_pegar_palavra()
 				global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);
 		    }
@@ -226,9 +248,9 @@ switch (global.estado_atual_jogo) {
 		else
 		{
 		    // erro com palavra ativa
-		    if (ds_list_find_index(global.palavras.erradas, palavra) == -1)
+		    if (ds_list_find_index(global.palavras.erradas, p) == -1)
 		    {
-		        ds_list_add(global.palavras.erradas, palavra);
+		        ds_list_add(global.palavras.erradas, p);
 		    }
 
 		    // ignora letra
@@ -244,17 +266,17 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.FIM_FASE:
-        palavra = global.alvo;
+        p = global.alvo;
 		idx = string_length(global.digitado) + 1;
 
-		if (string_char_at(palavra, idx) == tecla)
+		if (string_char_at(p, idx) == tecla)
 		{
 		    global.digitado += tecla;
 
 		    // completou
-		    if (idx == string_length(palavra))
+		    if (idx == string_length(p))
 		    {
-				with(obj_fase_controller){fase_ir_para(palavra)}
+				with(obj_fase_controller){fase_ir_para(p)}
 		        global.digitado = "";
 		        global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);

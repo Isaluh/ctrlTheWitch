@@ -1,3 +1,5 @@
+completo = false
+
 function atualizar_visibilidade_itens()
 {
     var fase = global.fases[global.fase_atual];

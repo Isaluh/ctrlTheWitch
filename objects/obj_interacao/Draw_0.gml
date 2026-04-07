@@ -2,13 +2,78 @@ if (!visivel) exit;
 
 draw_self();
 
-if(tipo_interacao == TIPO_INTERACAO.ITEM && palavra.visivel) {
-	var y_txt = y + -50;
-	var txt_x = x - string_width(palavra.texto) / 2;
+if(tipo_interacao == TIPO_INTERACAO.ITEM) {
+	if(palavra.texto != "" && palavra.visivel){
+		var y_txt = y + -50;
+		var txt_x = x - string_width(palavra.texto) / 2;
+		
+		if(palavra.bloqueada){
+			draw_set_alpha(0.8);
+			draw_set_color(c_white);
+		}
+		
+		draw_text(txt_x, y_txt, palavra.texto);
+		draw_set_alpha(1);
+	    draw_set_color(c_white);
+		
+		if (global.alvo == id)
+		{
+		    var len = string_length(global.digitado);
+
+		    draw_text_color(
+		        txt_x, y_txt,
+		        string_copy(palavra.texto, 1, len),
+		        c_lime, c_lime, c_lime, c_lime, 1
+		    );
+
+		    draw_text(
+		        txt_x + string_width(string_copy(palavra.texto, 1, len)),
+		        y_txt,
+		        string_copy(palavra.texto, len + 1, string_length(palavra.texto))
+		    );
+
+		    exit;
+		}
+
+		// PALAVRAS CANDIDATAS
+		if (ds_list_find_index(global.palavras_validas, id) != -1)
+		{
+		    var len = string_length(global.digitado);
+
+		    draw_text_color(
+		        txt_x, y_txt,
+		        string_copy(palavra.texto, 1, len),
+		        make_color_rgb(0, 200, 0),
+		        make_color_rgb(0, 200, 0),
+		        make_color_rgb(0, 200, 0),
+		        make_color_rgb(0, 200, 0),
+		        1
+		    );
+
+		    draw_text(
+		        txt_x + string_width(string_copy(palavra.texto, 1, len)),
+		        y_txt,
+		        string_copy(palavra.texto, len + 1, string_length(palavra.texto))
+		    );
+
+		    exit;
+		}
 
 
-	draw_text(txt_x, y_txt, palavra.texto);
+		// NORMAL
+		draw_text(txt_x, y_txt, palavra.texto);
+
+	    exit;
+	}
+	
 }
+
+//VER AREA APROX
+//draw_set_color(c_purple);
+//draw_set_alpha(0.4);
+//draw_circle(item_x, item_y, area_aprox, false);
+//draw_set_alpha(1);
+
 
 
 //BALAO NPC (PAGANDO)
