@@ -186,3 +186,37 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 		break;
 	}
 }
+
+// reação apenas
+if (completo)
+{
+    if (instance_exists(obj_player))
+    {
+        obj_player.adicionar_alvo(id);
+    }
+    completo = false;
+}
+
+
+function verificar_pedido_inventario()
+{
+    var desbloqueia = false;
+
+    for (var i = 0; i < array_length(parada.pedido.itens); i++)
+    {
+        var item_pedido = parada.pedido.itens[i];
+
+        for (var j = 0; j < ds_list_size(global.inventario); j++)
+        {
+            if (global.inventario[| j].sprite == item_pedido.sprite)
+            {
+                desbloqueia = true;
+                break;
+            }
+        }
+
+        if (desbloqueia) break;
+    }
+
+    parada.palavra.bloqueada = !desbloqueia;
+}

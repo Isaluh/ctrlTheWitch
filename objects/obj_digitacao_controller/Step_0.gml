@@ -75,40 +75,36 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.FASE:
+			ds_list_clear(global.palavras_validas);
 			with (obj_interacao)
 		    {
-				ds_list_clear(global.palavras_validas);
-				
 				if(tipo_interacao == TIPO_INTERACAO.ITEM){
-					show_debug_message(palavra.texto)
-					show_debug_message(tentativa)
 					if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
 			        {
-						show_debug_message("entrou: " + string(palavra.texto))
+						show_debug_message("entrou interacao: " + string(palavra.texto))
 						if (!completo && !palavra.bloqueada)
 				        {
-							show_debug_message("nao completa e nao bloqueada")
 				            ds_list_add(lista_teste, id);
 				        }
 					}
 				}
 		    }
-            //with (obj_parada)
-		    //{
-			//	ds_list_clear(global.palavras_validas);
-			//	show_debug_message(palavra.texto)
-			//	show_debug_message(tentativa)
-		    //    if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
-		    //    {
-			//		show_debug_message("entrou: " + string(palavra.texto))
-			//		if (!completo && !palavra.bloqueada)
-			//        {
-			//			show_debug_message("nao completa e nao bloqueada")
-			//            ds_list_add(lista_teste, id);
-			//        }
-		    //    }
-		    //}
-            //break;
+			
+            with (obj_parada)
+		    {
+				show_debug_message(palavra.texto)
+				show_debug_message(tentativa)
+		        if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
+		        {
+					show_debug_message("entrou parada: " + string(palavra.texto))
+					if (!completo && !palavra.bloqueada)
+			        {
+						show_debug_message("nao completa e nao bloqueada")
+			            ds_list_add(lista_teste, id);
+			        }
+		        }
+		    }
+            break;
 
         case ESTADO_JOGO.MINIGAME:
             show_debug_message("MINIGAME ativo");
