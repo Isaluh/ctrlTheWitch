@@ -8,9 +8,8 @@ function atualizar_visibilidade_itens()
 	if (visivel)
     {
 		palavra.texto = scr_pegar_palavra();
-		show_debug_message(palavra.texto)
 		palavra.visivel = visivel;
-		show_debug_message(palavra.visivel)
+		palavra.bloqueada = false
     }else{
 		instance_destroy()
 	}

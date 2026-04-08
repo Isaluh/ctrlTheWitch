@@ -59,10 +59,8 @@ if(tipo_interacao == TIPO_INTERACAO.ITEM) {
 		    exit;
 		}
 
-
 		// NORMAL
 		draw_text(txt_x, y_txt, palavra.texto);
-
 	    exit;
 	}
 	
