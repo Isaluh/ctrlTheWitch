@@ -8,26 +8,35 @@ if (ds_list_size(alvos_lista) > 0)
 	    var alvo_y;
 
 	    // Se for NPC, usa a parada
-	    if (alvo_atual.tipo_interacao == TIPO_INTERACAO.NPC)
-	    {
-	        if (instance_exists(alvo_atual.parada))
-	        {
-	            alvo_x = alvo_atual.parada.x;
-	            alvo_y = alvo_atual.parada.y;
-	        }
-	        else
-	        {
-	            // fallback (caso não tenha parada)
-	            alvo_x = alvo_atual.x;
-	            alvo_y = alvo_atual.y;
-	        }
-	    }
-       else
-	    {
-	        // Item continua como antes
-	        alvo_x = alvo_atual.area_x;
-	        alvo_y = alvo_atual.area_y;
-	    }
+	   // if (alvo_atual.tipo_interacao == TIPO_INTERACAO.NPC)
+	   // {
+		//	show_debug_message("é npc")
+	   //     if (instance_exists(alvo_atual.parada))
+	   //     {
+	   //         alvo_x = alvo_atual.parada.x;
+	   //         alvo_y = alvo_atual.parada.y;
+	   //     }
+	   //     else
+	   //     {
+	   //         // fallback (caso não tenha parada)
+	   //         alvo_x = alvo_atual.x;
+	   //         alvo_y = alvo_atual.y;
+	   //     }
+	   // }
+       //else
+	   // {
+	   //     // Item continua como antes
+	   //     alvo_x = alvo_atual.area_x;
+	   //     alvo_y = alvo_atual.area_y;
+	   // }
+	   
+	   if (alvo_atual.object_index == obj_parada && alvo_atual.paradaPai != noone)
+		{
+			alvo_atual = alvo_atual.paradaPai;
+		}
+
+		alvo_x = alvo_atual.area_x;
+		alvo_y = alvo_atual.area_y;
 
 	    var dist = point_distance(x, y, alvo_x, alvo_y);
 
@@ -54,10 +63,16 @@ if (ds_list_size(alvos_lista) > 0)
 			
 			
             // Se for NPC → entrega itens
-			if (alvo_atual.tipo_interacao == TIPO_INTERACAO.NPC)
+			if (alvo_atual.object_index == obj_parada)
 			{
+				if(alvo_atual.npcAtual == noone) exit
+				alvo_atual = alvo_atual.npcAtual
+				
 				var estado_npc = alvo_atual.estado;
 				var p = alvo_atual.parada.pedido.itens;
+				if(alvo_atual.parada.ehAssento){
+					p = alvo_atual.parada.paradaPai.pedido.itens;
+				}
 
                 /// =========================
                 /// 🟡 ESPERANDO PEDIDO
@@ -90,12 +105,12 @@ if (ds_list_size(alvos_lista) > 0)
                         }
                     }
 
-                    alvo_atual.parada.pedido.itens = pedido;
+                    alvo_atual.parada.pedido.itens = p;
 
                     if (array_length(p) == 0)
                     {
                         show_debug_message("pedido completo");
-
+						
                         //alvo_atual.parada.pedido.visivel = false;
                         //alvo_atual.item_data.balao_pedido.visivel = false;
                         //alvo_atual.item_data.palavra.visivel = false;
@@ -124,6 +139,18 @@ if (ds_list_size(alvos_lista) > 0)
                         //alvo_atual.item_data.estado = ESTADO_NPC.INDO_CAIXA;
 						alvo_atual.estado = ESTADO_NPC.SAINDO;
                     }
+					else{
+						if(alvo_atual.parada.ehAssento){
+							scr_devolver_palavra(alvo_atual.parada.paradaPai.palavra.original)
+							alvo_atual.parada.paradaPai.palavra.original = scr_pegar_palavra()
+							alvo_atual.parada.paradaPai.palavra.texto = alvo_atual.regra.modificar_palavra(alvo_atual.parada.paradaPai.palavra.original)
+						}
+						else{
+							scr_devolver_palavra(alvo_atual.parada.palavra.original)
+							alvo_atual.parada.palavra.original = scr_pegar_palavra()
+							alvo_atual.parada.palavra.texto = alvo_atual.regra.modificar_palavra(alvo_atual.parada.palavra.original)
+						}
+					}
 
                     show_debug_message("entregou itens pro NPC");
                 }
@@ -177,11 +204,13 @@ if (ds_list_size(alvos_lista) > 0)
 			{
 				// comportamento normal (item → inventário)
 				ds_list_add(global.inventario, alvo_atual);
+				scr_devolver_palavra(alvo_atual.palavra.texto)
+				alvo_atual.palavra.texto = scr_pegar_palavra()
 			}
 			
 			with(obj_interacao){
 				if(tipo_interacao == TIPO_INTERACAO.NPC && parada.pedido.visivel == true){
-					show_debug_message(string(item_data.sprite))
+					show_debug_message(string(sprite))
 					show_debug_message("indo pra interacao")
 					verificar_pedido_inventario()
 				}

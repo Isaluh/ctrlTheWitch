@@ -1,3 +1,5 @@
+event_inherited();
+
 if (ehAssento && paradaPai == noone && idMesaPai != noone) {
     
     // Procura a mesa com id correspondente
@@ -15,35 +17,90 @@ if (ehAssento && paradaPai == noone && idMesaPai != noone) {
     }
 }
 
-if (npcAtual != noone && npcAtual.estado == ESTADO_NPC.ESPERANDO_PEDIDO) 
+if (npcAtual != noone) 
 {
-    if (!ehAssento && !palavra.visivel) 
-    {
-        var palavra_base = scr_pegar_palavra();
-        if (palavra_base != "")
-        {
-			palavra.original = palavra_base
-            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
-            palavra.texto = palavra_final;
-            palavra.visivel = true;
-        }
-		var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
-		pedido.itens = pedido_gerado;
-		pedido.visivel = true;
-		balao.visivel = true;
-    }
-    else if (ehAssento && paradaPai != noone && !paradaPai.palavra.visivel) 
-    {
-        var palavra_base = scr_pegar_palavra();
-        if (palavra_base != "")
-        {
-            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
-            paradaPai.palavra.texto = palavra_final;
-            paradaPai.palavra.visivel = true;
-        }
-		var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
-		paradaPai.pedido.itens = pedido_gerado;
-		paradaPai.pedido.visivel = true;
-		paradaPai.balao.visivel = true;
-    }
+	switch(npcAtual.estado){
+		case  ESTADO_NPC.ESPERANDO_PEDIDO:
+			if (!ehAssento && !palavra.visivel) 
+		    {
+		        var palavra_base = scr_pegar_palavra();
+		        if (palavra_base != "")
+		        {
+					palavra.original = palavra_base
+		            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
+		            palavra.texto = palavra_final;
+		            palavra.visivel = true;
+		        }
+				var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				pedido.itens = pedido_gerado;
+				pedido.visivel = true;
+				balao.visivel = true;
+		    }
+		    else if (ehAssento && paradaPai != noone && !paradaPai.palavra.visivel) 
+		    {
+		        var palavra_base = scr_pegar_palavra();
+		        if (palavra_base != "")
+		        {
+		            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
+		            paradaPai.palavra.texto = palavra_final;
+		            paradaPai.palavra.visivel = true;
+		        }
+				var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				paradaPai.pedido.itens = pedido_gerado;
+				paradaPai.pedido.visivel = true;
+				paradaPai.balao.visivel = true;
+		    }
+		break
+		
+		case ESTADO_NPC.INDO_CAIXA:
+			var p = noone
+			if(!ehAssento && palavra.texto != ""){
+				p = id
+			}
+			else if(ehAssento && paradaPai.palavra.texto != ""){
+				p = paradaPai
+			}
+
+			if(p != noone){
+				show_debug_message("indo caixa")
+				scr_devolver_palavra(p.palavra.original)
+				p.palavra.original = ""
+				p.palavra.texto = ""
+				p.palavra.visivel = false
+				p.palavra.bloqueada = true
+				p.balao.visivel = false
+				p.pedido.visivel = false
+				p.pedido.itens = []
+				p.disponivel = true
+				p.npcAtual = noone
+				npcAtual = noone
+			}
+		break
+		
+		case ESTADO_NPC.SAINDO:
+			p = noone
+			if(!ehAssento && palavra.texto != ""){
+				p = id
+			}
+			else if(ehAssento && paradaPai.palavra.texto != ""){
+				p = paradaPai
+			}
+
+			if(p != noone){
+				show_debug_message("saindo")
+				scr_devolver_palavra(p.palavra.original)
+				p.palavra.original = ""
+				p.palavra.texto = ""
+				p.palavra.visivel = false
+				p.palavra.bloqueada = true
+				p.balao.visivel = false
+				p.pedido.visivel = false
+				p.pedido.itens = []
+				p.disponivel = true
+				p.npcAtual = noone
+				npcAtual = noone
+			}
+		break
+	}
+    
 }

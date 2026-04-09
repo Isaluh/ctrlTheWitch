@@ -99,7 +99,6 @@ if (global.alvo == noone)
 					show_debug_message("entrou parada: " + string(palavra.texto))
 					if (!completo && !palavra.bloqueada)
 			        {
-						show_debug_message("nao completa e nao bloqueada")
 			            ds_list_add(lista_teste, id);
 			        }
 		        }
@@ -224,6 +223,7 @@ switch (global.estado_atual_jogo) {
 
     case ESTADO_JOGO.FASE:
         p = global.alvo.palavra.texto;
+		show_debug_message("palavra alvo: " + string(p))
 		idx = string_length(global.digitado) + 1;
 
 		if (string_char_at(p, idx) == tecla)
@@ -233,10 +233,9 @@ switch (global.estado_atual_jogo) {
 		    // completou
 		    if (idx == string_length(p))
 		    {
+				show_debug_message("foi completo!")
 				global.alvo.completo = true
 				global.digitado = ""
-				//so quando player chegar q muda palavra
-				//global.alvo.palavra_final = scr_pegar_palavra()
 				global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);
 		    }
