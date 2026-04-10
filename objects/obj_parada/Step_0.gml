@@ -35,6 +35,9 @@ if (npcAtual != noone)
 				pedido.itens = pedido_gerado;
 				pedido.visivel = true;
 				balao.visivel = true;
+				with(obj_interacao){
+					verificar_pedido_inventario()
+				}
 		    }
 		    else if (ehAssento && paradaPai != noone && !paradaPai.palavra.visivel) 
 		    {
@@ -49,6 +52,9 @@ if (npcAtual != noone)
 				paradaPai.pedido.itens = pedido_gerado;
 				paradaPai.pedido.visivel = true;
 				paradaPai.balao.visivel = true;
+				with(obj_interacao){
+					verificar_pedido_inventario()
+				}
 		    }
 		break
 		

@@ -73,42 +73,80 @@ if(tipo_interacao == TIPO_INTERACAO.ITEM) {
 //draw_set_alpha(1);
 
 
+if (balao.visivel)
+{
+    var largura_balao = 150;
+    var altura_balao  = 92;
 
-//BALAO NPC (PAGANDO)
+    // =========================
+    // OFFSET (ACIMA DA CABEÇA)
+    // =========================
+    var offset_cabeca = 90;
 
-//// Só desenha se o balão estiver visível
-//if (!item_data.balao_pedido.visivel) return;
+    var by = y - altura_balao - offset_cabeca;
+    var bx = x - largura_balao / 2;
 
-//// 🔹 Tamanho fixo do balão
-//var largura_balao = 150;
-//var altura_balao  = 92;
+    // =========================
+    // BALÃO
+    // =========================
+    draw_sprite_stretched(
+        spr_balao_pedido,
+        0,
+        bx,
+        by,
+        largura_balao,
+        altura_balao
+    );
 
-//// Margem vertical acima do NPC
-//var deslocamento_y = offset_y != undefined ? offset_y : -50;
+    // =========================
+    // MANA (CENTRALIZADO E ESCALADO)
+    // =========================
+    var escala_mana = 28 / sprite_get_height(spr_mana);
 
-//// Posição centralizada acima do NPC
-//var bx = x - largura_balao / 2;
-//var by = y + deslocamento_y - altura_balao - 10;
+    draw_sprite_ext(
+        spr_mana,
+        0,
+        bx + largura_balao / 2,
+        by + altura_balao / 2,
+        escala_mana,
+        escala_mana,
+        0,
+        c_white,
+        1
+    );
 
-//// 🔹 Desenha o balão
-//draw_sprite_stretched(spr_balao_pedido, 0, bx, by, largura_balao, altura_balao);
+    // =========================
+    // BARRA DE PACIÊNCIA
+    // =========================
+    var barra_largura = 60;
+    var barra_altura  = 8;
 
-//// 🔹 DESENHA APENAS UM ITEM (spr_mana)
-//var tamanho_max_item = 28;
+    var offset_y_barra = by + altura_balao + 5;
 
-//// pega tamanho do sprite
-//var spr = spr_mana;
-//var scale = tamanho_max_item / sprite_get_height(spr);
+    var perc = clamp(
+        tempo.correndo / tempo.max,
+        0, 1
+    );
 
-//// desenha centralizado no balão
-//draw_sprite_ext(
-//    spr,
-//    0,
-//    bx + largura_balao / 2,
-//    by + altura_balao / 2,
-//    scale,
-//    scale,
-//    0,
-//    c_white,
-//    1
-//);
+    var bx_barra = x - barra_largura / 2;
+    var by_barra = offset_y_barra;
+
+    draw_set_color(c_black);
+    draw_rectangle(
+        bx_barra - 1, by_barra - 1,
+        bx_barra + barra_largura + 1,
+        by_barra + barra_altura + 1,
+        false
+    );
+
+    draw_set_color(c_yellow);
+    draw_rectangle(
+        bx_barra,
+        by_barra,
+        bx_barra + barra_largura * perc,
+        by_barra + barra_altura,
+        false
+    );
+
+    draw_set_color(c_white);
+}

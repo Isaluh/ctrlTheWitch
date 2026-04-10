@@ -35,6 +35,28 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 	    // 🟢 2. Esperando pedido
 	    case ESTADO_NPC.ESPERANDO_PEDIDO:
 	    {
+			if(valor == 0){
+				var valor_total = 0;
+				var par = noone
+				if(!parada.ehAssento){
+					par = parada
+				}
+				else if(parada.ehAssento){
+					par = parada.paradaPai
+				}
+			
+			    for (var i = 0; i < array_length(par.pedido.itens); i++)
+			    {
+			        var item = par.pedido.itens[i];
+			        valor_total += item.valor;
+
+			        show_debug_message("Item: " + string(item.tipo) + " | valor: " + string(item.valor));
+			    }
+
+			    valor = valor_total;
+
+			    show_debug_message("Total: " + string(valor_total));
+			}
 			
 			var dec_por_frame = 0.1;
 		    tempo.correndo = max(tempo.correndo - dec_por_frame, 0);
@@ -43,118 +65,62 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 		    if (tempo.correndo <= 0)
 		    {
 		        estado = ESTADO_NPC.SAINDO;
-				//var p = 0
-				//if(parada.ehAssento){
-				//	p = parada.paradaPai
-				//	parada.disponivel = true
-				//	parada.npcAtual = noone
-				//}else{
-				//	p = parada
-				//}
-				//scr_devolver_palavra(p.palavra.original)
-				//p.disponivel = true
-				//p.balao.visivel = false
-				//p.palavra.texto = ""
-				//p.palavra.visivel = false
-				//p.palavra.bloqueada = true
-				//p.pedido.itens = []
-				//p.pedido.visivel = false
-				//p.npcAtual = noone
-				//p.palavra.original = ""
 		    }
-			
-			
-	//        if (palavra_final == "")
-	//        {
-	//            var nova_palavra = scr_pegar_palavra();
-
-	//            var regra = global.regras_npc[tipo_npc];
-	//            if (is_undefined(regra)) regra = global.regra_padrao;
-
-	//            palavra_final = regra.modificar_palavra(nova_palavra);
-
-	//            show_debug_message(palavra_final);
-
-	//            item_data.palavra.visivel = true;
-
-	//            item_data.pedido_atual = scr_pegar_pedido(global.fase_atual, 1, 2);
-			
-	//			var valor_total = 0;
-	//	        for (var i = 0; i < array_length(item_data.pedido_atual); i++)
-	//	        {
-	//	            var item = item_data.pedido_atual[i];
-	//	            valor_total += item.valor;
-
-	//	            show_debug_message("Item: " + string(item.tipo) + " | valor: " + string(item.valor));
-	//	        }
-
-	//	        item_data.valor_pedido = valor_total;
-
-	//	        show_debug_message("Total: " + string(valor_total));
-			
-
-	//            item_data.balao_pedido.visivel = true;
-	//            item_data.pedido.visivel = true;
-	//        }
 		
-	//		var dec_por_frame = 0.1; // quanto paciência diminui por step
-	//	    item_data.paciencia = max(item_data.paciencia - dec_por_frame, 0);
+	    }
+	    break;
+		//MELHORAR AQUI O APROXIMACAO
+	    // 🔵 3. Indo pra caixa
+	    case ESTADO_NPC.INDO_CAIXA:
+	    {
+	        var p = parada;
 
-	//	    // Opcional: se acabar a paciência, NPC vai embora
-	//	    if (item_data.paciencia <= 0)
-	//	    {
-	//	        item_data.estado = ESTADO_NPC.SAINDO;
-	//	    }
+	        if (p != noone && instance_exists(p))
+	        {
+	            var dx = p.area_x;
+	            var dy = p.area_y;
+
+	            var dist = point_distance(x, y, dx, dy);
+
+	            if (dist <= p.area_aprox)
+	            {
+	                mp_potential_step(dx, dy, velocidade, false);
+	            }
+	            else
+	            {
+	                x = dx;
+	                y = dy;
+
+	                speed = 0;
+	                hspeed = 0;
+	                vspeed = 0;
+
+	                estado = ESTADO_NPC.PAGANDO;
+
+	                show_debug_message("NPC chegou na caixa");
+	            }
+	        }
 	    }
 	    break;
 
 
-	//    // 🔵 3. Indo pra caixa
-	//    case ESTADO_NPC.INDO_CAIXA:
-	//    {
-	//		item_data.palavra.visivel = false
-	//        var p = item_data.parada_caixa;
+	    // 🟣 4. Pagando
+	    case ESTADO_NPC.PAGANDO:
+	    {
+			// balao de npc ja é com "pedido" pagamento
+	        balao.visivel = true;
+			tempo.correndo = tempo.max
+			
+			var dec_por_frame = 0.1;
+		    tempo.correndo = max(tempo.correndo - dec_por_frame, 0);
 
-	//        if (p != noone && instance_exists(p))
-	//        {
-	//            var dx = p.parada_x;
-	//            var dy = p.parada_y;
-
-	//            var dist = point_distance(x, y, dx, dy);
-
-	//            if (dist > 4)
-	//            {
-	//                mp_potential_step(dx, dy, item_data.velocidade, false);
-	//            }
-	//            else
-	//            {
-	//                x = dx;
-	//                y = dy;
-
-	//                speed = 0;
-	//                hspeed = 0;
-	//                vspeed = 0;
-
-	//                item_data.estado = ESTADO_NPC.PAGANDO;
-
-	//                p.disponivel = true;
-	//                p.npcAtual = noone;
-
-	//                show_debug_message("NPC chegou na caixa");
-	//            }
-	//        }
-	//    }
-	//    break;
-
-
-	//    // 🟣 4. Pagando
-	//    case ESTADO_NPC.PAGANDO:
-	//    {
-	//        item_data.balao_pedido.visivel = true;
-	//        item_data.palavra.visivel = true;
-	//        item_data.pedido.visivel = true;
-	//    }
-	//    break;
+		    // Opcional: se acabar a paciência, NPC vai embora
+		    if (tempo.correndo <= 0)
+		    {
+		        estado = ESTADO_NPC.SAINDO;
+		    }
+	    }
+	    break;
 	
 		// 🟠 Saindo
 	    case ESTADO_NPC.SAINDO:
@@ -200,11 +166,24 @@ if (completo)
 
 function verificar_pedido_inventario()
 {
+	if(tipo_interacao != TIPO_INTERACAO.NPC) exit
+	if(estado != ESTADO_NPC.ESPERANDO_PEDIDO) exit
+	if(parada == noone) exit
+	
+	var p = noone
+	if(!parada.ehAssento){
+		p = parada
+	}
+	else if(parada.ehAssento){
+		p = parada.paradaPai
+	}
+	
+	show_debug_message("verificando pedidos")
     var desbloqueia = false;
 
-    for (var i = 0; i < array_length(parada.pedido.itens); i++)
+    for (var i = 0; i < array_length(p.pedido.itens); i++)
     {
-        var item_pedido = parada.pedido.itens[i];
+        var item_pedido = p.pedido.itens[i];
 
         for (var j = 0; j < ds_list_size(global.inventario); j++)
         {
@@ -218,5 +197,5 @@ function verificar_pedido_inventario()
         if (desbloqueia) break;
     }
 
-    parada.palavra.bloqueada = !desbloqueia;
+    p.palavra.bloqueada = !desbloqueia;
 }

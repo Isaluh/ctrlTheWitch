@@ -12,6 +12,9 @@ if (keyboard_check(vk_tab))
             if (index < ds_list_size(global.inventario))
             {
                 ds_list_delete(global.inventario, index);
+				with(obj_interacao){
+					verificar_pedido_inventario()
+				}
                 show_debug_message("Removeu slot: " + string(index));
             }
 

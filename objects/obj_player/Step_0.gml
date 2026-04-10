@@ -6,29 +6,6 @@ if (ds_list_size(alvos_lista) > 0)
     {
 		var alvo_x;
 	    var alvo_y;
-
-	    // Se for NPC, usa a parada
-	   // if (alvo_atual.tipo_interacao == TIPO_INTERACAO.NPC)
-	   // {
-		//	show_debug_message("é npc")
-	   //     if (instance_exists(alvo_atual.parada))
-	   //     {
-	   //         alvo_x = alvo_atual.parada.x;
-	   //         alvo_y = alvo_atual.parada.y;
-	   //     }
-	   //     else
-	   //     {
-	   //         // fallback (caso não tenha parada)
-	   //         alvo_x = alvo_atual.x;
-	   //         alvo_y = alvo_atual.y;
-	   //     }
-	   // }
-       //else
-	   // {
-	   //     // Item continua como antes
-	   //     alvo_x = alvo_atual.area_x;
-	   //     alvo_y = alvo_atual.area_y;
-	   // }
 	   
 	   if (alvo_atual.object_index == obj_parada && alvo_atual.paradaPai != noone)
 		{
@@ -111,33 +88,15 @@ if (ds_list_size(alvos_lista) > 0)
                     {
                         show_debug_message("pedido completo");
 						
-                        //alvo_atual.parada.pedido.visivel = false;
-                        //alvo_atual.item_data.balao_pedido.visivel = false;
-                        //alvo_atual.item_data.palavra.visivel = false;
+                        var caixa = instance_find(obj_parada_caixa, 0);
 
-                        //var total_caixas = instance_number(obj_parada_caixa);
-                        //var parada_vazia = noone;
+						if (caixa != noone)
+						{
+							ds_list_add(caixa.npcs, alvo_atual);
+							alvo_atual.parada = caixa;
+						}
 
-                        //for (var i = 0; i < total_caixas; i++)
-                        //{
-                        //    var caixa = instance_find(obj_parada_caixa, i);
-
-                        //    if (caixa.disponivel)
-                        //    {
-                        //        parada_vazia = caixa;
-                        //        parada_vazia.disponivel = false;
-                        //        parada_vazia.npcAtual = alvo_atual;
-                        //        break;
-                        //    }
-                        //}
-
-                        //if (parada_vazia != noone)
-                        //{
-                        //    alvo_atual.item_data.parada_caixa = parada_vazia;
-                        //}
-
-                        //alvo_atual.item_data.estado = ESTADO_NPC.INDO_CAIXA;
-						alvo_atual.estado = ESTADO_NPC.SAINDO;
+						alvo_atual.estado = ESTADO_NPC.INDO_CAIXA;
                     }
 					else{
 						if(alvo_atual.parada.ehAssento){
@@ -208,16 +167,19 @@ if (ds_list_size(alvos_lista) > 0)
 				alvo_atual.palavra.texto = scr_pegar_palavra()
 			}
 			
-			with(obj_interacao){
-				if(tipo_interacao == TIPO_INTERACAO.NPC && parada.pedido.visivel == true){
-					show_debug_message(string(sprite))
-					show_debug_message("indo pra interacao")
-					verificar_pedido_inventario()
-				}
-			}
+			//with(obj_interacao){
+			//	if(tipo_interacao == TIPO_INTERACAO.NPC && parada.pedido.visivel == true){
+			//		show_debug_message(string(sprite))
+			//		show_debug_message("indo pra interacao")
+			//		verificar_pedido_inventario()
+			//	}
+			//}
 
             // Remove da lista de alvos
             ds_list_delete(alvos_lista, 0);
+			with(obj_interacao){
+				verificar_pedido_inventario()
+			}
         }
     }
     else
