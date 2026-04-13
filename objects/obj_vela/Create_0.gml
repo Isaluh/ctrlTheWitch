@@ -16,9 +16,6 @@ palavra = {
 	visivel : false,
 	bloqueada : true
 }
-area_aprox = 50
-area_x = x
-area_y = y
 
 atualizar_visibilidade_itens()
 

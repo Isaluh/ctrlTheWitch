@@ -43,11 +43,27 @@ if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
     var objetivo = global.fases[global.fase_atual].mana_objetivo;
     
     // velocidade de enchimento (mana por segundo)
-    var velocidade = objetivo / 5; // enche em 5 segundos
+    //var velocidade = objetivo / 5; // enche em 5 segundos
     
-    global.estado_fase.mana_pego += velocidade * (delta_time / 1000000);
+    //global.estado_fase.mana_pego += velocidade * (delta_time / 1000000);
     
     // trava no máximo
     if (global.estado_fase.mana_pego > objetivo)
         global.estado_fase.mana_pego = objetivo;
+		
+	// ===== animação suave =====
+    var alvo = global.estado_fase.mana_pego;
+    var velocidade = 10;
+
+    mana_visual = lerp(
+        mana_visual,
+        alvo,
+        velocidade * (delta_time / 1000000)
+    );
+
+    // trava final
+    if (abs(mana_visual - alvo) < 0.01)
+    {
+        mana_visual = alvo;
+    }
 }

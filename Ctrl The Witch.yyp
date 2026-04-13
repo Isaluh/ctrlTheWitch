@@ -29,6 +29,7 @@
   "name":"Ctrl The Witch",
   "resources":[
     {"id":{"name":"fnt_textos","path":"fonts/fnt_textos/fnt_textos.yy",},},
+    {"id":{"name":"obj_caixa","path":"objects/obj_caixa/obj_caixa.yy",},},
     {"id":{"name":"obj_colisao","path":"objects/obj_colisao/obj_colisao.yy",},},
     {"id":{"name":"obj_digitacao_controller","path":"objects/obj_digitacao_controller/obj_digitacao_controller.yy",},},
     {"id":{"name":"obj_escama","path":"objects/obj_escama/obj_escama.yy",},},
@@ -64,6 +65,7 @@
     {"id":{"name":"spr_devolver_palavra","path":"scripts/spr_devolver_palavra/spr_devolver_palavra.yy",},},
     {"id":{"name":"spr_amuleto","path":"sprites/spr_amuleto/spr_amuleto.yy",},},
     {"id":{"name":"spr_balao_pedido","path":"sprites/spr_balao_pedido/spr_balao_pedido.yy",},},
+    {"id":{"name":"spr_caixa","path":"sprites/spr_caixa/spr_caixa.yy",},},
     {"id":{"name":"spr_cinzas","path":"sprites/spr_cinzas/spr_cinzas.yy",},},
     {"id":{"name":"spr_colisao","path":"sprites/spr_colisao/spr_colisao.yy",},},
     {"id":{"name":"spr_demonio","path":"sprites/spr_demonio/spr_demonio.yy",},},

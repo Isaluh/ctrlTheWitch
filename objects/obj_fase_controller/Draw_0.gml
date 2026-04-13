@@ -179,11 +179,10 @@ var x2 = x1 + largura;
 var y2 = y1 + altura;
 
 var objetivo = global.fases[global.fase_atual].mana_objetivo;
-var mana = clamp(global.estado_fase.mana_pego, 0, objetivo);
+var mana = clamp(mana_visual, 0, objetivo);
 
 // porcentagem preenchida
-var porcentagem = mana / objetivo;
-var largura_preenchida = largura * porcentagem;
+var largura_preenchida = (mana / objetivo) * largura;
 
 // ===== CORES =====
 var cor_fundo = make_color_rgb(15, 25, 55);

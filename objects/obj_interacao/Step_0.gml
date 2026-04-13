@@ -69,7 +69,6 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 		
 	    }
 	    break;
-		//MELHORAR AQUI O APROXIMACAO
 	    // 🔵 3. Indo pra caixa
 	    case ESTADO_NPC.INDO_CAIXA:
 	    {
@@ -82,15 +81,12 @@ if(tipo_interacao == TIPO_INTERACAO.NPC){
 
 	            var dist = point_distance(x, y, dx, dy);
 
-	            if (dist <= p.area_aprox)
+	            if (dist > p.area_aprox)
 	            {
 	                mp_potential_step(dx, dy, velocidade, false);
 	            }
 	            else
 	            {
-	                x = dx;
-	                y = dy;
-
 	                speed = 0;
 	                hspeed = 0;
 	                vspeed = 0;

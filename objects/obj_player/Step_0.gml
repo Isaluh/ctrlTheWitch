@@ -112,59 +112,55 @@ if (ds_list_size(alvos_lista) > 0)
 					}
 
                     show_debug_message("entregou itens pro NPC");
-                }
-
-                /// =========================
-                /// 🟢 PAGANDO
-                /// =========================
-                else if (estado_npc == ESTADO_NPC.PAGANDO)
-                {
-                    //// 🔹 pega regra do NPC
-				    //var regra = global.regras_npc[alvo_atual.tipo_npc];
-				    //if (is_undefined(regra)) regra = global.regra_padrao;
-
-				    //// 🔹 paciência percentual
-				    //var perc_paciencia = alvo_atual.item_data.paciencia / alvo_atual.item_data.paciencia_max;
-
-				    //// 🔹 porcentagem de pagamento do NPC
-				    //var perc_pagamento = regra.dinheiro_mult; // ex: 0.5 = 50%
-
-				    //// 🔹 valor final
-				    //var valor_base = alvo_atual.item_data.valor_pedido;
-				    //var valor_final = floor(valor_base * perc_pagamento * perc_paciencia);
-
-				    //// 🔹 adiciona ao mana da fase
-				    //if (!is_undefined(global.estado_fase))
-				    //    global.estado_fase.mana_pego += valor_final;
-
-				    //show_debug_message("Recebeu mana do NPC: " + string(valor_final));
-				    //show_debug_message("Mana total da fase: " + string(global.estado_fase.mana_pego));
-
-				    //// 🔹 atualizar pedido para mostrar apenas mana
-				    //alvo_atual.item_data.pedido_atual = [
-				    //    { tipo: noone, sprite: spr_mana, valor: valor_final }
-				    //];
-
-				    //// 🔹 guarda valor pago no NPC (para UI, se precisar)
-				    //alvo_atual.item_data.valor_pedido = valor_final;
-
-				    //// 🔹 libera a caixa
-				    //if (instance_exists(alvo_atual.item_data.parada))
-				    //{
-				    //    alvo_atual.item_data.parada.disponivel = true;
-				    //    alvo_atual.item_data.parada.npcAtual = noone;
-				    //}
-
-				    //// 🔹 muda estado do NPC para SAINDO
-				    //alvo_atual.item_data.estado = ESTADO_NPC.SAINDO;
-                }
+                }          
             }
 			else
 			{
-				// comportamento normal (item → inventário)
-				ds_list_add(global.inventario, alvo_atual);
-				scr_devolver_palavra(alvo_atual.palavra.texto)
-				alvo_atual.palavra.texto = scr_pegar_palavra()
+				/// =========================
+                /// 🟢 PAGANDO
+                /// =========================
+                if (alvo_atual.variante == TIPO_ITEM.CAIXA)
+				{
+					with (obj_parada_caixa)
+				        {
+				            var total = ds_list_size(npcs);
+
+				                // Loop em todos NPCs da lista
+				                for (var i = 0; i < total; i++)
+				                {
+				                    var npc = npcs[| i];
+
+				                    if (instance_exists(npc))
+				                    {
+				                        var valor = npc.valor;
+
+				                        // Soma no mana da fase
+				                        global.estado_fase.mana_pego += valor;
+
+				                        // Debug
+				                        show_debug_message("NPC pagou: " + string(valor));
+
+				                        // Zera valor
+				                        npc.valor = 0;
+										npc.balao.visivel = false
+
+				                        // Muda estado
+				                        npc.estado = ESTADO_NPC.SAINDO;
+				                    }
+				                }
+
+				                // Limpa a lista da caixa
+				                ds_list_clear(npcs);
+				        }
+				   show_debug_message("Mana total: " + string(global.estado_fase.mana_pego));
+				}
+				else{
+					// comportamento normal (item → inventário)
+					ds_list_add(global.inventario, alvo_atual);
+					scr_devolver_palavra(alvo_atual.palavra.texto)
+					alvo_atual.palavra.texto = scr_pegar_palavra()
+				}
+				
 			}
 			
 			//with(obj_interacao){
