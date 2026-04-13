@@ -1,42 +1,19 @@
-palavra_final = noone;
-completo = false;
-
-// altura do texto acima do objeto
-offset_y = -50;
-
-//local item / npc
-area_aprox = 50;
-item_x = x;
-item_y = y;
-
+area_aprox = 50
+area_x = x
+area_y = y
+completo = false
 
 function atualizar_visibilidade_itens()
 {
     var fase = global.fases[global.fase_atual];
-    item_data.visivel = array_contains(fase.itens_tipos, item_data.id);
+    visivel = array_contains(fase.itens_tipos, variante);
 	
-	if (item_data.visivel)
+	if (visivel)
     {
-		palavra_final = scr_pegar_palavra();
-		item_data.palavra.visivel = item_data.visivel;
+		palavra.texto = scr_pegar_palavra();
+		palavra.visivel = visivel;
+		palavra.bloqueada = false
     }else{
 		instance_destroy()
 	}
 }
-
-
-function atualizar_visibilidade_npc()
-{
-	show_debug_message("Ja tem palavra?")
-	show_debug_message(palavra_final)
-    var fase = global.fases[global.fase_atual];
-    item_data.visivel = array_contains(fase.npc_tipos, item_data.id);
-	palavra_final =  "";
-	
-    if (item_data.visivel)
-    {
-		 show_debug_message(string(tipo_npc))
-		 scr_init_npc(tipo_npc);
-    }
-}
-

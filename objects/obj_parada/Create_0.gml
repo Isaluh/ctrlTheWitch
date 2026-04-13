@@ -1,4 +1,22 @@
-parada_x = x
-parada_y = y
-disponivel = true
-npcAtual = noone
+event_inherited();
+
+npcAtual = noone;
+
+palavra = {
+	original: "",
+	texto : "",
+	visivel: false,
+	bloqueada: true,
+}
+
+balao = {
+	visivel: false
+}
+
+pedido = {
+	itens : [],
+	visivel : false
+}
+
+paradaPai = noone;
+subParadas = [];

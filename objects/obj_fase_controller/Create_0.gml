@@ -1,3 +1,4 @@
+mana_visual = 0;
 info_inicio_fase = ["Fase 1", "Menu", "Iniciar"]
 opcoes_inicio_fase = ds_list_create();
 

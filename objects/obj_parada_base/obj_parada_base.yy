@@ -1,9 +1,12 @@
 {
   "$GMObject":"",
-  "%Name":"obj_parada_multipla",
-  "eventList":[],
+  "%Name":"obj_parada_base",
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
-  "name":"obj_parada_multipla",
+  "name":"obj_parada_base",
   "overriddenProperties":[],
   "parent":{
     "name":"objects",
@@ -27,10 +30,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_parada_multipla",
-    "path":"sprites/spr_parada_multipla/spr_parada_multipla.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

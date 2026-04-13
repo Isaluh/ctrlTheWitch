@@ -1,16 +1,20 @@
 event_inherited();
 
-item_data = {
-    id: TIPO_ITEM.GRIMORIO,
-    sprite: spr_grimorio,
-	valor: 40,
-	tipo: TIPO_INTERACAO.ITEM,
-	minigame_tipo: "",
-	palavra: {
-        visivel: false,
-        bloqueada: false
-    },
-	visivel : false
-};
+sprite = spr_grimorio
+tipo_interacao = TIPO_INTERACAO.ITEM
+variante = TIPO_ITEM.GRIMORIO
+visivel = false
+tempo = {
+	max : 0,
+	correndo : 0
+}
+valor = 20
+
+minigame = noone
+palavra = {
+	texto : "",
+	visivel : false,
+	bloqueada : true
+}
 
 atualizar_visibilidade_itens()

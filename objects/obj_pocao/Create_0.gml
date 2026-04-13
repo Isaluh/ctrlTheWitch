@@ -1,16 +1,20 @@
 event_inherited();
 
-item_data = {
-    id: TIPO_ITEM.POCAO,
-    sprite: spr_pocao,
-	valor: 18,
-	tipo: TIPO_INTERACAO.ITEM,
-	minigame_tipo: "POCAO",
-	palavra: {
-        visivel: false,
-        bloqueada: false
-    },
-	visivel : false
-};
+sprite = spr_pocao
+tipo_interacao = TIPO_INTERACAO.ITEM
+variante = TIPO_ITEM.POCAO
+visivel = false
+tempo = {
+	max : 0,
+	correndo : 0
+}
+valor = 25
+
+minigame = MINIGAME_TIPO.POCAO
+palavra = {
+	texto : "",
+	visivel : false,
+	bloqueada : true
+}
 
 atualizar_visibilidade_itens()

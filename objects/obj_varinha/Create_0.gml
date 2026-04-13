@@ -1,16 +1,20 @@
 event_inherited();
 
-item_data = {
-    id: TIPO_ITEM.VARINHA,
-    sprite: spr_varinha,
-	valor: 35,
-	tipo: TIPO_INTERACAO.ITEM,
-	minigame_tipo: "VARINHA",
-	palavra: {
-        visivel: false,
-        bloqueada: false
-    },
-	visivel : false
-};
+sprite = spr_varinha
+tipo_interacao = TIPO_INTERACAO.ITEM
+variante = TIPO_ITEM.VARINHA
+visivel = false
+tempo = {
+	max : 0,
+	correndo : 0
+}
+valor = 35
+
+minigame = MINIGAME_TIPO.VARINHA
+palavra = {
+	texto : "",
+	visivel : false,
+	bloqueada : true
+}
 
 atualizar_visibilidade_itens()

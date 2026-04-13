@@ -1,29 +1,18 @@
-tipo_npc = TIPO_NPC.LOBISOMEM;
-
 event_inherited();
 
-image_xscale = 0.1;
-image_yscale = 0.1;
+sprite = spr_lobisomem
+tipo_interacao = TIPO_INTERACAO.NPC
+variante = TIPO_NPC.LOBISOMEM
+visivel = false
 
+scr_init_npc(variante);
 
-item_data = {
-    id: TIPO_NPC.LOBISOMEM,
-    sprite: spr_lobisomem,
-	tipo: TIPO_INTERACAO.NPC,
-	pedido_atual: noone,
-	velocidade : 2,
-	parada : noone,
-	palavra: {
-        visivel: false,
-        bloqueada: true
-    },
-	balao_pedido: {
-        visivel: false
-    },
-    pedido: {
-        visivel: false
-    },
+velocidade = 2
+parada = noone
+balao = {
 	visivel : false
-};
+}
+estado = ESTADO_NPC.DE_FORA
 
-atualizar_visibilidade_npc()
+image_xscale = 0.2;
+image_yscale = 0.2;

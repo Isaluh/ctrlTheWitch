@@ -1,0 +1,112 @@
+event_inherited();
+
+if (ehAssento && paradaPai == noone && idMesaPai != noone) {
+    
+    // Procura a mesa com id correspondente
+    with (obj_parada) {
+        if (variante == TIPO_PARADA.MESA && idMesa == other.idMesaPai) {
+            
+            // Seta a mesa como "pai" da parada
+            other.paradaPai = id;
+            
+            // Adiciona este assento na lista de subParadas da mesa
+            array_push(subParadas, other.id);
+			show_debug_message("Assento " + string(other.id) + " associado à mesa " + string(id));
+            show_debug_message("SubParadas da mesa " + string(id) + ": " + string(array_length(subParadas)));
+        }
+    }
+}
+
+if (npcAtual != noone) 
+{
+	switch(npcAtual.estado){
+		case  ESTADO_NPC.ESPERANDO_PEDIDO:
+			if (!ehAssento && !palavra.visivel) 
+		    {
+		        var palavra_base = scr_pegar_palavra();
+		        if (palavra_base != "")
+		        {
+					palavra.original = palavra_base
+		            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
+		            palavra.texto = palavra_final;
+		            palavra.visivel = true;
+		        }
+				var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				pedido.itens = pedido_gerado;
+				pedido.visivel = true;
+				balao.visivel = true;
+				with(obj_interacao){
+					verificar_pedido_inventario()
+				}
+		    }
+		    else if (ehAssento && paradaPai != noone && !paradaPai.palavra.visivel) 
+		    {
+		        var palavra_base = scr_pegar_palavra();
+		        if (palavra_base != "")
+		        {
+		            var palavra_final = npcAtual.regra.modificar_palavra(palavra_base);
+		            paradaPai.palavra.texto = palavra_final;
+		            paradaPai.palavra.visivel = true;
+		        }
+				var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				paradaPai.pedido.itens = pedido_gerado;
+				paradaPai.pedido.visivel = true;
+				paradaPai.balao.visivel = true;
+				with(obj_interacao){
+					verificar_pedido_inventario()
+				}
+		    }
+		break
+		
+		case ESTADO_NPC.INDO_CAIXA:
+			var p = noone
+			if(!ehAssento && palavra.texto != ""){
+				p = id
+			}
+			else if(ehAssento && paradaPai.palavra.texto != ""){
+				p = paradaPai
+			}
+
+			if(p != noone){
+				show_debug_message("indo caixa")
+				scr_devolver_palavra(p.palavra.original)
+				p.palavra.original = ""
+				p.palavra.texto = ""
+				p.palavra.visivel = false
+				p.palavra.bloqueada = true
+				p.balao.visivel = false
+				p.pedido.visivel = false
+				p.pedido.itens = []
+				p.disponivel = true
+				p.npcAtual = noone
+				npcAtual = noone
+			}
+		break
+		
+		case ESTADO_NPC.SAINDO:
+			p = noone
+			if(!ehAssento && palavra.texto != ""){
+				p = id
+			}
+			else if(ehAssento && paradaPai.palavra.texto != ""){
+				p = paradaPai
+			}
+
+			if(p != noone){
+				show_debug_message("saindo")
+				scr_devolver_palavra(p.palavra.original)
+				p.palavra.original = ""
+				p.palavra.texto = ""
+				p.palavra.visivel = false
+				p.palavra.bloqueada = true
+				p.balao.visivel = false
+				p.pedido.visivel = false
+				p.pedido.itens = []
+				p.disponivel = true
+				p.npcAtual = noone
+				npcAtual = noone
+			}
+		break
+	}
+    
+}

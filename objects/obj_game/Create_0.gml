@@ -43,10 +43,8 @@ global.mana_compra = 0
 // Inventario
 global.inventario = ds_list_create();
 
-global.paciencia_base = 60;
+global.paciencia_base = 100;
 
 // carrega dados
 scr_dados_fases();
 scr_regras_npc();
-
-

@@ -1,16 +1,20 @@
 event_inherited();
 
-item_data = {
-    id: TIPO_ITEM.CINZAS_DE_FENIX,
-    sprite: spr_cinzas,
-	valor: 8,
-	tipo: TIPO_INTERACAO.ITEM,
-	minigame_tipo: "",
-	palavra: {
-        visivel: false,
-        bloqueada: false
-    },
-	visivel : false
-};
+sprite = spr_cinzas
+tipo_interacao = TIPO_INTERACAO.ITEM
+variante = TIPO_ITEM.CINZAS_DE_FENIX
+visivel = false
+tempo = {
+	max : 0,
+	correndo : 0
+}
+valor = 8
+
+minigame = noone
+palavra = {
+	texto : "",
+	visivel : false,
+	bloqueada : true
+}
 
 atualizar_visibilidade_itens()

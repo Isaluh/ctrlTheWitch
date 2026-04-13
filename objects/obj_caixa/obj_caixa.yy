@@ -1,16 +1,15 @@
 {
   "$GMObject":"",
-  "%Name":"obj_npc_aranha",
+  "%Name":"obj_caixa",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_npc_aranha",
+  "name":"obj_caixa",
   "overriddenProperties":[],
   "parent":{
-    "name":"npcs",
-    "path":"folders/objects/npcs.yy",
+    "name":"itens",
+    "path":"folders/objects/itens.yy",
   },
   "parentObjectId":{
     "name":"obj_interacao",
@@ -34,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_npc_aranha",
-    "path":"sprites/spr_npc_aranha/spr_npc_aranha.yy",
+    "name":"spr_caixa",
+    "path":"sprites/spr_caixa/spr_caixa.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -1,4 +1,4 @@
-draw_sprite(spr_slot, 0, x, y);
+draw_sprite(slot_sprite, 0, x, y);
 
 // ===============================
 // DESENHA ITEM NO SLOT
@@ -30,6 +30,4 @@ if (slot_index < ds_list_size(global.inventario))
 	    c_white,
 	    1
 	);
-
-
 }
