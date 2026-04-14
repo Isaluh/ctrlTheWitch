@@ -13,6 +13,8 @@ function fase_ir_para(alvo){
     } else if (alvo == "Tentar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
 		scr_iniciar_fase(global.fase_atual)
+	} else if (alvo == "Continuar") {
+        global.estado_atual_jogo = ESTADO_JOGO.FASE
     } else if (alvo == "Próximo") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
 		global.fase_atual = global.fase_atual+1

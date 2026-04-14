@@ -110,7 +110,24 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.PAUSE:
-            show_debug_message("PAUSE ativo");
+            with (obj_fase_controller)
+	        {
+	            // Limpa a lista de palavras válidas antes de verificar
+	            ds_list_clear(global.palavras_validas);
+
+	            // Loop pelas opções de escrita (ds_list)
+	            var tamanho = ds_list_size(opcoes_pause_fase);
+	            for (var i = 0; i < tamanho; i++)
+	            {
+	                var p = ds_list_find_value(opcoes_pause_fase, i);
+
+	                // Se o que o jogador digitou bate com o começo da palavra
+	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
+	                {
+	                    ds_list_add(lista_teste, p);
+	                }
+	            }
+	        }
             break;
 
         case ESTADO_JOGO.FIM_FASE:
@@ -257,7 +274,22 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.PAUSE:
-        show_debug_message("PAUSE ativo");
+        p = global.alvo;
+		idx = string_length(global.digitado) + 1;
+
+		if (string_char_at(p, idx) == tecla)
+		{
+		    global.digitado += tecla;
+
+		    // completou
+		    if (idx == string_length(p))
+		    {
+				with(obj_fase_controller){fase_ir_para(p)}
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+		    }
+		}
         break;
 
     case ESTADO_JOGO.FIM_FASE:
