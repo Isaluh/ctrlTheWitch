@@ -157,20 +157,6 @@ if (global.alvo == noone)
 	   }
 		
 
-	////verifica se tem o global.digitado no inicio de alguma palavra
-    //with (obj_interacao)
-    //{
-    //    if (string_copy(palavra_final, 1, string_length(tentativa)) == tentativa)
-    //    {
-	//		ds_list_add(lista_teste, id);
-	//		//VERIFICAR SE ISSO FUNCIONA
-	//		//if (!completo && item_data.palavra.visivel && !item_data.palavra.bloqueada)
-	//        //{
-	//        //    ds_list_add(lista_teste, id);
-	//        //}
-    //    }
-    //}
-
     // nenhuma palavra bate → ignora tecla
     if (ds_list_size(lista_teste) == 0)
     {

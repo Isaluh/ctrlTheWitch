@@ -3,14 +3,14 @@ info_inicio_fase = ["Fase 1", "Menu", "Iniciar"]
 opcoes_inicio_fase = ds_list_create();
 
 ds_list_add(opcoes_inicio_fase,
-    "Menu", "Iniciar"
+    "", "Menu", "Iniciar"
 );
 
 info_fim_fase = ["Muito bem!", "Que pena!", "Menu", "Tentar de novo", "Próximo"]
 opcoes_fim_fase = ds_list_create();
 
 ds_list_add(opcoes_fim_fase,
-    "Menu", "Tentar", "Próximo"
+    "", "", "Menu", "Tentar", "Próximo"
 );
 
 pause_fase = ["Menu", "Tentar de novo", "Continuar"]

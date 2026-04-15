@@ -1,5 +1,6 @@
 // =============================
 // 🎒 REMOVER ITEM COM TAB + NÚMERO
+if(global.estado_atual_jogo != ESTADO_JOGO.FASE) exit
 
 if (keyboard_check(vk_tab))
 {
