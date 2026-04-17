@@ -91,6 +91,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	                hspeed = 0;
 	                vspeed = 0;
 
+					tempo.correndo = tempo.max
 	                estado = ESTADO_NPC.PAGANDO;
 
 	                show_debug_message("NPC chegou na caixa");
@@ -105,7 +106,6 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	    {
 			// balao de npc ja é com "pedido" pagamento
 	        balao.visivel = true;
-			tempo.correndo = tempo.max
 			
 			var dec_por_frame = 0.1;
 		    tempo.correndo = max(tempo.correndo - dec_por_frame, 0);
@@ -121,14 +121,6 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		// 🟠 Saindo
 	    case ESTADO_NPC.SAINDO:
 		{
-	//		item_data.pedido_atual = []
-	//		item_data.balao_pedido.visivel = false
-	//		item_data.palavra.visivel = false
-	//		item_data.pedido.visivel = false
-		
-		    // Direção de saída: do ponto atual para a entrada
-		    //var dx = entrada_x;
-		    //var dy = entrada_y;
 		    var dx = 507;
 		    var dy = 769;
 

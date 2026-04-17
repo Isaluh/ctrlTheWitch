@@ -16,10 +16,11 @@ function fase_ir_para(alvo){
 	} else if (alvo == "Continuar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
     } else if (alvo == "Próximo") {
-        global.estado_atual_jogo = ESTADO_JOGO.FASE
-		global.fase_atual = global.fase_atual+1
-		//se fase atual for a ultima n tem proximo -> ou vai direto pra bonus
-		scr_iniciar_fase(global.fase_atual)
+		global.estado_atual_jogo = ESTADO_JOGO.COMPRA
+        //global.estado_atual_jogo = ESTADO_JOGO.FASE
+		//global.fase_atual = global.fase_atual+1
+		////se fase atual for a ultima n tem proximo -> ou vai direto pra bonus
+		//scr_iniciar_fase(global.fase_atual)
     }
 	
 }
