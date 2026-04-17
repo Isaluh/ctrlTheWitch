@@ -1,3 +1,10 @@
+// 🚫 Se não estiver na fase, não faz nada
+if (global.estado_atual_jogo != ESTADO_JOGO.FASE)
+{
+    // opcional: reagendar pra checar depois
+    exit;
+}
+
 if (npc_restantes <= 0)
 {
     //show_debug_message("Todos NPCs spawnados! Saindo do script...");

@@ -1,4 +1,4 @@
-if(tipo_interacao == TIPO_INTERACAO.NPC){
+if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	switch(estado)
 	{
 	    // 🟡 1. Indo até a parada inicial

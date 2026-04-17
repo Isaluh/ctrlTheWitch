@@ -11,8 +11,8 @@ function fase_ir_para(alvo){
         global.estado_atual_jogo = ESTADO_JOGO.FASE
 		scr_iniciar_fase(global.fase_atual)
     } else if (alvo == "Tentar") {
-        global.estado_atual_jogo = ESTADO_JOGO.FASE
-		scr_iniciar_fase(global.fase_atual)
+        global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+		//LIMPAR NPC E TAL
 	} else if (alvo == "Continuar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
     } else if (alvo == "Próximo") {
