@@ -1,4 +1,5 @@
-draw_sprite(slot_sprite, 0, x, y);
+//draw_sprite(slot_sprite, 0, x, y);
+draw_self()
 
 // ===============================
 // DESENHA ITEM NO SLOT
