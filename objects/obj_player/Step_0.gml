@@ -156,7 +156,9 @@ if (ds_list_size(alvos_lista) > 0)
 				}
 				else{
 					// comportamento normal (item → inventário)
-					ds_list_add(global.inventario, alvo_atual);
+					if(ds_list_size(global.inventario) < global.slots){
+						ds_list_add(global.inventario, alvo_atual);
+					}
 					scr_devolver_palavra(alvo_atual.palavra.texto)
 					alvo_atual.palavra.texto = scr_pegar_palavra()
 				}

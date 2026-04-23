@@ -75,20 +75,16 @@ if(tipo_interacao == TIPO_INTERACAO.ITEM) {
 
 if (balao.visivel)
 {
-    var largura_balao = 150;
-    var altura_balao  = 92;
-
-    // =========================
-    // OFFSET (ACIMA DA CABEÇA)
-    // =========================
-    var offset_cabeca = 90;
-
+	
+	var escala = 0.3
+    var largura_balao = (sprite_get_width(spr_balao_pedido) - 10) * escala;
+    var altura_balao  = sprite_get_height(spr_balao_pedido) * escala;
+		
+    var offset_cabeca = 80;
+		
     var by = y - altura_balao - offset_cabeca;
     var bx = x - largura_balao / 2;
 
-    // =========================
-    // BALÃO
-    // =========================
     draw_sprite_stretched(
         spr_balao_pedido,
         0,
@@ -98,9 +94,6 @@ if (balao.visivel)
         altura_balao
     );
 
-    // =========================
-    // MANA (CENTRALIZADO E ESCALADO)
-    // =========================
     var escala_mana = 28 / sprite_get_height(spr_mana);
 
     draw_sprite_ext(
@@ -115,13 +108,10 @@ if (balao.visivel)
         1
     );
 
-    // =========================
-    // BARRA DE PACIÊNCIA
-    // =========================
     var barra_largura = 60;
     var barra_altura  = 8;
 
-    var offset_y_barra = by + altura_balao + 5;
+    var offset_y_barra = by + altura_balao - 5;
 
     var perc = clamp(
         tempo.correndo / tempo.max,

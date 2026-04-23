@@ -66,66 +66,74 @@ if (!ehAssento)
     // 💬 BALÃO + PEDIDO
     if (balao.visivel)
     {
-        var largura_balao = 150;
-        var altura_balao  = 92;
-
+		var escala = 0.3
+        var largura_balao = (sprite_get_width(spr_balao_pedido) - 10) * escala;
+        var altura_balao  = sprite_get_height(spr_balao_pedido) * escala;
+		
         var offset_y = -10;
-        var palavra_y = ehParavel ? y - 100 : y - 60;
+        var palavra_y = ehParavel ? y - 95 : y - 55;
         var by = palavra_y + offset_y - altura_balao;
         var bx = x - largura_balao / 2;
 
         draw_sprite_stretched(spr_balao_pedido, 0, bx, by, largura_balao, altura_balao);
 
         var p = pedido.itens;
-        var qtd = array_length(p);
+	    var qtd = array_length(p);
 
-        if (qtd > 0)
-        {
-            var margem = 16;
-            var espacamento = 10;
-            var tamanho_max_item = 28;
+	    if (qtd > 0) {
+	        var margem = 16;
+	        var espacamento = 10;
+	        var tamanho_max_item = 28;
 
-            var maior_altura = 0;
-            for (var i = 0; i < qtd; i++)
-            {
-                var h = sprite_get_height(p[i].sprite);
-                if (h > maior_altura) maior_altura = h;
-            }
+	        // Encontrar a maior altura dos itens
+	        var maior_altura = 0;
+	        for (var i = 0; i < qtd; i++) {
+	            var h = sprite_get_height(p[i].sprite);
+	            if (h > maior_altura) maior_altura = h;
+	        }
 
-            var scale = tamanho_max_item / maior_altura;
+	        // Calcula o scale para os itens
+	        var scale = tamanho_max_item / maior_altura;
 
-            var largura_itens = 0;
-            for (var i = 0; i < qtd; i++)
-            {
-                var spr = p[i].sprite;
-                largura_itens += sprite_get_width(spr) * scale;
-                if (i > 0) largura_itens += espacamento;
-            }
+	        // Calcula a largura total dos itens
+	        var largura_itens = 0;
+	        for (var i = 0; i < qtd; i++) {
+	            var spr = p[i].sprite;
+	            largura_itens += sprite_get_width(spr) * scale;
+	            if (i > 0) largura_itens += espacamento;  // Espaçamento entre os itens
+	        }
 
-            var pos_x = bx + (largura_balao - largura_itens) / 2;
+	        // Ajusta a largura do balão para se ajustar aos itens
+	        largura_balao = largura_itens + margem * 2;
 
-            for (var i = 0; i < qtd; i++)
-            {
-                var spr = p[i].sprite;
+	        // Recalcula a posição x do balão para centralizar os itens
+	        bx = x - largura_balao / 2;
 
-                var item_w = sprite_get_width(spr) * scale;
-                var item_h = sprite_get_height(spr) * scale;
+	        // Posiciona os itens dentro do balão
+	        var pos_x = bx + (largura_balao - largura_itens) / 2;
 
-                draw_sprite_ext(
-                    spr,
-                    0,
-                    pos_x + item_w / 2,
-                    by + altura_balao / 2,
-                    scale,
-                    scale,
-                    0,
-                    c_white,
-                    1
-                );
+	        for (var i = 0; i < qtd; i++) {
+	            var spr = p[i].sprite;
 
-                pos_x += item_w + espacamento;
-            }
-        }
+	            var item_w = sprite_get_width(spr) * scale;
+	            var item_h = sprite_get_height(spr) * scale;
+
+	            // Desenha o item dentro do balão
+	            draw_sprite_ext(
+	                spr,
+	                0,
+	                pos_x + item_w / 2,
+	                by + altura_balao / 2,
+	                scale,
+	                scale,
+	                0,
+	                c_white,
+	                1
+	            );
+
+	            pos_x += item_w + espacamento;
+	        }
+	    }
     }
 }
 
