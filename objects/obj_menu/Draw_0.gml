@@ -12,35 +12,36 @@ for (var i = 0; i < total; i++)
 {
     var texto_visual = opcoes_menu[i];
     var texto_digitavel = ds_list_find_value(opcoes_escrita, i);
-    
+
     var y_offset = 450 + (i * 40);
     var len = string_length(global.digitado);
 
-    // Se o digitado combina com o início da palavra digitável
+    var x_base = 150;
+
+    // ===============================
+    // CASO: está correto parcialmente
+    // ===============================
     if (string_copy(texto_digitavel, 1, len) == global.digitado)
     {
-        // Parte verde (baseada no digitável)
+        // PARTE VERDE
         var parte_verde = string_copy(texto_visual, 1, len);
 
-        draw_text_color(
-            150,
-            y_offset,
-            parte_verde,
-            c_lime, c_lime, c_lime, c_lime,
-            1
-        );
+        scr_palavra_espacada(parte_verde, x_base, y_offset, -1, c_lime);
 
-        // Resto branco
-        draw_set_color(c_white);
-        draw_text(
-            150 + string_width(parte_verde),
+        // calcula posição final da parte verde
+        var x_continua = x_base + string_width(parte_verde) + (len * 2);
+
+        // PARTE BRANCA
+        scr_palavra_espacada(
+            string_copy(texto_visual, len + 1, string_length(texto_visual)),
+            x_continua,
             y_offset,
-            string_copy(texto_visual, len + 1, string_length(texto_visual))
+            2
         );
     }
     else
     {
-        draw_set_color(c_white);
-        draw_text(150, y_offset, texto_visual);
+        // TEXTO NORMAL
+        scr_palavra_espacada(texto_visual, x_base, y_offset, 2);
     }
 }

@@ -81,6 +81,7 @@
     {"id":{"name":"scr_iniciar_fase","path":"scripts/scr_iniciar_fase/scr_iniciar_fase.yy",},},
     {"id":{"name":"scr_init_npc","path":"scripts/scr_init_npc/scr_init_npc.yy",},},
     {"id":{"name":"scr_itens","path":"scripts/scr_itens/scr_itens.yy",},},
+    {"id":{"name":"scr_palavra_espacada","path":"scripts/scr_palavra_espacada/scr_palavra_espacada.yy",},},
     {"id":{"name":"scr_pegar_palavra","path":"scripts/scr_pegar_palavra/scr_pegar_palavra.yy",},},
     {"id":{"name":"scr_pegar_pedido","path":"scripts/scr_pegar_pedido/scr_pegar_pedido.yy",},},
     {"id":{"name":"scr_regras_npc","path":"scripts/scr_regras_npc/scr_regras_npc.yy",},},

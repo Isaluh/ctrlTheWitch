@@ -19,9 +19,5 @@ if (base != noone) {
         // Copia escala do original
         slot.image_xscale = base.image_xscale;
         slot.image_yscale = base.image_yscale;
-
-        // (opcional) copia outras coisas se quiser
-        slot.sprite_index = base.sprite_index;
-        slot.image_angle = base.image_angle;
     }
 }
