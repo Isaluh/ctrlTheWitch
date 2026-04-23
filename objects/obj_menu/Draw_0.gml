@@ -4,7 +4,7 @@ draw_set_alpha(0.5);
 draw_rectangle(0, 0, room_width, room_height, false);
 
 draw_set_alpha(1);
-draw_set_font(fnt_textos);
+draw_set_font(fnt_witch);
 
 var total = array_length(opcoes_menu);
 
