@@ -15,11 +15,15 @@ if (estado == ESTADO_JOGO.INICIO_FASE
     draw_rectangle(0, 0, w, h, false);
     draw_set_alpha(1);
 
-    // Painel
-    draw_set_color(c_white);
-    draw_rectangle(cx-250, cy-180, cx+250, cy+180, false);
+   // Sprite
+    var spr = spr_tela_info_fase;
+    var sw = sprite_get_width(spr);
+    var sh = sprite_get_height(spr);
 
-    draw_set_font(fnt_textos);
+	var scale = 0.5; 
+	draw_sprite_ext(spr_tela_info_fase, 0, cx, cy, scale, scale, 0, c_white, 1);
+
+    draw_set_font(fnt_witch);
     draw_set_valign(fa_middle);
 
     // Escolhe listas
@@ -131,7 +135,7 @@ if (estado == ESTADO_JOGO.INICIO_FASE
 
 //    var texto_tempo = scr_tempo_formatado(tempo_restante);
 
-//    draw_set_font(fnt_textos);
+//    draw_set_font(fnt_witch);
 //    draw_set_color(c_white);
 //    draw_set_halign(fa_left);
 //    draw_set_valign(fa_top);
@@ -166,7 +170,7 @@ if (estado == ESTADO_JOGO.FASE) {
     );
 
     // Texto do tempo embaixo da vela
-    draw_set_font(fnt_textos);
+    draw_set_font(fnt_witch);
     draw_set_color(c_white);
     draw_set_halign(fa_center);
     draw_set_valign(fa_top);
