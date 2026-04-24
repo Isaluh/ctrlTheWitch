@@ -10,7 +10,7 @@ function fase_ir_para(alvo){
     } else if (alvo == "Iniciar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
 		scr_iniciar_fase(global.fase_atual)
-    } else if (alvo == "Tentar") {
+    } else if (alvo == "novamente") {
         global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
 		//LIMPAR NPC E TAL
 	} else if (alvo == "Continuar") {

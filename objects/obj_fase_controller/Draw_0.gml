@@ -15,132 +15,133 @@ if (estado == ESTADO_JOGO.INICIO_FASE
     draw_rectangle(0, 0, w, h, false);
     draw_set_alpha(1);
 
-   // Sprite
-    var spr = spr_tela_info_fase;
-    var sw = sprite_get_width(spr);
-    var sh = sprite_get_height(spr);
-
-	var scale = 0.5; 
-	draw_sprite_ext(spr_tela_info_fase, 0, cx, cy, scale, scale, 0, c_white, 1);
+    // Sprite
+    var scale = 0.5; 
+    draw_sprite_ext(spr_tela_info_fase, 0, cx, cy, scale, scale, 0, c_white, 1);
 
     draw_set_font(fnt_witch);
     draw_set_valign(fa_middle);
 
-    // Escolhe listas
+    // ===============================
+    // ESCOLHER LAYOUT
+    // ===============================
     var lista_info;
-    var lista_opcoes;
 
     if (estado == ESTADO_JOGO.INICIO_FASE)
-    {
         lista_info = info_inicio_fase;
-        lista_opcoes = opcoes_inicio_fase;
-    }
     else if (estado == ESTADO_JOGO.FIM_FASE)
-    {
         lista_info = info_fim_fase;
-        lista_opcoes = opcoes_fim_fase;
-    }
     else if (estado == ESTADO_JOGO.PAUSE)
-    {
         lista_info = pause_fase;
-        lista_opcoes = opcoes_pause_fase;
-    }
 
-    var espacamento = 40;
-    var total = array_length(lista_info);
-    var inicio_y = cy - ((total - 1) * espacamento) * 0.5;
-
-    for (var i = 0; i < total; i++)
+    // ===============================
+    // DESENHAR ELEMENTOS
+    // ===============================
+    for (var i = 0; i < array_length(lista_info); i++)
     {
-        var texto_visual = lista_info[i];
-        var y_pos = inicio_y + i * espacamento;
+        var item = lista_info[i];
 
-        // 🔥 pega o digitável pelo índice
-        var texto_digitavel = undefined;
+        var texto = item.texto;
+        var draw_x = item.x * w;
+		var draw_y = item.y * h;
 
-        if (i < ds_list_size(lista_opcoes))
-        {
-            texto_digitavel = ds_list_find_value(lista_opcoes, i);
-        }
+		var tipo = variable_struct_exists(item, "tipo") ? item.tipo : "";
+        var align = variable_struct_exists(item, "align") ? item.align : fa_center;
+		var color = variable_struct_exists(item, "color") ? item.color : c_black;
+        var spacing = variable_struct_exists(item, "spacing") ? item.spacing : 2;
 
-        var eh_opcao = (texto_digitavel != undefined);
+        var eh_opcao = variable_struct_exists(item, "acao");
 
+        // ===============================
+        // TEXTO DIGITÁVEL
+        // ===============================
+		
         if (eh_opcao)
-        {
-            var len = string_length(global.digitado);
+		{
+			var alvo = item.acao;
+			var len = string_length(global.digitado);
 
-            var palavra_valida = false;
+			var match = (string_copy(alvo, 1, len) == global.digitado);
 
-            if (ds_list_find_index(global.palavras_validas, texto_digitavel) != -1)
-                palavra_valida = true;
+			scr_palavra_espacada(
+			    texto,
+			    draw_x,
+			    draw_y,
+			    color,
+			    align,
+			    spacing,
+			    match ? global.digitado : ""
+			);
+		}
+		else
+		{
+			scr_palavra_espacada(
+			    texto,
+			    draw_x,
+			    draw_y,
+			    color,
+			    align,
+			    spacing
+			);
+		}
+		
+		//if(tipo == "mana_bar"){
+		//	var largura = 300;
+		//    var altura = 26;
 
-            if (global.alvo == texto_digitavel)
-                palavra_valida = true;
+		//    var x1 = draw_x - largura * 0.5;
+		//    var y1 = draw_y;
+		//    var x2 = x1 + largura;
+		//    var y2 = y1 + altura;
 
-            if (palavra_valida && len > 0)
-            {
-                draw_set_halign(fa_left);
+		//    var objetivo = global.fases[global.fase_atual].mana_objetivo;
+		//    var mana = clamp(mana_visual, 0, objetivo);
 
-                var largura_total = string_width(texto_visual);
-                var x_esquerda = cx - largura_total * 0.5;
+		//    var largura_preenchida = (mana / objetivo) * largura;
 
-                var parte_verde = string_copy(texto_visual, 1, len);
-                var resto = string_copy(texto_visual, len + 1, string_length(texto_visual));
+		//    // fundo (preto leve)
+		//    draw_set_color(c_black);
+		//    draw_set_alpha(0.5);
+		//    draw_roundrect(x1, y1, x2, y2, false);
+		//    draw_set_alpha(1);
 
-                // Parte verde
-                draw_text_color(
-                    x_esquerda,
-                    y_pos,
-                    parte_verde,
-                    c_lime, c_lime, c_lime, c_lime,
-                    1
-                );
+		//    // preenchimento BRANCO
+		//    draw_set_color(c_white);
+		//    draw_roundrect(x1, y1, x1 + largura_preenchida, y2, false);
 
-                // Resto preto
-                draw_set_color(c_black);
-                draw_text(
-                    x_esquerda + string_width(parte_verde),
-                    y_pos,
-                    resto
-                );
-            }
-            else
-            {
-                draw_set_halign(fa_center);
-                draw_set_color(c_black);
-                draw_text(cx, y_pos, texto_visual);
-            }
-        }
-        else
-        {
-            // Texto não digitável
-            draw_set_halign(fa_center);
-            draw_set_color(c_black);
-            draw_text(cx, y_pos, texto_visual);
-        }
+		//    // divisões
+		//    var divisao_largura = largura / 3;
+		//    var valor_divisao = objetivo / 3;
+
+		//    draw_set_halign(fa_center);
+		//    draw_set_valign(fa_top);
+
+		//    for (var i = 1; i <= 3; i++)
+		//    {
+		//        var xx = x1 + divisao_largura * i;
+		//        var valor = round(valor_divisao * i);
+
+		//        draw_set_color(c_black); // números SEMPRE pretos
+		//        draw_text(xx, y2 + 6, string(valor));
+
+		//        draw_set_color(c_black);
+		//        if (i < 3) draw_line(xx, y1, xx, y2);
+		//    }
+
+		//    // 🔥 RESET IMPORTANTE (isso resolve seu bug do menu sumir)
+		//    draw_set_color(c_white);
+		//	draw_set_halign(fa_left);
+		//	draw_set_valign(fa_middle);
+			
+		//}
     }
 
-    draw_set_alpha(1);
+    // reset
     draw_set_color(c_white);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
 }
 
-
-////Tempo
-//if (estado == ESTADO_JOGO.FASE) {
-//    var tempo_total = global.fases[global.fase_atual].tempo;
-//    var tempo_passado = global.estado_fase.tempo_correndo;
-//    var tempo_restante = max(0, tempo_total - tempo_passado);
-
-//    var texto_tempo = scr_tempo_formatado(tempo_restante);
-
-//    draw_set_font(fnt_witch);
-//    draw_set_color(c_white);
-//    draw_set_halign(fa_left);
-//    draw_set_valign(fa_top);
-//    draw_text(40, 226, texto_tempo);
-//}
 
 // ===== VELA DE TEMPO =====
 if (estado == ESTADO_JOGO.FASE) {

@@ -31,20 +31,21 @@ if (global.alvo == noone)
         case ESTADO_JOGO.MENU:
             with (obj_menu)
 	        {
-	            // Limpa a lista de palavras válidas antes de verificar
-	            ds_list_clear(global.palavras_validas);
+				ds_list_clear(global.palavras_validas);
 
 	            // Loop pelas opções de escrita (ds_list)
-	            var tamanho = ds_list_size(opcoes_escrita);
-	            for (var i = 0; i < tamanho; i++)
+	            var lista = opcoes_menu;
+	            for (var i = 0; i < array_length(lista); i++)
 	            {
-	                var p = ds_list_find_value(opcoes_escrita, i);
-
-	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
-	                {
-	                    ds_list_add(lista_teste, p);
-	                }
+	                var item = lista[i];
+					
+					if (variable_struct_exists(item, "acao")){
+						// Se o que o jogador digitou bate com o começo da palavra
+						if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
+		                {
+		                    ds_list_add(lista_teste, item.acao);
+		                }
+					} 
 	            }
 	        }
         break;
@@ -60,16 +61,18 @@ if (global.alvo == noone)
 	            ds_list_clear(global.palavras_validas);
 
 	            // Loop pelas opções de escrita (ds_list)
-	            var tamanho = ds_list_size(opcoes_inicio_fase);
-	            for (var i = 0; i < tamanho; i++)
+	            var lista = info_inicio_fase;
+	            for (var i = 0; i < array_length(lista); i++)
 	            {
-	                var p = ds_list_find_value(opcoes_inicio_fase, i);
-
-	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
-	                {
-	                    ds_list_add(lista_teste, p);
-	                }
+	                var item = lista[i];
+					
+					if (variable_struct_exists(item, "acao")){
+						// Se o que o jogador digitou bate com o começo da palavra
+						if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
+		                {
+		                    ds_list_add(lista_teste, item.acao);
+		                }
+					} 
 	            }
 	        }
             break;
@@ -133,20 +136,21 @@ if (global.alvo == noone)
         case ESTADO_JOGO.FIM_FASE:
              with (obj_fase_controller)
 	        {
-	            // Limpa a lista de palavras válidas antes de verificar
 	            ds_list_clear(global.palavras_validas);
 
 	            // Loop pelas opções de escrita (ds_list)
-	            var tamanho = ds_list_size(opcoes_fim_fase);
-	            for (var i = 0; i < tamanho; i++)
+	            var lista = info_fim_fase;
+	            for (var i = 0; i < array_length(lista); i++)
 	            {
-	                var p = ds_list_find_value(opcoes_fim_fase, i);
-
-	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
-	                {
-	                    ds_list_add(lista_teste, p);
-	                }
+	                var item = lista[i];
+					
+					if (variable_struct_exists(item, "acao")){
+						// Se o que o jogador digitou bate com o começo da palavra
+						if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
+		                {
+		                    ds_list_add(lista_teste, item.acao);
+		                }
+					} 
 	            }
 	        }
             break;
