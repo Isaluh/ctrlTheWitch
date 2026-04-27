@@ -111,6 +111,7 @@
     {"id":{"name":"spr_lobisomem","path":"sprites/spr_lobisomem/spr_lobisomem.yy",},},
     {"id":{"name":"spr_mana","path":"sprites/spr_mana/spr_mana.yy",},},
     {"id":{"name":"spr_menu","path":"sprites/spr_menu/spr_menu.yy",},},
+    {"id":{"name":"spr_morcego","path":"sprites/spr_morcego/spr_morcego.yy",},},
     {"id":{"name":"spr_npc_aranha","path":"sprites/spr_npc_aranha/spr_npc_aranha.yy",},},
     {"id":{"name":"spr_parada_caixa","path":"sprites/spr_parada_caixa/spr_parada_caixa.yy",},},
     {"id":{"name":"spr_parada","path":"sprites/spr_parada/spr_parada.yy",},},
