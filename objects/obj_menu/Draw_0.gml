@@ -1,78 +1,61 @@
 // Fundo escuro
-draw_set_color(c_black);
-draw_set_alpha(0.2);
-draw_rectangle(0, 0, room_width, room_height, false);
+lista = noone
+draw_set_font(global.fonte);
 
-draw_set_alpha(1);
-draw_set_font(fnt_witch);
+if(global.estado_atual_jogo == ESTADO_JOGO.MENU){
+	draw_set_color(c_black);
+	draw_set_alpha(0.2);
+	draw_rectangle(0, 0, room_width, room_height, false);
 
+	draw_set_alpha(1);
 
-//var total = array_length(opcoes_menu);
+	lista = info_menu
+}
 
-//for (var i = 0; i < total; i++)
-//{
-//    var texto_visual = opcoes_menu[i];
-//    var texto_digitavel = ds_list_find_value(opcoes_escrita, i);
+if(global.estado_atual_jogo == ESTADO_JOGO.MENU_FASES){
+	lista = info_menu_fases
+}
 
-//    var y_offset = 450 + (i * 40);
-//    var len = string_length(global.digitado);
-
-//    var x_base = 150;
-
-//    // ===============================
-//    // CASO: está correto parcialmente
-//    // ===============================
-//    if (string_copy(texto_digitavel, 1, len) == global.digitado)
-//    {
-//        // PARTE VERDE
-//        var parte_verde = string_copy(texto_visual, 1, len);
-
-//        scr_palavra_espacada(parte_verde, x_base, y_offset, c_lime);
-
-//        // calcula posição final da parte verde
-//        var x_continua = x_base + string_width(parte_verde) + (len * 2);
-
-//        // PARTE BRANCA
-//        scr_palavra_espacada(
-//            string_copy(texto_visual, len + 1, string_length(texto_visual)),
-//            x_continua,
-//            y_offset,
-//        );
-//    }
-//    else
-//    {
-//        // TEXTO NORMAL
-//        scr_palavra_espacada(texto_visual, x_base, y_offset);
-//    }
-//}
+if(global.estado_atual_jogo == ESTADO_JOGO.MENU_AJUSTES){
+	lista = info_menu_ajustes
+}
 
 var w = display_get_gui_width();
 var h = display_get_gui_height();
 
-for (var i = 0; i < array_length(opcoes_menu); i++)
+for (var i = 0; i < ds_list_size(lista); i++)
     {
-        var item = opcoes_menu[i];
+        var item = lista[| i];
 
         var texto = item.texto;
 		var draw_x = item.x * w;
 		var draw_y = item.y * h;
+		
+		var align = variable_struct_exists(item, "align") ? item.align : fa_center;
+		var rotacao = variable_struct_exists(item, "rotacao") ? item.rotacao : 0;
+	    var color = variable_struct_exists(item, "color") ? item.color : c_white;
+	    var spacing = variable_struct_exists(item, "spacing") ? item.spacing : 2;
+		var visivel = variable_struct_exists(item, "visivel") ? item.visivel : true;
+	    var bloqueada = variable_struct_exists(item, "bloqueada") ? item.bloqueada : false;
+	    var eh_opcao = variable_struct_exists(item, "acao");
 
-
-        var align = variable_struct_exists(item, "align") ? item.align : fa_center;
-		var color = variable_struct_exists(item, "color") ? item.color : c_white;
-        var spacing = variable_struct_exists(item, "spacing") ? item.spacing : 2;
-
-        var eh_opcao = variable_struct_exists(item, "acao");
+	    draw_set_alpha(bloqueada ? 0.7 : 1);
+		
+		if(variable_struct_exists(item, "desenho") && visivel){
+			escala = 0.07
+			//if(string_pos("seta", sprite_get_name(item.desenho)) > 0) escala = 0.07;
+			draw_sprite_ext(item.desenho, 0, draw_x, draw_y, escala, escala, 0, c_white, 1);
+		}
 
         // ===============================
         // TEXTO DIGITÁVEL
         // ===============================
-        if (eh_opcao)
+        if (eh_opcao && visivel)
 		{
 			var alvo = item.acao;
 			var len = string_length(global.digitado);
 
-			var match = (string_copy(alvo, 1, len) == global.digitado);
+			var match = (string_pos(global.digitado, alvo) > 0);
 
 			scr_palavra_espacada(
 			    texto,
@@ -81,7 +64,9 @@ for (var i = 0; i < array_length(opcoes_menu); i++)
 			    color,
 			    align,
 			    spacing,
-			    match ? global.digitado : ""
+			    match ? global.digitado : "",
+				bloqueada,
+				rotacao
 			);
 		}
 		else
@@ -95,4 +80,5 @@ for (var i = 0; i < array_length(opcoes_menu); i++)
 			    spacing
 			);
 		}
+		draw_set_alpha(1);
     }

@@ -1,9 +1,9 @@
 //Estado do jogo
-global.estado_atual_jogo = ESTADO_JOGO.MENU
+//global.estado_atual_jogo = ESTADO_JOGO.MENU
 
 // Fases
 global.fases = [];
-global.fase_atual = noone;
+//global.fase_atual = noone;
 
 // Palavras
 global.palavras = {};

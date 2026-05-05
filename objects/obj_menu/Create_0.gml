@@ -1,7 +1,79 @@
-opcoes_menu = [
-    {texto: "Novo Jogo", x: 0.9, y: 0.38, align: fa_center, acao: "Novo"},
-    {texto: "Fases", x: 0.34, y: 0.72, align: fa_center, acao: "Fases"},
-    {texto: "Ajustes", x: 0.605, y: 0.52, align: fa_center, acao: "Ajustes"},
-    {texto: "Créditos", x: 0.58, y: 0.76, align: fa_center, acao: "Créditos"},
-	{texto: "Sair", x: 0.88, y: 0.78, align: fa_center, acao: "Sair"}
-];
+fase_desejada = noone
+acao_vinculada = noone
+
+info_menu = ds_list_create()
+ds_list_add(info_menu,
+	{texto: "Novo Jogo", x: 0.9, y: 0.38, acao: "Novo"},
+	{texto: "Continuar", x: 0.733, y: 0.312, bloqueada: global.fase_atual == noone || global.fase_atual == 1, acao: "Continuar"},
+    {texto: "Fases", x: 0.34, y: 0.72, acao: "Fases"},
+    {texto: "Ajustes", x: 0.605, y: 0.52, acao: "Ajustes"},
+    {texto: "Créditos", x: 0.58, y: 0.76, acao: "Créditos"},
+	{texto: "Sair", x: 0.88, y: 0.78, acao: "Sair"}
+)
+
+info_menu_fases = ds_list_create()
+
+ds_list_add(info_menu_fases,
+	{texto: "01", x: 0.235, y: 0.4, acao: "01"},
+	{texto: "02", x: 0.338, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 2, acao: "02"},
+	{texto: "03", x: 0.444, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 3, acao: "03"},
+	{texto: "04", x: 0.55, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 4, acao: "04"},
+	{texto: "05", x: 0.653, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 5, acao: "05"},
+	{texto: "06", x: 0.755, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 6, acao: "06"},
+	
+	{texto: "07", x: 0.235, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 7, acao: "07"},
+	{texto: "08", x: 0.338, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 8, acao: "08"},
+	{texto: "09", x: 0.444, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 9, acao: "09"},
+	{texto: "10", x: 0.55, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 10, acao: "10"},
+	{texto: "Bônus", x: 0.653, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 11, acao: "Bônus"},
+    {texto: "X", x: 0.755, y: 0.609, bloqueada: true},
+
+    {texto: "", desenho: spr_enter, x: 0.5, y: 0.78, visivel: false, acao: "enter"},
+    {texto: "Voltar", x: 0.5, y: 0.83, acao: "Voltar"},
+)
+
+info_menu_ajustes = ds_list_create()
+
+fonte_usar = global.fonte
+vol_geral = global.volume_geral
+vol_msc = global.volume_musica
+vol_sfx = global.volume_sfx
+
+ds_list_add(info_menu_ajustes,
+	{texto: "Fonte:", x: 0.45, y: 0.35, color: c_black},
+	{texto: "principal", x: 0.51, y: 0.35, bloqueada: global.fonte == fnt_witch, color: c_black, acao: "principal"},
+	{texto: "secundária", x: 0.58, y: 0.35, bloqueada: global.fonte != fnt_witch, color: c_black, acao: "secundária"},
+	
+	{texto: "Aúdio geral:", x: 0.45, y: 0.4, color: c_black, acao: "geral"},
+	{texto: "", desenho : spr_seta_con, x: 0.52, y: 0.41, visivel: false, acao: "direita"},
+	{texto: string(global.volume_geral), x: 0.55, y: 0.4, color: c_black, acao: "valorGeral"},
+	{texto: "", desenho: spr_seta, x: 0.58, y: 0.41, visivel: false, acao: "esquerda"},
+	
+	{texto: "Música", x: 0.45, y: 0.45, color: c_black, acao: "Música"},
+	//{texto: "", desenho : spr_seta_con, x: 0.52, y: 0.46, visivel: false, acao: "direita2"},
+	{texto: string(global.volume_musica), x: 0.55, y: 0.45, color: c_black, acao: "valorMusica"},
+	//{texto: "", desenho: spr_seta, x: 0.58, y: 0.46, visivel: false, acao: "esquerda2"},
+	
+	{texto: "SFX", x: 0.45, y: 0.5, color: c_black, acao: "SFX"},
+	//{texto: "", desenho : spr_seta_con, x: 0.52, y: 0.51, visivel: false, acao: "direita3"},
+	{texto: string(global.volume_sfx), x: 0.55, y: 0.5, color: c_black, acao: "valorSfx"},
+	//{texto: "", desenho: spr_seta, x: 0.58, y: 0.51, visivel: false, acao: "esquerda3"},
+
+    {texto: "", desenho: spr_enter, x: 0.78, y: 0.867, visivel: false, acao: "enter"},
+    {texto: "Voltar", x: 0.658, y: 0.855, acao: "Voltar"},
+)
+
+setaDireita = noone
+setaEsquerda = noone
+			
+for (var j = 0; j < ds_list_size(info_menu_ajustes); j++) {
+	var setas = info_menu_ajustes[| j];
+
+	if (variable_struct_exists(setas, "acao") && setas.acao == "esquerda") {
+		setaEsquerda = setas
+	}
+				
+	if (variable_struct_exists(setas, "acao") && setas.acao == "direita") {
+		setaDireita = setas
+	}
+}

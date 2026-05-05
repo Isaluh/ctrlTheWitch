@@ -1,3 +1,8 @@
+//verificar oq posso fazer
+if (keyboard_check_pressed(20)) {
+    caps_ativo = !caps_ativo;
+}
+
  // Pega a última tecla pressionada
 var tecla = keyboard_lastchar;
 if (tecla == "") exit;
@@ -18,7 +23,6 @@ if (keyboard_check_pressed(vk_backspace))
     exit;
 }
 
-
 // se nao tiver global.alvo procura as validas
 if (global.alvo == noone)
 {
@@ -30,23 +34,22 @@ if (global.alvo == noone)
     switch (global.estado_atual_jogo) {
         case ESTADO_JOGO.MENU:
             with (obj_menu)
-	        {
-				ds_list_clear(global.palavras_validas);
-
-	            // Loop pelas opções de escrita (ds_list)
-	            var lista = opcoes_menu;
-	            for (var i = 0; i < array_length(lista); i++)
-	            {
-	                var item = lista[i];
-					
-					if (variable_struct_exists(item, "acao")){
-						// Se o que o jogador digitou bate com o começo da palavra
-						if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
-		                {
-		                    ds_list_add(lista_teste, item.acao);
-		                }
-					} 
-	            }
+	        {		
+				passar_por_lista(info_menu, tentativa, lista_teste)
+	        }
+        break;
+		
+		case ESTADO_JOGO.MENU_FASES:
+            with (obj_menu)
+	        {		
+				passar_por_lista(info_menu_fases, tentativa, lista_teste)
+	        }
+        break;
+		
+		case ESTADO_JOGO.MENU_AJUSTES:
+            with (obj_menu)
+	        {		
+				passar_por_lista(info_menu_ajustes, tentativa, lista_teste)
 	        }
         break;
 
@@ -204,6 +207,44 @@ switch (global.estado_atual_jogo) {
 		    }
 		}
     break;
+	
+	case ESTADO_JOGO.MENU_FASES:
+		p = global.alvo;
+		idx = string_length(global.digitado) + 1;
+
+		if (string_char_at(p, idx) == tecla)
+		{
+		    global.digitado += tecla;
+
+		    // completou
+		    if (idx == string_length(p))
+		    {
+				with(obj_menu){menu_ir_para(p)}
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+		    }
+		}
+    break;
+	
+	case ESTADO_JOGO.MENU_AJUSTES:
+		p = global.alvo;
+		idx = string_length(global.digitado) + 1;
+
+		if (string_char_at(p, idx) == tecla)
+		{
+		    global.digitado += tecla;
+
+		    // completou
+		    if (idx == string_length(p))
+		    {
+				with(obj_menu){menu_ir_para(p)}
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+		    }
+		}
+    break;
 
     case ESTADO_JOGO.CUTSCENE:
         show_debug_message("CUTSCENE ativa");
@@ -305,3 +346,25 @@ switch (global.estado_atual_jogo) {
         show_debug_message("COMPRA ativa");
         break;
 	}
+	
+	
+function passar_por_lista(lista, tentativa, lista_teste){
+	ds_list_clear(global.palavras_validas);
+
+	// Loop pelas opções de escrita (ds_list)
+	for (var i = 0; i < ds_list_size(lista); i++)
+	{
+	    var item = lista[| i];
+					
+		if (variable_struct_exists(item, "acao")){
+			// Se o que o jogador digitou bate com o começo da palavra
+			if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
+		    {
+				if(!variable_struct_exists(item, "bloqueada") || !item.bloqueada){
+					show_debug_message(item.acao)
+					ds_list_add(lista_teste, item.acao);
+				}
+		    }
+		} 
+	}
+}

@@ -1,6 +1,6 @@
 {
   "$GMFont":"",
-  "%Name":"fnt_textos",
+  "%Name":"fnt_textos1",
   "AntiAlias":1,
   "applyKerning":0,
   "ascender":17,
@@ -213,7 +213,7 @@
   "last":0,
   "lineHeight":22,
   "maintainGms1Font":false,
-  "name":"fnt_textos",
+  "name":"fnt_textos1",
   "parent":{
     "name":"Ctrl The Witch",
     "path":"Ctrl The Witch.yyp",
