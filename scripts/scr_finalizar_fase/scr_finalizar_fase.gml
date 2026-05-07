@@ -1,19 +1,37 @@
 function scr_finalizar_fase()
 {
-	//verificar se conseguiu no minimo 1 mana_compra pra passar de fase
-	//adiciomar em mana_compra
-	var p = _estado_fase.mana_pego / _estado_fase.fase_dados.mana_objetivo;
-	show_debug_message(p)
-    //global.mana_compra = global.mana_compra + (clamp(floor(p * 3), 0, 3));
-	
-	//se passou
     var estado = global.estado_fase;
+    var fase = estado.fase_dados;
 
-    estado.fase_completa = true;
+    var progresso = estado.mana_pego / fase.mana_objetivo;
+    progresso = clamp(progresso, 0, 1);
 
-	//fazer outros calculos necessarios
-	//abrir tela de fim
+    show_debug_message("Progresso: " + string(progresso));
 
-    global.estado_jogo.fase   = false;
+    // calcula estrelas (0 a 3)
+    var mana_ganha = floor(progresso * 3);
+
+    mana_ganha = clamp(mana_ganha, 0, 3);
+
+    // garante pelo menos 1 se completou algo mínimo
+    if (mana_ganha > 0)
+    {
+        global.mana_total += mana_ganha;
+    }
+
+    // marca fase como completa SOMENTE se ganhou pelo menos 1
+    if (mana_ganha > 0)
+    {
+        estado.fase_completa = true;
+    }
+
+    // salva progresso máximo liberado
+    if (fase.id >= global.save.fase_maxima)
+    {
+        global.save.fase_maxima = fase.id;
+    }
+
+    // troca estado do jogo
+    global.estado_jogo.fase = false;
     global.estado_jogo.compra = true;
 }

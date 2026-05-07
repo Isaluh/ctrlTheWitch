@@ -263,6 +263,17 @@ switch (global.estado_atual_jogo) {
 
 		if (string_char_at(p, idx) == tecla)
 		{
+			if (!stats.iniciou)
+			{
+			    stats.iniciou = true;
+			    stats.tempo_inicio = current_time;
+			}
+
+			// tecla correta
+			stats.teclas_corretas += 1;
+			stats.total_teclas += 1;
+			stats.caracteres_corretos += 1;
+			
 		    global.digitado += tecla;
 
 		    // completou
@@ -277,11 +288,20 @@ switch (global.estado_atual_jogo) {
 		}
 		else
 		{
-		    // erro com palavra ativa
-		    if (ds_list_find_index(global.palavras.erradas, p) == -1)
-		    {
-		        ds_list_add(global.palavras.erradas, p);
-		    }
+		    if (!stats.iniciou)
+			{
+			    stats.iniciou = true;
+			    stats.tempo_inicio = current_time;
+			}
+
+			// só registra erro UMA vez por palavra
+			if (ds_list_find_index(global.palavras.erradas, p) == -1)
+			{
+			    ds_list_add(global.palavras.erradas, p);
+
+			    stats.teclas_erradas += 1;
+			    stats.total_teclas += 1;
+			}
 
 		    // ignora letra
 		}
@@ -354,4 +374,18 @@ function passar_por_lista(lista, tentativa, lista_teste){
 		    }
 		} 
 	}
+}
+
+if (stats.iniciou)
+{
+    var segundos = (current_time - stats.tempo_inicio) / 1000;
+
+    if (segundos > 0)
+    {
+        stats.wpm =
+            (stats.caracteres_corretos * 12) / segundos;
+    }
+
+    stats.precisao =
+        (stats.teclas_corretas / max(1, stats.total_teclas)) * 100;
 }
