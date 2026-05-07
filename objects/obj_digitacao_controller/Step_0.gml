@@ -8,7 +8,7 @@ var tecla = keyboard_lastchar;
 if (tecla == "") exit;
 keyboard_lastchar = "";
 
-if(keyboard_check_pressed(vk_escape)){
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE && keyboard_check_pressed(vk_escape)){
 	global.digitado = "";
 	global.estado_atual_jogo = ESTADO_JOGO.PAUSE
 }
@@ -60,23 +60,7 @@ if (global.alvo == noone)
         case ESTADO_JOGO.INICIO_FASE:
             with (obj_fase_controller)
 	        {
-	            // Limpa a lista de palavras válidas antes de verificar
-	            ds_list_clear(global.palavras_validas);
-
-	            // Loop pelas opções de escrita (ds_list)
-	            var lista = info_inicio_fase;
-	            for (var i = 0; i < array_length(lista); i++)
-	            {
-	                var item = lista[i];
-					
-					if (variable_struct_exists(item, "acao")){
-						// Se o que o jogador digitou bate com o começo da palavra
-						if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
-		                {
-		                    ds_list_add(lista_teste, item.acao);
-		                }
-					} 
-	            }
+				passar_por_lista(info_inicio_fase, tentativa, lista_teste)
 	        }
             break;
 
@@ -118,43 +102,46 @@ if (global.alvo == noone)
         case ESTADO_JOGO.PAUSE:
             with (obj_fase_controller)
 	        {
-	            // Limpa a lista de palavras válidas antes de verificar
-	            ds_list_clear(global.palavras_validas);
+	            //// Limpa a lista de palavras válidas antes de verificar
+	            //ds_list_clear(global.palavras_validas);
 
-	            // Loop pelas opções de escrita (ds_list)
-	            var tamanho = ds_list_size(opcoes_pause_fase);
-	            for (var i = 0; i < tamanho; i++)
-	            {
-	                var p = ds_list_find_value(opcoes_pause_fase, i);
+	            //// Loop pelas opções de escrita (ds_list)
+	            //var tamanho = ds_list_size(opcoes_pause_fase);
+	            //for (var i = 0; i < tamanho; i++)
+	            //{
+	            //    var p = ds_list_find_value(opcoes_pause_fase, i);
 
-	                // Se o que o jogador digitou bate com o começo da palavra
-	                if (string_copy(p, 1, string_length(tentativa)) == tentativa)
-	                {
-	                    ds_list_add(lista_teste, p);
-	                }
-	            }
-	        }
+	            //    // Se o que o jogador digitou bate com o começo da palavra
+	            //    if (string_copy(p, 1, string_length(tentativa)) == tentativa)
+	            //    {
+	            //        ds_list_add(lista_teste, p);
+	            //    }
+	            //}
+				passar_por_lista(info_pause_fase, tentativa, lista_teste)
+			}
             break;
 
         case ESTADO_JOGO.FIM_FASE:
              with (obj_fase_controller)
 	        {
-	            ds_list_clear(global.palavras_validas);
+	            //ds_list_clear(global.palavras_validas);
 
-	            // Loop pelas opções de escrita (ds_list)
-	            var lista = info_fim_fase;
-	            for (var i = 0; i < array_length(lista); i++)
-	            {
-	                var item = lista[i];
+	            //// Loop pelas opções de escrita (ds_list)
+	            //var lista = info_fim_fase;
+	            //for (var i = 0; i < array_length(lista); i++)
+	            //{
+	            //    var item = lista[i];
 					
-					if (variable_struct_exists(item, "acao")){
-						// Se o que o jogador digitou bate com o começo da palavra
-						if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
-		                {
-		                    ds_list_add(lista_teste, item.acao);
-		                }
-					} 
-	            }
+				//	if (variable_struct_exists(item, "acao")){
+				//		// Se o que o jogador digitou bate com o começo da palavra
+				//		if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
+		        //        {
+		        //            ds_list_add(lista_teste, item.acao);
+		        //        }
+				//	} 
+	            //}
+				
+				passar_por_lista(info_fim_fase, tentativa, lista_teste)
 	        }
             break;
 

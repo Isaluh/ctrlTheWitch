@@ -5,7 +5,6 @@
 function fase_ir_para(alvo){
 	if (alvo == "Menu") {
 		global.estado_atual_jogo = ESTADO_JOGO.MENU
-		global.fase_atual = noone
 		room_goto(rm_menu)
     } else if (alvo == "Iniciar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE

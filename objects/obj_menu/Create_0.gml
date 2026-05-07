@@ -1,10 +1,9 @@
-fase_desejada = noone
 acao_vinculada = noone
 
 info_menu = ds_list_create()
 ds_list_add(info_menu,
 	{texto: "Novo Jogo", x: 0.9, y: 0.38, acao: "Novo"},
-	{texto: "Continuar", x: 0.733, y: 0.312, bloqueada: global.fase_atual == noone || global.fase_atual == 1, acao: "Continuar"},
+	{texto: "Continuar", x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0, acao: "Continuar"},
     {texto: "Fases", x: 0.34, y: 0.72, acao: "Fases"},
     {texto: "Ajustes", x: 0.605, y: 0.52, acao: "Ajustes"},
     {texto: "Créditos", x: 0.58, y: 0.76, acao: "Créditos"},
@@ -12,20 +11,19 @@ ds_list_add(info_menu,
 )
 
 info_menu_fases = ds_list_create()
-
 ds_list_add(info_menu_fases,
 	{texto: "01", x: 0.235, y: 0.4, acao: "01"},
-	{texto: "02", x: 0.338, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 2, acao: "02"},
-	{texto: "03", x: 0.444, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 3, acao: "03"},
-	{texto: "04", x: 0.55, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 4, acao: "04"},
-	{texto: "05", x: 0.653, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 5, acao: "05"},
-	{texto: "06", x: 0.755, y: 0.4, bloqueada: global.fase_atual == noone || global.fase_atual < 6, acao: "06"},
+	{texto: "02", x: 0.338, y: 0.4, bloqueada: global.fase_maxima == noone || global.fase_maxima < 1, acao: "02"},
+	{texto: "03", x: 0.444, y: 0.4, bloqueada: global.fase_maxima == noone || global.fase_maxima < 2, acao: "03"},
+	{texto: "04", x: 0.55, y: 0.4, bloqueada: global.fase_maxima == noone || global.fase_maxima < 3, acao: "04"},
+	{texto: "05", x: 0.653, y: 0.4, bloqueada: global.fase_maxima == noone || global.fase_maxima < 4, acao: "05"},
+	{texto: "06", x: 0.755, y: 0.4, bloqueada: global.fase_maxima == noone || global.fase_maxima < 5, acao: "06"},
 	
-	{texto: "07", x: 0.235, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 7, acao: "07"},
-	{texto: "08", x: 0.338, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 8, acao: "08"},
-	{texto: "09", x: 0.444, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 9, acao: "09"},
-	{texto: "10", x: 0.55, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 10, acao: "10"},
-	{texto: "Bônus", x: 0.653, y: 0.609, bloqueada: global.fase_atual == noone || global.fase_atual < 11, acao: "Bônus"},
+	{texto: "07", x: 0.235, y: 0.609, bloqueada: global.fase_maxima == noone || global.fase_maxima < 6, acao: "07"},
+	{texto: "08", x: 0.338, y: 0.609, bloqueada: global.fase_maxima == noone || global.fase_maxima < 7, acao: "08"},
+	{texto: "09", x: 0.444, y: 0.609, bloqueada: global.fase_maxima == noone || global.fase_maxima < 8, acao: "09"},
+	{texto: "10", x: 0.55, y: 0.609, bloqueada: global.fase_maxima == noone || global.fase_maxima < 9, acao: "10"},
+	{texto: "Bônus", x: 0.653, y: 0.609, bloqueada: global.fase_maxima == noone || global.fase_maxima < 10, acao: "Bônus"},
     {texto: "X", x: 0.755, y: 0.609, bloqueada: true},
 
     {texto: "", desenho: spr_enter, x: 0.5, y: 0.78, visivel: false, acao: "enter"},
@@ -33,12 +31,10 @@ ds_list_add(info_menu_fases,
 )
 
 info_menu_ajustes = ds_list_create()
-
 fonte_usar = global.fonte
 vol_geral = global.volume_geral
 vol_msc = global.volume_musica
 vol_sfx = global.volume_sfx
-
 ds_list_add(info_menu_ajustes,
 	{texto: "Fonte:", x: 0.45, y: 0.35, color: c_black},
 	{texto: "principal", x: 0.51, y: 0.35, bloqueada: global.fonte == fnt_witch, color: c_black, acao: "principal"},

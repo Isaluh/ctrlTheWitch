@@ -4,9 +4,11 @@ function menu_ir_para(alvo){
 		case ESTADO_JOGO.MENU:
 			switch (alvo){
 				case "Novo" :
-					//global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-					//global.fase_atual = 0
-					//room_goto(Room1)
+					if(global.fase_maxima > 0){
+						show_debug_message("Deseja apagar e começar tudo dnv?")
+					}
+					global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+					room_goto(rm_fase)
 					show_debug_message("exibir room de fase (model de reiniciar o progresso)");
 				break
 				case "Continuar" :
@@ -44,17 +46,17 @@ function menu_ir_para(alvo){
 			        if (item.acao == "Voltar") {
 			            room_goto(rm_menu);
 			            global.estado_atual_jogo = ESTADO_JOGO.MENU;
-						fase_desejada = noone
+						acao_vinculada = noone
 			            break;
 			        }
 
 			        // 👉 ENTER
 			        if (item.acao == "enter" && item.visivel) {
-						show_debug_message("INICIANDO FASE: " + string(fase_desejada));
+						show_debug_message("INICIANDO FASE: " + string(acao_vinculada));
 					};
 
 			        // 👉 FASE
-			        fase_desejada = item.acao;
+			        acao_vinculada = item.acao;
 
 			        // mostrar botão enter
 			        var enter = menu_encontrar_por_acao(info_menu_fases, "enter");
