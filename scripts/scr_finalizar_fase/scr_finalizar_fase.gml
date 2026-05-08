@@ -1,7 +1,7 @@
 function scr_finalizar_fase()
 {
-    var estado = global.fase_atual;
-    var fase = estado.fase_dados;
+    var estado = global.estado_fase;
+	var fase = global.fases[global.fase_atual];
 
     var progresso = estado.mana_pego / fase.mana_objetivo;
     progresso = clamp(progresso, 0, 1);

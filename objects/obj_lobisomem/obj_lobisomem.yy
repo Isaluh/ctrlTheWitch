@@ -12,8 +12,8 @@
     "path":"folders/objects/npcs.yy",
   },
   "parentObjectId":{
-    "name":"obj_interacao",
-    "path":"objects/obj_interacao/obj_interacao.yy",
+    "name":"obj_npc_parent",
+    "path":"objects/obj_npc_parent/obj_npc_parent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

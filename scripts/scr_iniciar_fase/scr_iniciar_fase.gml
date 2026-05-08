@@ -11,10 +11,10 @@ function scr_iniciar_fase(_idx)
     mana_visual = 0;
 
     // limpar entidades antigas
-	//with (obj_npc_parent)
-	//{
-	//    instance_destroy();
-	//}
+	with (obj_npc_parent)
+	{
+	    instance_destroy();
+	}
 
     // estado do jogo
     global.estado_atual_jogo = ESTADO_JOGO.FASE;

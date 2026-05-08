@@ -25,18 +25,42 @@ function fase_ir_para(alvo){
 }
 
 //Tempo
-if (global.estado_atual_jogo == ESTADO_JOGO.FASE) {
+//if (global.estado_atual_jogo == ESTADO_JOGO.FASE) {
+//    global.estado_fase.tempo_correndo += delta_time / 1000000;
+
+//    var tempo_total = global.fases[global.fase_atual].tempo;
+//    var tempo_passado = global.estado_fase.tempo_correndo;
+//    var tempo_restante = max(0, tempo_total - tempo_passado);
+
+//	//se tempo acabar e n tiver mais nenhum npc na tela, fim fase (tempo acabou n libera mais npc)
+//    if (tempo_restante <= 0 && !instance_exists(obj_npc_parent)) {
+        
+//        global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE;
+//        // funções de finalização, mostrar tela de fim, sei lá.
+//    }
+//}
+
+if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
+{
     global.estado_fase.tempo_correndo += delta_time / 1000000;
 
-    var tempo_total = global.fases[global.fase_atual].tempo;
-    var tempo_passado = global.estado_fase.tempo_correndo;
-    var tempo_restante = max(0, tempo_total - tempo_passado);
+    var tempo_limite = global.fases[global.fase_atual].tempo;
+    var tempo_total = global.estado_fase.tempo_correndo;
 
-	//se tempo acabar e n tiver mais nenhum npc na tela, fim fase (tempo acabou n libera mais npc)
-    if (tempo_restante <= 0) {
-        
-        global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE;
-        // funções de finalização, mostrar tela de fim, sei lá.
+    // tempo visual da HUD
+    global.estado_fase.tempo_restante = max(0, tempo_limite - tempo_total);
+
+    // impede novos NPCs
+    if (tempo_total >= tempo_limite)
+    {
+        global.estado_fase.spawn_encerrado = true;
+    }
+
+    // acabou tudo
+    if (global.estado_fase.spawn_encerrado
+    && !instance_exists(obj_npc_parent))
+    {
+        scr_finalizar_fase();
     }
 }
 

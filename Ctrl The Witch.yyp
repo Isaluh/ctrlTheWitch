@@ -60,6 +60,7 @@
     {"id":{"name":"obj_lobisomem","path":"objects/obj_lobisomem/obj_lobisomem.yy",},},
     {"id":{"name":"obj_menu","path":"objects/obj_menu/obj_menu.yy",},},
     {"id":{"name":"obj_npc_controller","path":"objects/obj_npc_controller/obj_npc_controller.yy",},},
+    {"id":{"name":"obj_npc_parent","path":"objects/obj_npc_parent/obj_npc_parent.yy",},},
     {"id":{"name":"obj_parada_base","path":"objects/obj_parada_base/obj_parada_base.yy",},},
     {"id":{"name":"obj_parada_caixa","path":"objects/obj_parada_caixa/obj_parada_caixa.yy",},},
     {"id":{"name":"obj_parada","path":"objects/obj_parada/obj_parada.yy",},},
