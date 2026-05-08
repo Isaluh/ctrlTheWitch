@@ -89,6 +89,7 @@
     {"id":{"name":"scr_pegar_palavra","path":"scripts/scr_pegar_palavra/scr_pegar_palavra.yy",},},
     {"id":{"name":"scr_pegar_pedido","path":"scripts/scr_pegar_pedido/scr_pegar_pedido.yy",},},
     {"id":{"name":"scr_regras_npc","path":"scripts/scr_regras_npc/scr_regras_npc.yy",},},
+    {"id":{"name":"scr_save_game","path":"scripts/scr_save_game/scr_save_game.yy",},},
     {"id":{"name":"scr_tempo_formatado","path":"scripts/scr_tempo_formatado/scr_tempo_formatado.yy",},},
     {"id":{"name":"spr_devolver_palavra","path":"scripts/spr_devolver_palavra/spr_devolver_palavra.yy",},},
     {"id":{"name":"msc_fundo","path":"sounds/msc_fundo/msc_fundo.yy",},},

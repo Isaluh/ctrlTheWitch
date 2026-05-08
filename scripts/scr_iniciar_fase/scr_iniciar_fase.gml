@@ -1,31 +1,26 @@
 function scr_iniciar_fase(_idx)
 {
-    //global.fase_atual = global.fases[_idx];
-	
-	//global.estado_fase = scr_estado_fase(fase_atual);
+    global.fase_atual = _idx;
 
-    //global.fase = global.fase_atual.id;
-    //global.slots_max = global.fase_atual.slots_max;
-    //global.mana = 0;
-    //global.mana_max = global.fase_atual.mana_objetivo;
-	//global.fase_tempo = fase.tempo_max;
-	
-	//global.estado_jogo.fase   = true;
-    //global.estado_jogo.compra = false;
+    var fase = global.fases[_idx];
 
-	//show_debug_message("Fase atual: " + string(global.fase));
-    //show_debug_message("Slots máximos: " + string(global.slots_max));
-    //show_debug_message("Mana atual: " + string(global.mana));
-    //show_debug_message("Mana máxima: " + string(global.mana_max));
-	
-	global.fase_atual = _idx;
-	var fase = global.fases[global.fase_atual];
+    // cria estado runtime
+    global.estado_fase = scr_estado_fase(fase);
 
-    global.estado_fase =
-        scr_estado_fase(global.fases[_idx]);
-	
-	show_debug_message("Fase atual: " + string(fase.id));
-	show_debug_message("Slots máximos: " + string(fase.slots));
-	show_debug_message("Mana objetivo: " + string(fase.mana_objetivo));
-	show_debug_message("Em fase: " + string(global.estado_atual_jogo));
+    // reset visual
+    mana_visual = 0;
+
+    // limpar entidades antigas
+	//with (obj_npc_parent)
+	//{
+	//    instance_destroy();
+	//}
+
+    // estado do jogo
+    global.estado_atual_jogo = ESTADO_JOGO.FASE;
+
+    // música
+    //scr_tocar_musica_fase(fase.id);
+
+    show_debug_message("Iniciando fase " + string(fase.id));
 }

@@ -1,6 +1,6 @@
 function scr_finalizar_fase()
 {
-    var estado = global.estado_fase;
+    var estado = global.fase_atual;
     var fase = estado.fase_dados;
 
     var progresso = estado.mana_pego / fase.mana_objetivo;
@@ -26,12 +26,13 @@ function scr_finalizar_fase()
     }
 
     // salva progresso máximo liberado
-    if (fase.id >= global.save.fase_maxima)
+    if (fase.id >= global.fase_maxima)
     {
-        global.save.fase_maxima = fase.id;
+        global.fase_maxima = fase.id;
     }
+	
+	scr_save_game(fase.id, estado);
 
     // troca estado do jogo
-    global.estado_jogo.fase = false;
-    global.estado_jogo.compra = true;
+    global.estado_jogo = ESTADO_JOGO.COMPRA
 }
