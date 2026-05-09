@@ -13,6 +13,8 @@ function scr_estado_fase(_fase_dados)
         palavras_erradas : 0,
 
         npc_restantes : _fase_dados.npc_total,
+		
+		spawn_encerrado: false,
 
         fase_completa : false
     };

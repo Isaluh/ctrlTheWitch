@@ -15,5 +15,8 @@ stats = {
     caracteres_corretos : 0,
 
     wpm : 0,
-    precisao : 100
+    precisao : 100,
+	
+	tempo_digitando : 0,
+    ultimo_input : 0
 };

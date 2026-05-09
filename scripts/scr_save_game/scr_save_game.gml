@@ -4,12 +4,17 @@ function scr_save_game(fasesalvar, dadosFase)
 
     // ===== GERAL =====
     ini_write_real("Geral", "fase_maxima", global.fase_maxima);
-    ini_write_real("Geral", "mana_total", global.mana_total);
+    ini_write_real("Geral", "mana_compra", global.mana_compra);
     ini_write_real("Geral", "slots", global.slots);
 	// colocar as melhorias compradas
 	//ini_write_real("Geral", "slots", global.slots);
-
-	var sec = "Fase" + string_pad_left(string(fasesalvar), 2, "0");
+	
+	var fase_str = string(fasesalvar);
+	while (string_length(fase_str) < 2)
+	{
+		fase_str = "0" + fase_str;
+	}
+	var sec = "Fase" + fase_str;
 
 	ini_write_real(sec, "mana_pego", dadosFase.mana_pego);
 	ini_write_real(sec, "tempo_correndo", dadosFase.tempo_correndo);

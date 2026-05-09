@@ -281,6 +281,7 @@ switch (global.estado_atual_jogo) {
 		    {
 				show_debug_message("foi completo!")
 				global.alvo.completo = true
+				global.estado_fase.palavras_completadas += 1;
 				global.digitado = ""
 				global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);
@@ -293,6 +294,7 @@ switch (global.estado_atual_jogo) {
 			    stats.iniciou = true;
 			    stats.tempo_inicio = current_time;
 			}
+			stats.ultimo_input = current_time;
 
 			// só registra erro UMA vez por palavra
 			if (ds_list_find_index(global.palavras.erradas, p) == -1)
@@ -301,6 +303,8 @@ switch (global.estado_atual_jogo) {
 
 			    stats.teclas_erradas += 1;
 			    stats.total_teclas += 1;
+				
+				global.estado_fase.palavras_erradas += 1;
 			}
 
 		    // ignora letra
@@ -378,14 +382,29 @@ function passar_por_lista(lista, tentativa, lista_teste){
 
 if (stats.iniciou)
 {
-    var segundos = (current_time - stats.tempo_inicio) / 1000;
-
-    if (segundos > 0)
+    // atualiza tempo ativo de digitação
+    if (current_time - stats.ultimo_input < 2000)
     {
-        stats.wpm =
-            (stats.caracteres_corretos * 12) / segundos;
+        stats.tempo_digitando += delta_time / 1000000;
     }
 
+    // minutos de digitação REAL (não tempo da fase)
+    var minutos = stats.tempo_digitando / 60;
+
+    if (minutos > 0)
+    {
+        stats.wpm = (stats.caracteres_corretos / 5) / minutos;
+    }
+    else
+    {
+        stats.wpm = 0;
+    }
+
+    // precisão
     stats.precisao =
         (stats.teclas_corretas / max(1, stats.total_teclas)) * 100;
+
+    // salva na fase
+    global.estado_fase.wpm = round(stats.wpm);
+    global.estado_fase.precisao = round(stats.precisao);
 }

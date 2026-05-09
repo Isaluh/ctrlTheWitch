@@ -5,7 +5,7 @@ if (global.estado_atual_jogo != ESTADO_JOGO.FASE)
     exit;
 }
 
-if (npc_restantes <= 0)
+if (npc_restantes <= 0 || global.estado_fase.spawn_encerrado)
 {
     //show_debug_message("Todos NPCs spawnados! Saindo do script...");
     exit;

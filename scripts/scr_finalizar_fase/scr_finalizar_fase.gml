@@ -16,7 +16,7 @@ function scr_finalizar_fase()
     // garante pelo menos 1 se completou algo mínimo
     if (mana_ganha > 0)
     {
-        global.mana_total += mana_ganha;
+        global.mana_compra += mana_ganha;
     }
 
     // marca fase como completa SOMENTE se ganhou pelo menos 1
@@ -34,5 +34,5 @@ function scr_finalizar_fase()
 	scr_save_game(fase.id, estado);
 
     // troca estado do jogo
-    global.estado_jogo = ESTADO_JOGO.COMPRA
+    global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE
 }
