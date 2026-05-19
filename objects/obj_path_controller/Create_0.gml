@@ -9,11 +9,10 @@ grid = mp_grid_create(
 
 mp_grid_add_instances(grid, obj_colisao, false);
 
-// path atual
+// Referências dinâmicas
 caminho = path_add();
-
-// alvo atual
 alvo = noone;
+quem_esta_andando = noone; // <--- Guarda quem está executando a ação
 
-// estado
+// Estado
 seguindo = false;

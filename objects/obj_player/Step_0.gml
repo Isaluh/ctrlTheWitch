@@ -349,10 +349,10 @@ if (ds_list_size(alvos_lista) > 0)
             {
                 ds_list_add(global.inventario, alvo_atual);
             }
-
-            scr_devolver_palavra(alvo_atual.palavra.texto);
-            alvo_atual.palavra.texto = scr_pegar_palavra();
         }
+		
+		scr_devolver_palavra(alvo_atual.palavra.texto);
+        alvo_atual.palavra.texto = scr_pegar_palavra();
     }
 
     // ===============================

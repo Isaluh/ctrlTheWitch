@@ -121,6 +121,8 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		// 🟠 Saindo
 	    case ESTADO_NPC.SAINDO:
 		{
+			balao.visivel = false
+			
 		    var dx = 507;
 		    var dy = 769;
 
