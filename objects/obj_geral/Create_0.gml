@@ -1,4 +1,4 @@
-// valores padrão
+	// valores padrão
 global.fonte = fnt_witch;
 global.volume_geral = 80;
 global.volume_musica = 50;

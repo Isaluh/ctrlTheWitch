@@ -2,86 +2,80 @@ if (!visivel) exit;
 
 draw_self();
 
-if(tipo_interacao == TIPO_INTERACAO.ITEM) {
-	if(palavra.texto != "" && palavra.visivel){
-		var y_txt = y + -50;
-		var txt_x = x - string_width(palavra.texto) / 2;
-		
-		if(palavra.bloqueada){
-			draw_set_alpha(0.8);
-			draw_set_color(c_white);
-		}
-		
-		draw_text(txt_x, y_txt, palavra.texto);
-		draw_set_alpha(1);
-	    draw_set_color(c_white);
-		
-		if (global.alvo == id)
-		{
-		    var len = string_length(global.digitado);
+if (tipo_interacao == TIPO_INTERACAO.ITEM)
+{
+	
+	//VER AREA APROX
+	draw_set_color(c_fuchsia);
+	draw_set_alpha(0.4);
+	draw_circle(area_x, area_y, area_aprox, false);
+	draw_set_alpha(1);
+	
+    if (palavra.texto != "" && palavra.visivel)
+    {
+        draw_set_font(fnt_witch);
+        draw_set_valign(fa_top);
 
-		    draw_text_color(
-		        txt_x, y_txt,
-		        string_copy(palavra.texto, 1, len),
-		        c_lime, c_lime, c_lime, c_lime, 1
-		    );
+        // =============================
+        // CONFIG
+        // =============================
+        var texto = palavra.texto;
 
-		    draw_text(
-		        txt_x + string_width(string_copy(palavra.texto, 1, len)),
-		        y_txt,
-		        string_copy(palavra.texto, len + 1, string_length(palavra.texto))
-		    );
+        var draw_x = x;
+        var draw_y = y - 50;
 
-		    exit;
-		}
+        var align = fa_center;
+        var spacing = 2;
+        var rotacao = 0;
+        var bloqueada = palavra.bloqueada;
 
-		// PALAVRAS CANDIDATAS
-		if (ds_list_find_index(global.palavras_validas, id) != -1)
-		{
-		    var len = string_length(global.digitado);
+        var eh_alvo = (global.alvo == id);
+        var eh_candidata = (ds_list_find_index(global.palavras_validas, id) != -1);
 
-		    draw_text_color(
-		        txt_x, y_txt,
-		        string_copy(palavra.texto, 1, len),
-		        make_color_rgb(0, 200, 0),
-		        make_color_rgb(0, 200, 0),
-		        make_color_rgb(0, 200, 0),
-		        make_color_rgb(0, 200, 0),
-		        1
-		    );
+        var cor_normal = c_white;
 
-		    draw_text(
-		        txt_x + string_width(string_copy(palavra.texto, 1, len)),
-		        y_txt,
-		        string_copy(palavra.texto, len + 1, string_length(palavra.texto))
-		    );
+        draw_set_alpha(bloqueada ? 0.8 : 1);
 
-		    exit;
-		}
+        // =============================
+        // PALAVRA ESPAÇADA
+        // =============================
+        scr_palavra_espacada(
+            texto,
+            draw_x,
+            draw_y,
+            cor_normal,
+            align,
+            spacing,
 
-		// NORMAL
-		draw_text(txt_x, y_txt, palavra.texto);
-	    exit;
-	}
+            // match digitado
+            (eh_alvo || eh_candidata) ? global.digitado : "",
+
+            // bloqueada
+            bloqueada,
+
+            // rotação
+            rotacao
+        );
+
+        draw_set_alpha(1);
+        draw_set_color(c_white);
+
+        exit;
+    }
+	
 	
 }
-
-//VER AREA APROX
-//draw_set_color(c_purple);
-//draw_set_alpha(0.4);
-//draw_circle(item_x, item_y, area_aprox, false);
-//draw_set_alpha(1);
 
 
 if (balao.visivel)
 {
-	
-	var escala = 0.3
+    var escala = 0.3;
+
     var largura_balao = (sprite_get_width(spr_balao_pedido) - 10) * escala;
     var altura_balao  = sprite_get_height(spr_balao_pedido) * escala;
-		
+
     var offset_cabeca = 80;
-		
+
     var by = y - altura_balao - offset_cabeca;
     var bx = x - largura_balao / 2;
 
@@ -108,6 +102,9 @@ if (balao.visivel)
         1
     );
 
+    // =============================
+    // ⏳ BARRA
+    // =============================
     var barra_largura = 60;
     var barra_altura  = 8;
 
@@ -115,21 +112,27 @@ if (balao.visivel)
 
     var perc = clamp(
         tempo.correndo / tempo.max,
-        0, 1
+        0,
+        1
     );
 
     var bx_barra = x - barra_largura / 2;
     var by_barra = offset_y_barra;
 
+    // fundo
     draw_set_color(c_black);
+
     draw_rectangle(
-        bx_barra - 1, by_barra - 1,
+        bx_barra - 1,
+        by_barra - 1,
         bx_barra + barra_largura + 1,
         by_barra + barra_altura + 1,
         false
     );
 
+    // preenchimento
     draw_set_color(c_yellow);
+
     draw_rectangle(
         bx_barra,
         by_barra,
@@ -140,3 +143,11 @@ if (balao.visivel)
 
     draw_set_color(c_white);
 }
+
+// =============================
+// RESET
+// =============================
+draw_set_color(c_white);
+draw_set_alpha(1);
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);
