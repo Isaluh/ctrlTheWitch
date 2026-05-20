@@ -1,5 +1,10 @@
 event_inherited();
 
+if (variante == TIPO_PARADA.MESA && area_aprox != 80) {
+	show_debug_message("entrou")
+		area_aprox = 80;
+}
+
 if (ehAssento && paradaPai == noone && idMesaPai != noone) {
     
     // Procura a mesa com id correspondente

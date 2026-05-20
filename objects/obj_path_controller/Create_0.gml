@@ -16,3 +16,4 @@ quem_esta_andando = noone; // <--- Guarda quem está executando a ação
 
 // Estado
 seguindo = false;
+usar_aproximacao = true;

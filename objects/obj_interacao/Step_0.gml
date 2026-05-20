@@ -15,7 +15,10 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 
 	            if (dist > 4)
 	            {
-	                mp_potential_step(dx, dy, velocidade, false);
+					if(indo_parada == false){
+						indo_parada = true
+						obj_path_controller.ir_para(id, p, false);
+					}
 	            }
 	            else
 	            {
@@ -83,7 +86,10 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 
 	            if (dist > p.area_aprox)
 	            {
-	                mp_potential_step(dx, dy, velocidade, false);
+					if(indo_parada == false){
+						indo_parada = true
+						obj_path_controller.ir_para(id, p, false);
+					}
 	            }
 	            else
 	            {
