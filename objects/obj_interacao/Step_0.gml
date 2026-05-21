@@ -17,7 +17,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	            {
 					if(indo_parada == false){
 						indo_parada = true
-						obj_path_controller.ir_para(id, p, false);
+						obj_path_controller.ir_para(id, p);
 					}
 	            }
 	            else
@@ -88,7 +88,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	            {
 					if(indo_parada == false){
 						indo_parada = true
-						obj_path_controller.ir_para(id, p, false);
+						obj_path_controller.ir_para(id, p);
 					}
 	            }
 	            else

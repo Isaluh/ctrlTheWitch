@@ -6,10 +6,10 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
 {
 	
 	//VER AREA APROX
-	//draw_set_color(c_fuchsia);
-	//draw_set_alpha(0.4);
-	//draw_circle(area_x, area_y, area_aprox, false);
-	//draw_set_alpha(1);
+	draw_set_color(c_fuchsia);
+	draw_set_alpha(0.4);
+	draw_circle(area_x, area_y, area_aprox, false);
+	draw_set_alpha(1);
 	
     if (palavra.texto != "" && palavra.visivel)
     {

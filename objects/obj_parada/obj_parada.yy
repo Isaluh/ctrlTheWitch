@@ -34,7 +34,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_parada",
+    "path":"sprites/spr_parada/spr_parada.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

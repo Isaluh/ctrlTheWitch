@@ -27,3 +27,8 @@ if (seguindo && path_exists(caminho) && instance_exists(quem_esta_andando))
     }
     draw_set_alpha(1);
 }
+
+draw_set_alpha(0.3); 
+draw_set_color(c_red); 
+mp_grid_draw(grid); 
+draw_set_alpha(1);

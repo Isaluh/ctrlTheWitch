@@ -25,7 +25,7 @@ if (ds_list_size(alvos_lista) > 0)
 		    {
 		        if (alvo != alvo_atual)
 		        {
-		            ir_para(obj_player, alvo_atual, true);
+		            ir_para(obj_player, alvo_atual);
 		        }
 		    }
 
