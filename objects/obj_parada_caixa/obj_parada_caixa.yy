@@ -37,5 +37,5 @@
     "path":"sprites/spr_parada_caixa/spr_parada_caixa.yy",
   },
   "spriteMaskId":null,
-  "visible":false,
+  "visible":true,
 }

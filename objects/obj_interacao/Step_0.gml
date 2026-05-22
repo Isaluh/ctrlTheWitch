@@ -8,29 +8,20 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 
 	        if (p != noone && instance_exists(p))
 	        {
-	            var dx = p.area_x;
-	            var dy = p.area_y;
-
-	            var dist = point_distance(x, y, dx, dy);
-
-	            if (dist > 4)
-	            {
-					if(indo_parada == false){
-						indo_parada = true
-						obj_path_controller.ir_para(id, p);
-					}
-	            }
-	            else
-	            {
-	                x = dx;
-	                y = dy;
-
-	                speed = 0;
-	                hspeed = 0;
-	                vspeed = 0;
-
-	                estado = ESTADO_NPC.ESPERANDO_PEDIDO;
-	            }
+	           if (seguindo && path_index == -1)
+			    {
+			        speed = 0;
+			        hspeed = 0;
+			        vspeed = 0;
+			        seguindo = false;
+			        estado = ESTADO_NPC.ESPERANDO_PEDIDO;
+			        show_debug_message("aqui!!")
+			    }
+			    else if (!seguindo)
+			    {
+			        show_debug_message("entrou")
+			        obj_path_controller.ir_para(id, p);
+			    }
 	        }
 	    }
 	    break;
@@ -79,29 +70,23 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 
 	        if (p != noone && instance_exists(p))
 	        {
-	            var dx = p.area_x;
-	            var dy = p.area_y;
-
-	            var dist = point_distance(x, y, dx, dy);
-
-	            if (dist > p.area_aprox)
-	            {
-					if(indo_parada == false){
-						indo_parada = true
-						obj_path_controller.ir_para(id, p);
-					}
-	            }
-	            else
-	            {
-	                speed = 0;
-	                hspeed = 0;
-	                vspeed = 0;
-
-					tempo.correndo = tempo.max
-	                estado = ESTADO_NPC.PAGANDO;
-
-	                show_debug_message("NPC chegou na caixa");
-	            }
+	            var dist = point_distance(x, y, p.area_x, p.area_y);
+        
+		        if (seguindo && (path_index == -1 || dist <= p.area_aprox))
+		        {
+		            path_end();
+		            speed = 0;
+		            hspeed = 0;
+		            vspeed = 0;
+		            seguindo = false;
+		            tempo.correndo = tempo.max;
+		            estado = ESTADO_NPC.PAGANDO;
+		            show_debug_message("NPC chegou na caixa");
+		        }
+		        else if (!seguindo)
+		        {
+		            obj_path_controller.ir_para(id, p);
+		        }
 	        }
 	    }
 	    break;
@@ -127,23 +112,22 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		// 🟠 Saindo
 	    case ESTADO_NPC.SAINDO:
 		{
-			balao.visivel = false
-			
-		    var dx = 507;
-		    var dy = 769;
-
-		    var dist = point_distance(x, y, dx, dy);
-
-		    if (dist > 4)
-		    {
-		        // movimenta o NPC em direção à entrada
-		        mp_potential_step(dx, dy, velocidade, false);
-		    }
-		    else
-		    {
-		        // chegou no ponto de saída → destruir
-		        instance_destroy();
-		    }
+			balao.visivel = false;
+    
+			var p = { area_x: 507, area_y: 769, area_aprox: 8 };
+    
+			if (seguindo && path_index == -1)
+			{
+			    path_end();
+			    speed = 0;
+			    hspeed = 0;
+			    vspeed = 0;
+			    instance_destroy();
+			}
+			else if (!seguindo)
+			{
+			    obj_path_controller.ir_para(id, p);
+			}
 		}
 		break;
 	}

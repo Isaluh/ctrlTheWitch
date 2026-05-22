@@ -2,7 +2,7 @@ if (ds_list_size(alvos_lista) > 0)
 {
     var alvo_atual = alvos_lista[| 0]; // pega o primeiro elemento da ds_list
 
-    if (instance_exists(alvo_atual))
+	if (instance_exists(alvo_atual))
     {
 	   
 	   // resolve parada pai
@@ -21,18 +21,19 @@ if (ds_list_size(alvos_lista) > 0)
 	     //===============================
 	    if (dist > (area_aprox + alvo_atual.area_aprox))
 	    {
-	       with (obj_path_controller)
-		    {
-		        if (alvo != alvo_atual)
-		        {
-		            ir_para(obj_player, alvo_atual);
-		        }
-		    }
+			if (!seguindo)
+			{
+			    obj_path_controller.ir_para(self, alvo_atual); 
+			}
 
 	        exit; // importante pra não executar lógica de chegada antes da hora
 	    }
       else
         {
+			path_end();
+            speed = 0;
+			seguindo = false;
+			
             // Chegou no alvo, adiciona ao inventário se ainda não tiver
 			//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
 			//if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){

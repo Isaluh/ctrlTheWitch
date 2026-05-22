@@ -1,3 +1,4 @@
 event_inherited();
 
-indo_parada = false;
+caminho = path_add();
+seguindo = false;

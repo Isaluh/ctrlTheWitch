@@ -192,7 +192,7 @@
   "regenerateBitmap":false,
   "resourceType":"GMFont",
   "resourceVersion":"2.0",
-  "sampleText":"Novo jogo",
+  "sampleText":"Novo jogodewdqw",
   "sdfSpread":8,
   "size":16.0,
   "styleName":"Regular",
