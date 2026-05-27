@@ -8,9 +8,10 @@ function fase_ir_para(alvo){
 		room_goto(rm_menu)
     } else if (alvo == "Iniciar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
-		scr_iniciar_fase(global.fase_atual)
+		//scr_iniciar_fase(global.fase_atual)
     } else if (alvo == "novamente") {
         global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+		scr_iniciar_fase(global.fase_atual)
 		//LIMPAR NPC E TAL
 	} else if (alvo == "Continuar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
@@ -92,4 +93,37 @@ if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
     {
         mana_visual = alvo;
     }
+}
+
+function scr_montar_info_fim_fase()
+{
+    // destrói antiga (evita leak e lixo visual)
+    if (ds_exists(info_fim_fase, ds_type_list))
+        ds_list_destroy(info_fim_fase);
+
+    info_fim_fase = ds_list_create();
+
+    var tempo = global.estado_fase.tempo_correndo;
+    var mana = global.estado_fase.mana_pego;
+    var wpm = global.estado_fase.wpm;
+    var precisao = global.estado_fase.precisao;
+    var ok = global.estado_fase.palavras_completadas;
+    var err = global.estado_fase.palavras_erradas;
+	var sucess = global.estado_fase.fase_completa
+
+    ds_list_add(info_fim_fase,
+        {texto: sucess ? "Muito bem!": "Que pena!", x: 0.5, y: 0.36, color: c_black, align: fa_center},
+		{texto: "", desenho: "mana_bar", x: 0.5, y: 0.4, align: fa_center},
+		
+		{texto: "Tempo: " + string(tempo), x: 0.38, y: 0.5, color: c_black, align: fa_left},
+		{texto: "Mana: " + string(mana), x: 0.38, y: 0.55, color: c_black, align: fa_left},
+		{texto: "WPM: " + string(wpm), x: 0.38, y: 0.6, color: c_black, align: fa_left},
+		{texto: "Precisão: " + string(precisao), x: 0.52, y: 0.5, color: c_black, align: fa_left},
+		{texto: "Palavras completas: " + string(ok), x: 0.52, y: 0.55, color: c_black, align: fa_left},
+		{texto: "Palavras erradas: " + string(err), x: 0.52, y: 0.6, color: c_black, align: fa_left},
+
+        {texto: "Menu", x: 0.516, y: 0.767, align: fa_center, acao: "Menu"},
+	    {texto: "Ir novamente", x: 0.616, y: 0.767, align: fa_center, acao: "novamente"},
+	    {texto: "Próximo", x: 0.718, y: 0.767, align: fa_center, bloqueada: !sucess, acao: "Próximo"}
+    );
 }

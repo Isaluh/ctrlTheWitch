@@ -29,11 +29,40 @@ if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
     draw_set_valign(fa_middle);
     draw_set_color(c_white);
 
-    draw_text(
-        draw_x,
-        draw_y,
-        "WPM: " + string(round(stats.wpm))
-    );
+    var wpm_atual = 0;
+
+	if (ds_list_size(stats.wpms) > 0)
+	{
+	    wpm_atual =
+	        stats.wpms[| ds_list_size(stats.wpms) - 1];
+	}
+
+	draw_text(
+	    draw_x,
+	    draw_y - 22,
+	    "WPM: " + string(round(wpm_atual))
+	);
+	
+	var soma = 0;
+	var total = ds_list_size(stats.wpms);
+
+	for (var i = 0; i < total; i++)
+	{
+	    soma += stats.wpms[| i];
+	}
+
+	var wpm_medio = 0;
+
+	if (total > 0)
+	{
+	    wpm_medio = soma / total;
+	}
+
+	draw_text(
+	    draw_x,
+	    draw_y,
+	    "WPM media: " + string(round(wpm_medio))
+	);
 
     draw_text(
         draw_x,

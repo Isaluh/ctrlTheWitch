@@ -19,8 +19,17 @@ if (keyboard_check_pressed(vk_backspace))
     global.digitado = "";
     global.alvo = noone;
 	ds_list_clear(global.palavras_validas);
+	stats.iniciou = false;
 	show_debug_message("RESET"); 
     exit;
+}
+
+if (tecla != " " && tecla != "\n")
+{
+	if (!audio_is_playing(click))
+	{	
+	    audio_play_sound(click, 1, false);
+	}
 }
 
 // se nao tiver global.alvo procura as validas
@@ -102,21 +111,6 @@ if (global.alvo == noone)
         case ESTADO_JOGO.PAUSE:
             with (obj_fase_controller)
 	        {
-	            //// Limpa a lista de palavras válidas antes de verificar
-	            //ds_list_clear(global.palavras_validas);
-
-	            //// Loop pelas opções de escrita (ds_list)
-	            //var tamanho = ds_list_size(opcoes_pause_fase);
-	            //for (var i = 0; i < tamanho; i++)
-	            //{
-	            //    var p = ds_list_find_value(opcoes_pause_fase, i);
-
-	            //    // Se o que o jogador digitou bate com o começo da palavra
-	            //    if (string_copy(p, 1, string_length(tentativa)) == tentativa)
-	            //    {
-	            //        ds_list_add(lista_teste, p);
-	            //    }
-	            //}
 				passar_por_lista(info_pause_fase, tentativa, lista_teste)
 			}
             break;
@@ -124,23 +118,6 @@ if (global.alvo == noone)
         case ESTADO_JOGO.FIM_FASE:
              with (obj_fase_controller)
 	        {
-	            //ds_list_clear(global.palavras_validas);
-
-	            //// Loop pelas opções de escrita (ds_list)
-	            //var lista = info_fim_fase;
-	            //for (var i = 0; i < array_length(lista); i++)
-	            //{
-	            //    var item = lista[i];
-					
-				//	if (variable_struct_exists(item, "acao")){
-				//		// Se o que o jogador digitou bate com o começo da palavra
-				//		if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
-		        //        {
-		        //            ds_list_add(lista_teste, item.acao);
-		        //        }
-				//	} 
-	            //}
-				
 				passar_por_lista(info_fim_fase, tentativa, lista_teste)
 	        }
             break;
@@ -279,6 +256,35 @@ switch (global.estado_atual_jogo) {
 		    // completou
 		    if (idx == string_length(p))
 		    {
+				var chars = string_length(p);
+
+				// ignora palavras pequenas
+				if (chars >= 4)
+				{
+				    var tempo_ms =
+				        current_time - stats.tempo_inicio;
+
+				    var tempo_seg = tempo_ms / 1000;
+
+				    tempo_seg = max(tempo_seg, 0.1);
+
+				    var wpm_palavra =
+				        ((chars / 5) / tempo_seg) * 60;
+
+				    ds_list_add(
+				        stats.wpms,
+				        wpm_palavra
+				    );
+
+				    show_debug_message(
+				        "WPM palavra: "
+				        + string(round(wpm_palavra))
+				    );
+				}
+
+				// encerra medição
+				stats.iniciou = false;
+				
 				show_debug_message("foi completo!")
 				global.alvo.completo = true
 				global.estado_fase.palavras_completadas += 1;
@@ -294,7 +300,6 @@ switch (global.estado_atual_jogo) {
 			    stats.iniciou = true;
 			    stats.tempo_inicio = current_time;
 			}
-			stats.ultimo_input = current_time;
 
 			// só registra erro UMA vez por palavra
 			if (ds_list_find_index(global.palavras.erradas, p) == -1)
@@ -380,31 +385,31 @@ function passar_por_lista(lista, tentativa, lista_teste){
 	}
 }
 
-if (stats.iniciou)
-{
-    // atualiza tempo ativo de digitação
-    if (current_time - stats.ultimo_input < 2000)
-    {
-        stats.tempo_digitando += delta_time / 1000000;
-    }
+//if (stats.iniciou)
+//{
+//    // atualiza tempo ativo de digitação
+//    if (current_time - stats.ultimo_input < 2000)
+//    {
+//        stats.tempo_digitando += delta_time / 1000000;
+//    }
 
-    // minutos de digitação REAL (não tempo da fase)
-    var minutos = stats.tempo_digitando / 60;
+//    // minutos de digitação REAL (não tempo da fase)
+//    var minutos = stats.tempo_digitando / 60;
 
-    if (minutos > 0)
-    {
-        stats.wpm = (stats.caracteres_corretos / 5) / minutos;
-    }
-    else
-    {
-        stats.wpm = 0;
-    }
+//    if (minutos > 0)
+//    {
+//        stats.wpm = (stats.caracteres_corretos / 5) / minutos;
+//    }
+//    else
+//    {
+//        stats.wpm = 0;
+//    }
 
-    // precisão
-    stats.precisao =
-        (stats.teclas_corretas / max(1, stats.total_teclas)) * 100;
+//    // precisão
+//    stats.precisao =
+//        (stats.teclas_corretas / max(1, stats.total_teclas)) * 100;
 
-    // salva na fase
-    global.estado_fase.wpm = round(stats.wpm);
-    global.estado_fase.precisao = round(stats.precisao);
-}
+//    // salva na fase
+//    global.estado_fase.wpm = round(stats.wpm);
+//    global.estado_fase.precisao = round(stats.precisao);
+//}

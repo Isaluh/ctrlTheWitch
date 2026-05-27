@@ -14,9 +14,6 @@ stats = {
 
     caracteres_corretos : 0,
 
-    wpm : 0,
+    wpms : ds_list_create(),
     precisao : 100,
-	
-	tempo_digitando : 0,
-    ultimo_input : 0
 };

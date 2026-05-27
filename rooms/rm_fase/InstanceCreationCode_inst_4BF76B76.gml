@@ -1,5 +1,5 @@
-ehAssento = false 
+ehAssento = true 
 ehParavel = true 
 variante = TIPO_PARADA.UNICA 
-idMesaPai = noone 
+idMesaPai = 3 
 idMesa = noone

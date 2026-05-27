@@ -64,32 +64,104 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	    }
 	    break;
 	    // 🔵 3. Indo pra caixa
-	    case ESTADO_NPC.INDO_CAIXA:
-	    {
-	        var p = parada;
+		case ESTADO_NPC.INDO_CAIXA:
+		{
+		    var p = parada;
 
-	        if (p != noone && instance_exists(p))
-	        {
-	            var dist = point_distance(x, y, p.area_x, p.area_y);
-        
+		    if (p != noone && instance_exists(p))
+		    {
+		        // =========================
+		        // POSIÇÃO ÚNICA NO CAIXA
+		        // =========================
+
+		        var offset_x = 0;
+		        var offset_y = 0;
+
+		        with (obj_parada_caixa)
+		        {
+		            var indice = ds_list_size(npcs_chegos);
+
+		            var espacamento = 25;
+
+		            offset_x = ceil(indice / 2) * espacamento;
+
+		            // alterna esquerda/direita
+		            if (indice mod 2 == 0)
+		            {
+		                offset_x *= -1;
+		            }
+
+		            offset_y = random_range(-4, 4);
+		        }
+
+		        var alvo_x = p.area_x + offset_x;
+		        var alvo_y = p.area_y + offset_y;
+
+		        var dist = point_distance(x, y, alvo_x, alvo_y);
+
+		        // =========================
+		        // CHEGOU NO CAIXA
+		        // =========================
+
 		        if (seguindo && (path_index == -1 || dist <= p.area_aprox))
 		        {
 		            path_end();
+
 		            speed = 0;
 		            hspeed = 0;
 		            vspeed = 0;
+
 		            seguindo = false;
+
 		            tempo.correndo = tempo.max;
+
 		            estado = ESTADO_NPC.PAGANDO;
+
 		            show_debug_message("NPC chegou na caixa");
+
+		            with (obj_parada_caixa)
+		            {
+		                // adiciona nos NPCs que chegaram
+		                ds_list_add(npcs_chegos, other.id);
+
+		                // remove da fila de indo pro caixa
+		                var pos = ds_list_find_index(npcs, other.id);
+
+		                if (pos != -1)
+		                {
+		                    ds_list_delete(npcs, pos);
+		                }
+		            }
 		        }
+
+		        // =========================
+		        // AINDA INDO
+		        // =========================
+
 		        else if (!seguindo)
 		        {
-		            obj_path_controller.ir_para(id, p);
+		            path_end();
+
+		            mp_grid_clear_all(obj_path_controller.grid);
+		            mp_grid_add_instances(obj_path_controller.grid, obj_colisao, false);
+
+		            mp_grid_path(
+		                obj_path_controller.grid,
+		                caminho,
+		                x,
+		                y,
+		                alvo_x,
+		                alvo_y,
+		                true
+		            );
+
+		            path_start(caminho, velocidade, path_action_stop, false);
+
+		            seguindo = true;
 		        }
-	        }
-	    }
-	    break;
+		    }
+		}
+		break;
 
 
 	    // 🟣 4. Pagando
@@ -114,7 +186,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		{
 			balao.visivel = false;
     
-			var p = { area_x: 507, area_y: 769, area_aprox: 8 };
+			var p = { area_x: 507, area_y: 760, area_aprox: 8 };
     
 			if (seguindo && path_index == -1)
 			{

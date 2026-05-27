@@ -8,7 +8,7 @@ tempo = {
 	max : 0,
 	correndo : 0
 }
-valor = 14
+valor = 10
 
 minigame = noone
 palavra = {

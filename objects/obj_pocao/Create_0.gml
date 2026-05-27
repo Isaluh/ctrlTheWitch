@@ -8,7 +8,7 @@ tempo = {
 	max : 0,
 	correndo : 0
 }
-valor = 25
+valor = 26
 
 minigame = MINIGAME_TIPO.POCAO
 palavra = {

@@ -8,7 +8,7 @@ tempo = {
 	max : 0,
 	correndo : 0
 }
-valor = 25
+valor = 22
 
 minigame = MINIGAME_TIPO.AMULETO
 palavra = {

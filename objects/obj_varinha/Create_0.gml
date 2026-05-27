@@ -8,7 +8,7 @@ tempo = {
 	max : 0,
 	correndo : 0
 }
-valor = 35
+valor = 24
 
 minigame = MINIGAME_TIPO.VARINHA
 palavra = {

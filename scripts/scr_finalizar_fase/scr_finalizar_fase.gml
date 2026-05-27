@@ -31,7 +31,41 @@ function scr_finalizar_fase()
         global.fase_maxima = fase.id;
     }
 	
+	var digitacao =
+    instance_find(obj_digitacao_controller, 0);
+
+	var soma_wpm = 0;
+
+	var total_wpms =
+	    ds_list_size(digitacao.stats.wpms);
+
+	for (var i = 0; i < total_wpms; i++)
+	{
+	    soma_wpm += digitacao.stats.wpms[| i];
+	}
+
+	if (total_wpms > 0)
+	{
+	    estado.wpm =
+	        round(soma_wpm / total_wpms);
+	}
+	else
+	{
+	    estado.wpm = 0;
+	}
+
+	estado.precisao =
+	    round(
+	        (digitacao.stats.teclas_corretas
+	        / max(1, digitacao.stats.total_teclas))
+	        * 100
+	    );
+
+    show_debug_message("WPM FINAL: " + string(estado.wpm));
+    show_debug_message("PRECISAO: " + string(estado.precisao));
+	
 	scr_save_game(fase.id, estado);
+	scr_montar_info_fim_fase()
 
     // troca estado do jogo
     global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE

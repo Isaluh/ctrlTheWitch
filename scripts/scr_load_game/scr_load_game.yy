@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_load_game",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_load_game",
+  "parent":{
+    "name":"scripts_fase",
+    "path":"folders/scripts/scripts_fase.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -17,7 +17,7 @@ function scr_iniciar_fase(_idx)
 	}
 
     // estado do jogo
-    global.estado_atual_jogo = ESTADO_JOGO.FASE;
+    //global.estado_atual_jogo = ESTADO_JOGO.FASE;
 
     // música
     //scr_tocar_musica_fase(fase.id);

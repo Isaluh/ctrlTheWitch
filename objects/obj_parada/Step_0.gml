@@ -1,8 +1,7 @@
 event_inherited();
 
 if (variante == TIPO_PARADA.MESA && area_aprox != 80) {
-	show_debug_message("entrou")
-		area_aprox = 80;
+	area_aprox = 80;
 }
 
 if (ehAssento && paradaPai == noone && idMesaPai != noone) {
@@ -36,7 +35,12 @@ if (npcAtual != noone)
 		            palavra.texto = palavra_final;
 		            palavra.visivel = true;
 		        }
-				var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				var pedido_gerado = noone
+				if(global.fase_atual >= 4){
+					pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				}else{
+					pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 2);
+				}
 				pedido.itens = pedido_gerado;
 				pedido.visivel = true;
 				balao.visivel = true;
@@ -53,7 +57,12 @@ if (npcAtual != noone)
 		            paradaPai.palavra.texto = palavra_final;
 		            paradaPai.palavra.visivel = true;
 		        }
-				var pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
+				var pedido_gerado = noone
+				if(global.fase_atual >= 4){
+					pedido_gerado = scr_pegar_pedido(global.fase_atual, 2, 3);
+				}else{
+					pedido_gerado = scr_pegar_pedido(global.fase_atual, 3, 4);
+				}
 				paradaPai.pedido.itens = pedido_gerado;
 				paradaPai.pedido.visivel = true;
 				paradaPai.balao.visivel = true;

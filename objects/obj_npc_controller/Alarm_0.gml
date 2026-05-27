@@ -2,6 +2,7 @@
 if (global.estado_atual_jogo != ESTADO_JOGO.FASE)
 {
     // opcional: reagendar pra checar depois
+	alarm[0] = 30;
     exit;
 }
 

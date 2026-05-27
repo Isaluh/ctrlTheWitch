@@ -71,26 +71,35 @@ if (estado == ESTADO_JOGO.INICIO_FASE
                 var y2 = y1 + altura;
 
                 var objetivo = global.fases[global.fase_atual].mana_objetivo;
-                var mana = clamp(mana_visual, 0, objetivo);
+				var mana;
+				if(global.estado_fase.mana_pego == 0){
+					mana = clamp(mana_visual, 0, objetivo);
+				}
+				else{
+					mana = clamp(global.estado_fase.mana_pego, 0, objetivo);
+				}
+                
 
                 var largura_preenchida = (mana / objetivo) * largura;
 
-                // fundo
-                draw_set_color(c_black);
-                draw_set_alpha(0.5);
-                draw_roundrect(x1, y1, x2, y2, false);
-                draw_set_alpha(1);
+                var alpha_bg =
+					(global.estado_atual_jogo == ESTADO_JOGO.INICIO_FASE) ? 0.3 : 0.5;
 
-                // preenchimento
-                draw_set_color(c_white);
-                draw_roundrect(x1, y1, x1 + largura_preenchida, y2, false);
+				draw_set_color(c_black);
+				draw_set_alpha(alpha_bg);
+				draw_roundrect(x1, y1, x2, y2, false);
+				draw_set_alpha(1);
 
-                // divisões
-                var divisao_largura = largura / 3;
-                var valor_divisao = objetivo / 3;
+               var cor_barra = make_color_rgb(70, 210, 255);
 
-                draw_set_halign(fa_center);
-                draw_set_valign(fa_top);
+				draw_set_color(cor_barra);
+				draw_roundrect(x1, y1, x1 + largura_preenchida, y2, false);
+
+				var divisao_largura = largura / 3;
+				var valor_divisao = objetivo / 3;
+
+				draw_set_halign(fa_center);
+				draw_set_valign(fa_top);
 
                 for (var j = 1; j <= 3; j++)
                 {
@@ -98,10 +107,19 @@ if (estado == ESTADO_JOGO.INICIO_FASE
                     var valor = round(valor_divisao * j);
 
                     draw_set_color(c_black);
-                    draw_text(xx, y2 + 6, string(valor));
+					
+					if (j < 3)
+					{
+					    draw_line(xx, y1, xx, y2);
+					}
+                    //draw_text(xx, y2 + 6, string(valor));
 
-                    if (j < 3)
-                        draw_line(xx, y1, xx, y2);
+                   //if (mana >= valor)
+					//    draw_set_color(make_color_rgb(70, 210, 255));
+					//else
+					//    draw_set_color(c_black);
+
+					draw_text(xx, y2 + 6, string(valor));
                 }
             }
         }
@@ -217,15 +235,21 @@ for (var i = 1; i <= 3; i++)
 {
     var xx = x1 + divisao_largura * i;
     var valor = round(valor_divisao * i);
-    
+
+    // linha sempre branca
+    draw_set_color(c_white);
+
     if (i < 3)
+    {
         draw_line(xx, y1, xx, y2);
-    
+    }
+
+    // número muda de cor
     if (mana >= valor)
         draw_set_color(make_color_rgb(70, 210, 255));
     else
         draw_set_color(c_white);
-    
+
     draw_text(xx, y2 + 6, string(valor));
 }
 

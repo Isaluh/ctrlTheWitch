@@ -9,6 +9,7 @@ function menu_ir_para(alvo){
 					}
 					global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
 					room_goto(rm_fase)
+					scr_iniciar_fase(global.fase_atual)
 					show_debug_message("exibir room de fase (model de reiniciar o progresso)");
 				break
 				case "Continuar" :
