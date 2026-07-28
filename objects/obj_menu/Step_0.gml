@@ -5,19 +5,53 @@ function menu_ir_para(alvo){
 			switch (alvo){
 				case "Novo" :
 					if(global.fase_maxima > 0){
+						apagar_progresso = true
 						show_debug_message("Deseja apagar e começar tudo dnv?")
 					}
-					global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-					room_goto(rm_fase)
-					scr_iniciar_fase(global.fase_atual)
-					show_debug_message("exibir room de fase (model de reiniciar o progresso)");
+					else{
+						apagar_progresso = false
+						global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+						room_goto(rm_fase)
+						scr_iniciar_fase(global.fase_atual)
+						show_debug_message("exibir room de fase (model de reiniciar o progresso)");
+					}
+				break
+				case "Cancelar" :
+					apagar_progresso = false
+				break
+				case "Apagar" :
+					if (file_exists("fases.sav"))
+				    {
+				        file_delete("fases.sav");
+				    }
+
+				    global.fase_maxima = 0;
+				    global.fase_atual = 0;
+				    global.mana_compra = 0;
+				    global.slots = 2;
+					apagar_progresso = false
+					
+					ds_list_clear(info_menu)
+					ds_list_add(info_menu,
+						{texto: "Novo Jogo", variacao: TIPO_FONTE.ACAO, x: 0.9, y: 0.38, acao: "Novo"},
+						{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0, acao: "Continuar"},
+						{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.34, y: 0.72, acao: "Fases"},
+						{texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
+						{texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Créditos"},
+						{texto: "Sair", variacao: TIPO_FONTE.ACAO, x: 0.88, y: 0.78, acao: "Sair"}
+					)
+
+				    show_debug_message("Progresso apagado.");
 				break
 				case "Continuar" :
+					global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+					room_goto(rm_fase)
+					global.fase_atual = global.fase_maxima
+					scr_iniciar_fase(global.fase_atual)
 					show_debug_message("exibir room de fase continuada de onde parou (save)");
 				break
 				case "Fases" :
 					show_debug_message("exibir room de fases");
-			
 					room_goto(rm_fases)
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_FASES
 				break
@@ -53,11 +87,38 @@ function menu_ir_para(alvo){
 
 			        // 👉 ENTER
 			        if (item.acao == "enter" && item.visivel) {
+						global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+						global.fase_atual = real(acao_vinculada) - 1;
+	
+						with(obj_fase_controller){
+							fase = scr_descricao_inicio_fase(global.fase_atual)
+							ds_list_clear(info_inicio_fase)
+							ds_list_add(info_inicio_fase,
+								{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+								{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+								{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
+							    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+							    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+							    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
+							)
+						}
+						
+						room_goto(rm_fase)
+						scr_iniciar_fase(global.fase_atual)
+						show_debug_message(global.fase_atual)
+						var fase_inicio = scr_load_game(global.fase_atual)
+						global.estado_fase.mana_pego = fase_inicio.mana_pego
 						show_debug_message("INICIANDO FASE: " + string(acao_vinculada));
+						
+						with (obj_interacao)
+						{
+						    atualizar_visibilidade_itens();
+						}
 					};
 
 			        // 👉 FASE
 			        acao_vinculada = item.acao;
+					show_debug_message("vinculou fase? " + string(acao_vinculada))
 
 			        // mostrar botão enter
 			        var enter = menu_encontrar_por_acao(info_menu_fases, "enter");
@@ -201,7 +262,7 @@ function menu_ir_para(alvo){
 					
 					if (item.acao == "principal")
 					{
-						global.fonte = fnt_witch;
+						global.fonte = fnt_primaria;
 						show_debug_message(string(global.fonte));
 
 						item.bloqueada = true;
@@ -213,7 +274,7 @@ function menu_ir_para(alvo){
 
 				    if (item.acao == "secundária")
 					{
-					    global.fonte = fnt_textos;
+					    global.fonte = fnt_secundaria;
 					    show_debug_message(string(global.fonte));
 
 					    item.bloqueada = true;
@@ -249,7 +310,7 @@ function menu_encontrar_por_acao(lista, acao)
         var item = lista[| i];
 
         if (variable_struct_exists(item, "acao") && item.acao == acao)
-            return item; // 👈 retorna o ITEM, não o índice
+            return item;
     }
 
     return noone;

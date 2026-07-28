@@ -3,6 +3,18 @@ if (keyboard_check_pressed(20)) {
     caps_ativo = !caps_ativo;
 }
 
+//if (keyboard_check_pressed(vk_enter))
+//{
+//    global.estado_atual_jogo = ESTADO_JOGO.COMPRA
+//	with(obj_interacao){
+//			if(tipo_interacao == TIPO_INTERACAO.ITEM){
+//				palavra.visivel = false
+//			}
+//		}
+//	scr_melhorias();
+//    exit;
+//}
+
  // Pega a última tecla pressionada
 var tecla = keyboard_lastchar;
 if (tecla == "") exit;
@@ -43,8 +55,14 @@ if (global.alvo == noone)
     switch (global.estado_atual_jogo) {
         case ESTADO_JOGO.MENU:
             with (obj_menu)
-	        {		
-				passar_por_lista(info_menu, tentativa, lista_teste)
+	        {	
+				if(apagar_progresso == true){
+					show_debug_message("em apagar progresso aberto")
+					passar_por_lista(info_jogo_progresso, tentativa, lista_teste)
+				}
+				else{
+					passar_por_lista(info_menu, tentativa, lista_teste)
+				}
 	        }
         break;
 		
@@ -123,7 +141,16 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.COMPRA:
-            show_debug_message("COMPRA ativa");
+             with (obj_fase_controller)
+	        {
+				if(janela_melhoria == noone){
+					show_debug_message("em compra sem item")
+					passar_por_lista(info_compra_fase, tentativa, lista_teste)
+				}
+				else{
+					passar_por_lista(info_item_compra, tentativa, lista_teste)
+				}
+	        }
             break;
 	   }
 		
@@ -146,68 +173,121 @@ if (global.alvo == noone)
     // só sobrou uma → ativa
     if (ds_list_size(global.palavras_validas) == 1)
     {
-        global.alvo = global.palavras_validas[| 0];
-    }
-
-    exit;
-}
-
-switch (global.estado_atual_jogo) {
-    case ESTADO_JOGO.MENU:
-		var p = global.alvo;
-		var idx = string_length(global.digitado) + 1;
-
-		if (string_char_at(p, idx) == tecla)
-		{
-		    global.digitado += tecla;
-
-		    // completou
-		    if (idx == string_length(p))
+	    global.alvo = global.palavras_validas[|0];
+		
+		if(global.estado_atual_jogo == ESTADO_JOGO.MENU_FASES){
+			var p = global.alvo;
+		    if (global.digitado == p)
 		    {
-				with(obj_menu){menu_ir_para(p)}
+				show_debug_message("ja acabou e passou")
+		        with(obj_menu){menu_ir_para(p)}
+
 		        global.digitado = "";
 		        global.alvo = noone;
 		        ds_list_clear(global.palavras_validas);
-		    }
+		    }	
 		}
+    }
+	
+	exit
+}
+
+show_debug_message("entrar aqui sim")
+switch (global.estado_atual_jogo) {
+    case ESTADO_JOGO.MENU:
+		var p = global.alvo;
+
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
+
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    var idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_menu){menu_ir_para(p)}
+
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
     break;
 	
 	case ESTADO_JOGO.MENU_FASES:
 		p = global.alvo;
-		idx = string_length(global.digitado) + 1;
 
-		if (string_char_at(p, idx) == tecla)
-		{
-		    global.digitado += tecla;
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
 
-		    // completou
-		    if (idx == string_length(p))
-		    {
-				with(obj_menu){menu_ir_para(p)}
-		        global.digitado = "";
-		        global.alvo = noone;
-		        ds_list_clear(global.palavras_validas);
-		    }
-		}
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_menu){menu_ir_para(p)}
+
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
     break;
 	
 	case ESTADO_JOGO.MENU_AJUSTES:
 		p = global.alvo;
-		idx = string_length(global.digitado) + 1;
 
-		if (string_char_at(p, idx) == tecla)
-		{
-		    global.digitado += tecla;
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
 
-		    // completou
-		    if (idx == string_length(p))
-		    {
-				with(obj_menu){menu_ir_para(p)}
-		        global.digitado = "";
-		        global.alvo = noone;
-		        ds_list_clear(global.palavras_validas);
-		    }
-		}
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_menu){menu_ir_para(p)}
+
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
     break;
 
     case ESTADO_JOGO.CUTSCENE:
@@ -215,31 +295,50 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.INICIO_FASE:
-        p = global.alvo;
-		idx = string_length(global.digitado) + 1;
+		p = global.alvo;
 
-		if (string_char_at(p, idx) == tecla)
-		{
-		    global.digitado += tecla;
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
 
-		    // completou
-		    if (idx == string_length(p))
-		    {
-				with(obj_fase_controller){fase_ir_para(p)}
-		        global.digitado = "";
-		        global.alvo = noone;
-		        ds_list_clear(global.palavras_validas);
-		    }
-		}
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_fase_controller){fase_ir_para(p)}
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
         break;
 
     case ESTADO_JOGO.FASE:
         p = global.alvo.palavra.texto;
 		show_debug_message("palavra alvo: " + string(p))
 		idx = string_length(global.digitado) + 1;
+		
+		show_debug_message("ja digitado: " + string(global.digitado))
+		show_debug_message("tecla: " + string(tecla))
+		show_debug_message("idx: " + string(idx))
+		
+		show_debug_message("é igual a tecla? " + string(string_char_at(p, idx) == tecla))
 
 		if (string_char_at(p, idx) == tecla)
 		{
+			show_debug_message("entrou na correta")
 			if (!stats.iniciou)
 			{
 			    stats.iniciou = true;
@@ -295,6 +394,7 @@ switch (global.estado_atual_jogo) {
 		}
 		else
 		{
+			show_debug_message("entrou na errada")
 		    if (!stats.iniciou)
 			{
 			    stats.iniciou = true;
@@ -305,12 +405,12 @@ switch (global.estado_atual_jogo) {
 			if (ds_list_find_index(global.palavras.erradas, p) == -1)
 			{
 			    ds_list_add(global.palavras.erradas, p);
-
-			    stats.teclas_erradas += 1;
-			    stats.total_teclas += 1;
-				
-				global.estado_fase.palavras_erradas += 1;
 			}
+			
+			stats.teclas_erradas += 1;
+			stats.total_teclas += 1;
+				
+			global.estado_fase.palavras_erradas += 1;
 
 		    // ignora letra
 		}
@@ -321,45 +421,96 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.PAUSE:
-        p = global.alvo;
-		idx = string_length(global.digitado) + 1;
+		p = global.alvo;
 
-		if (string_char_at(p, idx) == tecla)
-		{
-		    global.digitado += tecla;
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
 
-		    // completou
-		    if (idx == string_length(p))
-		    {
-				with(obj_fase_controller){fase_ir_para(p)}
-		        global.digitado = "";
-		        global.alvo = noone;
-		        ds_list_clear(global.palavras_validas);
-		    }
-		}
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_fase_controller){fase_ir_para(p)}
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
         break;
 
     case ESTADO_JOGO.FIM_FASE:
-        p = global.alvo;
-		idx = string_length(global.digitado) + 1;
+		p = global.alvo;
 
-		if (string_char_at(p, idx) == tecla)
-		{
-		    global.digitado += tecla;
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
 
-		    // completou
-		    if (idx == string_length(p))
-		    {
-				with(obj_fase_controller){fase_ir_para(p)}
-		        global.digitado = "";
-		        global.alvo = noone;
-		        ds_list_clear(global.palavras_validas);
-		    }
-		}
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_fase_controller){fase_ir_para(p)}
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
         break;
 
     case ESTADO_JOGO.COMPRA:
-        show_debug_message("COMPRA ativa");
+		p = global.alvo;
+
+	    if (global.digitado == p)
+	    {
+			show_debug_message("ja acabou e passou")
+	        with(obj_menu){menu_ir_para(p)}
+
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_fase_controller){add_melhoria(p)}
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
         break;
 	}
 	
@@ -377,39 +528,10 @@ function passar_por_lista(lista, tentativa, lista_teste){
 			if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
 		    {
 				if(!variable_struct_exists(item, "bloqueada") || !item.bloqueada){
-					show_debug_message(item.acao)
+					show_debug_message("achou o item: " + string(item.acao))
 					ds_list_add(lista_teste, item.acao);
 				}
 		    }
 		} 
 	}
 }
-
-//if (stats.iniciou)
-//{
-//    // atualiza tempo ativo de digitação
-//    if (current_time - stats.ultimo_input < 2000)
-//    {
-//        stats.tempo_digitando += delta_time / 1000000;
-//    }
-
-//    // minutos de digitação REAL (não tempo da fase)
-//    var minutos = stats.tempo_digitando / 60;
-
-//    if (minutos > 0)
-//    {
-//        stats.wpm = (stats.caracteres_corretos / 5) / minutos;
-//    }
-//    else
-//    {
-//        stats.wpm = 0;
-//    }
-
-//    // precisão
-//    stats.precisao =
-//        (stats.teclas_corretas / max(1, stats.total_teclas)) * 100;
-
-//    // salva na fase
-//    global.estado_fase.wpm = round(stats.wpm);
-//    global.estado_fase.precisao = round(stats.precisao);
-//}

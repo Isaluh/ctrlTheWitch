@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_descricao_inicio_fase",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_descricao_inicio_fase",
+  "parent":{
+    "name":"scripts_fase",
+    "path":"folders/scripts/scripts_fase.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

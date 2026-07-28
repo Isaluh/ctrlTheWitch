@@ -19,8 +19,7 @@ if (estado == ESTADO_JOGO.INICIO_FASE
     var scale = 0.5; 
     draw_sprite_ext(spr_tela_info_fase, 0, cx, cy, scale, scale, 0, c_white, 1);
 
-    draw_set_font(fnt_witch);
-    draw_set_valign(fa_middle);
+    draw_set_font(fnt_primaria);
 
     // ===============================
     // ESCOLHER LAYOUT
@@ -45,10 +44,7 @@ if (estado == ESTADO_JOGO.INICIO_FASE
         var draw_x = item.x * w;
         var draw_y = item.y * h;
 
-        var align = variable_struct_exists(item, "align") ? item.align : fa_center;
-        var rotacao = variable_struct_exists(item, "rotacao") ? item.rotacao : 0;
-        var color = variable_struct_exists(item, "color") ? item.color : c_white;
-        var spacing = variable_struct_exists(item, "spacing") ? item.spacing : 2;
+		var variacao = variable_struct_exists(item, "variacao") ? item.variacao : TIPO_FONTE.ACAO;
         var visivel = variable_struct_exists(item, "visivel") ? item.visivel : true;
         var bloqueada = variable_struct_exists(item, "bloqueada") ? item.bloqueada : false;
         var eh_opcao = variable_struct_exists(item, "acao");
@@ -60,69 +56,83 @@ if (estado == ESTADO_JOGO.INICIO_FASE
         // ===============================
         if (variable_struct_exists(item, "desenho") && visivel)
         {
-            if (item.desenho == "mana_bar")
-            {
-                var largura = 300;
-                var altura = 26;
+			var objetivo = global.fases[global.fase_atual].mana_objetivo;
+			var mana;
+            if (item.desenho == "obj_mana")
+            {	   
+				if (global.estado_fase.mana_pego == 0)
+				    mana = clamp(mana_visual, 0, objetivo);
+				else
+				    mana = clamp(global.estado_fase.mana_pego, 0, objetivo);
 
-                var x1 = draw_x - largura * 0.5;
-                var y1 = draw_y;
-                var x2 = x1 + largura;
-                var y2 = y1 + altura;
+				// Ícone
+				var escala = 0.12;
 
-                var objetivo = global.fases[global.fase_atual].mana_objetivo;
-				var mana;
-				if(global.estado_fase.mana_pego == 0){
-					mana = clamp(mana_visual, 0, objetivo);
-				}
-				else{
-					mana = clamp(global.estado_fase.mana_pego, 0, objetivo);
-				}
-                
-
-                var largura_preenchida = (mana / objetivo) * largura;
-
-                var alpha_bg =
-					(global.estado_atual_jogo == ESTADO_JOGO.INICIO_FASE) ? 0.3 : 0.5;
-
-				draw_set_color(c_black);
-				draw_set_alpha(alpha_bg);
-				draw_roundrect(x1, y1, x2, y2, false);
-				draw_set_alpha(1);
-
-               var cor_barra = make_color_rgb(70, 210, 255);
-
-				draw_set_color(cor_barra);
-				draw_roundrect(x1, y1, x1 + largura_preenchida, y2, false);
-
-				var divisao_largura = largura / 3;
-				var valor_divisao = objetivo / 3;
-
-				draw_set_halign(fa_center);
-				draw_set_valign(fa_top);
-
-                for (var j = 1; j <= 3; j++)
-                {
-                    var xx = x1 + divisao_largura * j;
-                    var valor = round(valor_divisao * j);
-
-                    draw_set_color(c_black);
-					
-					if (j < 3)
-					{
-					    draw_line(xx, y1, xx, y2);
-					}
-                    //draw_text(xx, y2 + 6, string(valor));
-
-                   //if (mana >= valor)
-					//    draw_set_color(make_color_rgb(70, 210, 255));
-					//else
-					//    draw_set_color(c_black);
-
-					draw_text(xx, y2 + 6, string(valor));
-                }
+				draw_sprite_ext(
+				    spr_mana_obj,
+				    0,
+				    draw_x,
+				    draw_y,
+				    escala,
+				    escala,
+				    0,
+				    c_white,
+				    1
+				);
+				
+				scr_gerar_fonte(
+	                string(mana) + "/" + string(objetivo),
+	                draw_x + 12,
+	                draw_y - 10,
+					TIPO_FONTE.SUBTITULO,
+	            );
             }
+			else if(item.desenho == "obj_mana_cortados"){
+				
+				// ===============================
+				// Metas de recompensa
+				// ===============================
+				var espacamento = 60;
+
+				var metas = [
+				    ceil(objetivo / 3),
+				    ceil(objetivo * 2 / 3),
+				    objetivo
+				];
+
+				for (var o = 0; o < 3; o++)
+				{
+				    var xx = (draw_x + (o - 1) * espacamento) - 10;
+				    var atingiu = mana >= metas[o];
+
+				    draw_sprite_ext(
+				        spr_mana,
+				        0,
+				        xx,
+				        draw_y,
+				        0.11,
+				        0.11,
+				        0,
+				        c_white,
+				        1
+				    );
+
+				    scr_gerar_fonte(
+				        string(metas[o]),
+				        xx + 26,
+				        draw_y - 10,
+				        TIPO_FONTE.SUBTITULO,
+				        c_black,
+				        fa_center,
+						"",
+						"",
+						!atingiu
+				    );
+				}
+			}
         }
+		
+		
 
         // ===============================
         // TEXTO / OPÇÕES
@@ -132,27 +142,27 @@ if (estado == ESTADO_JOGO.INICIO_FASE
             var alvo = item.acao;
             var match = (string_pos(global.digitado, alvo) > 0);
 
-            scr_palavra_espacada(
+            scr_gerar_fonte(
                 texto,
                 draw_x,
                 draw_y,
-                color,
-                align,
-                spacing,
+				variacao,
+                variable_struct_exists(item, "color") ? item.color : c_white,
+                variable_struct_exists(item, "align") ? item.align : fa_center,
+				variable_struct_exists(item, "acao") ? item.acao : "",
                 match ? global.digitado : "",
-                bloqueada,
-                rotacao
+                bloqueada
             );
         }
         else if (visivel)
         {
-            scr_palavra_espacada(
+            scr_gerar_fonte(
                 texto,
                 draw_x,
                 draw_y,
-                color,
-                align,
-                spacing
+				variacao,
+                variable_struct_exists(item, "color") ? item.color : c_white,
+                variable_struct_exists(item, "align") ? item.align : fa_center
             );
         }
 
@@ -162,6 +172,170 @@ if (estado == ESTADO_JOGO.INICIO_FASE
     // reset
     draw_set_color(c_white);
     draw_set_halign(fa_left);
+}
+
+if (estado == ESTADO_JOGO.COMPRA)
+{
+	var w = display_get_gui_width();
+    var h = display_get_gui_height();
+
+    var lista_info = info_compra_fase;
+
+    // ===============================
+    // DESENHAR ELEMENTOS
+    // ===============================
+    for (var i = 0; i < ds_list_size(lista_info); i++)
+    {
+        var item = lista_info[| i];
+
+        var texto = item.texto;
+        var draw_x = item.x * w;
+        var draw_y = item.y * h;
+
+		var variacao = variable_struct_exists(item, "variacao") ? item.variacao : TIPO_FONTE.ACAO;
+        var visivel = variable_struct_exists(item, "visivel") ? item.visivel : true;
+        var bloqueada = variable_struct_exists(item, "bloqueada") ? item.bloqueada : false;
+        var eh_opcao = variable_struct_exists(item, "acao");
+
+        draw_set_alpha(bloqueada ? 0.7 : 1);
+
+        // ===============================
+        // TEXTO / OPÇÕES
+        // ===============================
+        if (eh_opcao && visivel)
+        {
+            var alvo = item.acao;
+            var match = (string_pos(global.digitado, alvo) > 0);
+
+            scr_gerar_fonte(
+                texto,
+                draw_x,
+                draw_y,
+				variacao,
+				c_white,
+				fa_center,
+				variable_struct_exists(item, "acao") ? item.acao : "",
+                match ? global.digitado : "",
+                bloqueada
+            );
+        }
+        else if (visivel)
+        {
+            scr_gerar_fonte(
+                texto,
+                draw_x,
+                draw_y,
+				variacao
+            );
+        }
+
+        draw_set_alpha(1);
+    }
+
+    // reset
+    draw_set_color(c_white);
+    draw_set_halign(fa_left);
+	
+	if (janela_melhoria != noone)
+	{
+		var cx = w * 0.5;
+		var cy = h * 0.5;
+
+		// Fundo escuro
+		draw_set_alpha(0.6);
+		draw_set_color(c_black);
+		draw_rectangle(0, 0, w, h, false);
+		draw_set_alpha(1);
+
+		// Sprite
+		var scale = 0.5; 
+		draw_sprite_ext(spr_tela_info_fase, 0, cx, cy, scale, scale, 0, c_white, 1);
+
+		draw_set_font(fnt_primaria);
+		draw_set_valign(fa_middle);
+
+		// ===============================
+		// ESCOLHER LAYOUT
+		// ===============================
+		var lista_info2 = info_item_compra
+
+		// ===============================
+		// DESENHAR ELEMENTOS
+		// ===============================
+		for (var i = 0; i < ds_list_size(lista_info2); i++)
+		{
+			var item = lista_info2[| i];
+
+			var texto = item.texto;
+			var draw_x = item.x * w;
+			var draw_y = item.y * h;
+
+			var variacao = variable_struct_exists(item, "variacao") ? item.variacao : TIPO_FONTE.ACAO;
+			var visivel = variable_struct_exists(item, "visivel") ? item.visivel : true;
+			var bloqueada = variable_struct_exists(item, "bloqueada") ? item.bloqueada : false;
+			var eh_opcao = variable_struct_exists(item, "acao");
+
+			draw_set_alpha(bloqueada ? 0.7 : 1);
+			
+			if (variable_struct_exists(item, "desenho") && visivel)
+			{
+				var xx = item.x * display_get_gui_width();
+				var yy = item.y * display_get_gui_height();
+
+				switch (item.desenho)
+				{
+				    case "mana":
+				        draw_sprite_ext(
+				            spr_mana,
+				            0,
+				            xx,
+				            yy,
+				            0.11, 0.11,      // escala x/y
+				            0,         // rotação
+				            c_white,
+				            1          // alpha
+				        );
+				        break;
+				}
+			}
+
+			// ===============================
+			// TEXTO / OPÇÕES
+			// ===============================
+			if (eh_opcao && visivel)
+			{
+			    var alvo = item.acao;
+			    var match = (string_pos(global.digitado, alvo) > 0);
+
+			    scr_gerar_fonte(
+			        texto,
+			        draw_x,
+			        draw_y,
+					variacao,
+					variable_struct_exists(item, "color") ? item.color : c_white,
+					fa_center,
+					variable_struct_exists(item, "acao") ? item.acao : "",
+			        match ? global.digitado : "",
+			        bloqueada
+			    );
+			}
+			else if (visivel)
+			{
+			    scr_gerar_fonte(
+			        texto,
+			        draw_x,
+			        draw_y,
+					variacao
+			    );
+			}
+
+			draw_set_alpha(1);
+		}
+
+		// reset
+		draw_set_color(c_white);
+		draw_set_halign(fa_left);
+	}
 }
 
 
@@ -189,7 +363,7 @@ if (estado == ESTADO_JOGO.FASE) {
         altura_visivel
     );
 
-    draw_set_font(fnt_witch);
+    draw_set_font(fnt_primaria);
     draw_set_color(c_white);
     draw_set_halign(fa_center);
     draw_set_valign(fa_top);

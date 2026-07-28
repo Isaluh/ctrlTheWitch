@@ -3,7 +3,7 @@ function scr_load_game(fasecarregar)
     ini_open("fases.sav");
 
     // ===== FASE =====
-    var fase_str = string(fasecarregar);
+    var fase_str = string(fasecarregar+1);
 
     while (string_length(fase_str) < 2)
     {

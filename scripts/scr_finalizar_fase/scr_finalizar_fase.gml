@@ -69,4 +69,9 @@ function scr_finalizar_fase()
 
     // troca estado do jogo
     global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE
+	
+	//tirar tudo do inventario, devolver player pro estado inicial
+	ds_list_clear(global.inventario);
+	obj_player.x = 703.453;
+	obj_player.y = 356;
 }

@@ -1,5 +1,5 @@
-	// valores padrão
-global.fonte = fnt_witch;
+// valores padrão
+global.fonte = fnt_primaria;
 global.volume_geral = 80;
 global.volume_musica = 50;
 global.volume_sfx = 80;
@@ -13,22 +13,81 @@ global.estado_atual_jogo = ESTADO_JOGO.MENU;
 global.fase_maxima = 0
 global.fase_atual = 0;
 
+global.mana_compra = 0;
+global.slots = 2;
+
+global.fases = [];
+// Palavras
+global.palavras = {};
+global.palavras.disponiveis = ds_list_create();
+global.palavras.em_uso      = ds_list_create();
+global.palavras.erradas    = ds_list_create();
+
+ds_list_add(global.palavras.disponiveis,
+    "queijo",
+    "gritar",
+    "derreter",
+    "morder",
+    "fatiar",
+    "tomate",
+    "cozinhar",
+    "assustar",
+    "cortar",
+    "misturar",
+    "poção",
+    "varinha",
+    "amuleto",
+    "brilhar",
+    "voar",
+    "saltar",
+    "correr",
+    "pular",
+    "mágica",
+    "assombrar"
+);
+
+global.pegar_palavra = scr_pegar_palavra;
+global.interacao_foco = noone;
+global.melhorias_tipos = []
+global.inventario = ds_list_create();
+global.paciencia_base = 100;
+
 // tenta carregar save
 if (file_exists("ajustes.sav")) {
 
     ini_open("ajustes.sav");
 
-    var nome_fonte = ini_read_string("Config", "fonte", "fnt_witch");
+    var nome_fonte = ini_read_string("Config", "fonte", "fnt_primaria");
     global.volume_geral = ini_read_real("Config", "volume_geral", global.volume_geral);
     global.volume_musica = ini_read_real("Config", "volume_musica", global.volume_musica);
     global.volume_sfx = ini_read_real("Config", "volume_sfx", global.volume_sfx);
-	global.fase_maxima = ini_read_real("Config", "fase_maxima", global.fase_maxima);
+
+    ini_close();
+	
+    // converter fonte
+    if (nome_fonte == "fnt_primaria") global.fonte = fnt_primaria;
+    if (nome_fonte == "fnt_secundaria") global.fonte = fnt_secundaria;
+}
+
+// =====================
+// Carrega PROGRESSO
+// =====================
+if (file_exists("fases.sav"))
+{
+    ini_open("fases.sav");
+
+    global.fase_maxima = ini_read_real("Geral", "fase_maxima", 0);
+    global.fase_atual  = global.fase_maxima;
+
+    global.mana_compra = ini_read_real("Geral", "mana_compra", 0);
+    global.slots       = ini_read_real("Geral", "slots", 2);
 
     ini_close();
 
-	global.fase_atual = global.fase_maxima
-	
-    // converter fonte
-    if (nome_fonte == "fnt_witch") global.fonte = fnt_witch;
-    if (nome_fonte == "fnt_textos") global.fonte = fnt_textos;
+    // Carrega palavras erradas
+    scr_load_geral()
 }
+
+// carrega dados
+scr_dados_fases();
+scr_regras_npc();

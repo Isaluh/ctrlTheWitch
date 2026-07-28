@@ -17,11 +17,103 @@ function fase_ir_para(alvo){
         global.estado_atual_jogo = ESTADO_JOGO.FASE
     } else if (alvo == "Próximo") {
 		global.estado_atual_jogo = ESTADO_JOGO.COMPRA
-        //global.estado_atual_jogo = ESTADO_JOGO.FASE
-		//global.fase_atual = global.fase_atual+1
-		////se fase atual for a ultima n tem proximo -> ou vai direto pra bonus
-		//scr_iniciar_fase(global.fase_atual)
+		
+		ds_list_clear(info_compra_fase);
+		ds_list_add(info_compra_fase,
+			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
+			{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+		)
+		scr_melhorias();
+		with(obj_interacao){
+			if(tipo_interacao == TIPO_INTERACAO.ITEM){
+				palavra.visivel = false
+			}
+		}
     }
+}
+
+function add_melhoria(alvo){
+	if(alvo == "Cancelar"){
+		janela_melhoria = noone
+	}
+	else if(alvo == "Comprar"){
+		global.mana_compra = global.mana_compra - janela_melhoria.custo
+		show_debug_message(global.mana_compra)
+		acao_melhoria(janela_melhoria.nome)
+		janela_melhoria = noone
+		
+		ds_list_clear(info_compra_fase);
+		ds_list_add(info_compra_fase,
+			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
+			{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+		)
+	}
+	else if(alvo == "Pronto") acao_melhoria(alvo)
+	
+	for (var i = 0; i < ds_list_size(global.melhorias); i++)
+    {
+        var melhoria = global.melhorias[| i];
+
+        if (melhoria.nome == alvo)
+        {
+            janela_melhoria = melhoria;
+			
+			ds_list_clear(info_item_compra)
+		    ds_list_add(info_item_compra,
+				{texto: janela_melhoria.nome, x: 0.5, y: 0.38, variacao: TIPO_FONTE.TITULO},
+				{texto: janela_melhoria.descricao, x: 0.5, y: 0.45, variacao: TIPO_FONTE.SUBTITULO},
+				{texto: "Custo: " + string(janela_melhoria.custo), variacao: TIPO_FONTE.SUBTITULO, x: 0.5, y: 0.55},
+				{texto: "", desenho: "mana", x: 0.54, y: 0.545, align: fa_center},
+	
+				{texto: "Cancelar", x: 0.616, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Cancelar"},
+				{texto: "Comprar", x: 0.717, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Comprar", bloqueada: global.mana_compra < janela_melhoria.custo},
+			)
+			
+            return;
+        }
+    }
+}
+
+function acao_melhoria(alvo){
+
+	switch(alvo){
+		case "Inventário":
+			global.slots = global.slots + 1
+			with(obj_inventario_controller) atualizar_inventario()
+			show_debug_message(global.slots)
+			break;
+		case "Pronto":
+			show_debug_message("em pronto")
+			if(global.fase_atual+1 == 11){
+				//finalizar jogo + creditos
+				show_debug_message("finalizar jogo")
+			}else{
+				global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+				global.fase_atual += 1
+				if(global.fase_maxima < global.fase_atual) global.fase_maxima = global.fase_atual
+				
+				fase = scr_descricao_inicio_fase(global.fase_atual)
+				ds_list_clear(info_inicio_fase)
+				ds_list_add(info_inicio_fase,
+					{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+					{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+					{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
+				    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+				    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+				    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
+				)
+				scr_iniciar_fase(global.fase_atual)
+				with (obj_interacao)
+				{
+				    atualizar_visibilidade_itens();
+				}
+				room_restart();
+			}
+			break;
+			
+	}
 	
 }
 
@@ -97,11 +189,7 @@ if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
 
 function scr_montar_info_fim_fase()
 {
-    // destrói antiga (evita leak e lixo visual)
-    if (ds_exists(info_fim_fase, ds_type_list))
-        ds_list_destroy(info_fim_fase);
-
-    info_fim_fase = ds_list_create();
+    ds_list_clear(info_fim_fase)
 
     var tempo = global.estado_fase.tempo_correndo;
     var mana = global.estado_fase.mana_pego;
@@ -112,18 +200,19 @@ function scr_montar_info_fim_fase()
 	var sucess = global.estado_fase.fase_completa
 
     ds_list_add(info_fim_fase,
-        {texto: sucess ? "Muito bem!": "Que pena!", x: 0.5, y: 0.36, color: c_black, align: fa_center},
-		{texto: "", desenho: "mana_bar", x: 0.5, y: 0.4, align: fa_center},
+        {texto: sucess ? "Muito bem!": "Que pena!", x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+		{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+		{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
 		
-		{texto: "Tempo: " + string(tempo), x: 0.38, y: 0.5, color: c_black, align: fa_left},
-		{texto: "Mana: " + string(mana), x: 0.38, y: 0.55, color: c_black, align: fa_left},
-		{texto: "WPM: " + string(wpm), x: 0.38, y: 0.6, color: c_black, align: fa_left},
-		{texto: "Precisão: " + string(precisao), x: 0.52, y: 0.5, color: c_black, align: fa_left},
-		{texto: "Palavras completas: " + string(ok), x: 0.52, y: 0.55, color: c_black, align: fa_left},
-		{texto: "Palavras erradas: " + string(err), x: 0.52, y: 0.6, color: c_black, align: fa_left},
+		{texto: "Tempo: " + string(tempo), x: 0.4, y: 0.55, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Mana: " + string(mana), x: 0.4, y: 0.6, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "WPM: " + string(wpm), x: 0.4, y: 0.65, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Precisão: " + string(precisao), x: 0.52, y: 0.55, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Palavras completas: " + string(ok), x: 0.52, y: 0.6, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Palavras erradas: " + string(err), x: 0.52, y: 0.65, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
 
-        {texto: "Menu", x: 0.516, y: 0.767, align: fa_center, acao: "Menu"},
-	    {texto: "Ir novamente", x: 0.616, y: 0.767, align: fa_center, acao: "novamente"},
-	    {texto: "Próximo", x: 0.718, y: 0.767, align: fa_center, bloqueada: !sucess, acao: "Próximo"}
+        {texto: "Menu", x: 0.515, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+	    {texto: "Ir novamente", x: 0.615, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
+	    {texto: "Próximo", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, acao: "Próximo"}
     );
 }

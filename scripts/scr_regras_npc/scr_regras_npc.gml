@@ -55,7 +55,7 @@ function scr_regras_npc(){
 
 	    modificar_palavra : function(palavra)
 	    {
-	        return palavra + " BOO";
+	        return palavra + "BOO";
 	    }
 	};
 

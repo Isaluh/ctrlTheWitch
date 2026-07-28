@@ -15,12 +15,22 @@ function scr_iniciar_fase(_idx)
 	{
 	    instance_destroy();
 	}
+	
+	var digitacao = instance_find(obj_digitacao_controller, 0);
+	if (digitacao != noone)
+	{
+	    digitacao.stats.iniciou = false;
+	    digitacao.stats.tempo_inicio = 0;
 
-    // estado do jogo
-    //global.estado_atual_jogo = ESTADO_JOGO.FASE;
+	    digitacao.stats.teclas_corretas = 0;
+	    digitacao.stats.teclas_erradas = 0;
+	    digitacao.stats.total_teclas = 0;
+	    digitacao.stats.caracteres_corretos = 0;
 
-    // música
-    //scr_tocar_musica_fase(fase.id);
+	    ds_list_clear(digitacao.stats.wpms);
+
+	    digitacao.stats.precisao = 100;
+	}
 
     show_debug_message("Iniciando fase " + string(fase.id));
 }

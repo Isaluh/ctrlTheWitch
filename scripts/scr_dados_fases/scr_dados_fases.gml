@@ -48,7 +48,7 @@ function scr_dados_fases()
 
             case 5:
 				novos_itens = [TIPO_ITEM.VARINHA]
-				novos_npcs = [TIPO_NPC.ARANHA, TIPO_NPC.LOBISOMEM]
+				novos_npcs = [TIPO_NPC.LOBISOMEM]
             break;
 
             case 6:

@@ -13,7 +13,7 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
 	
     if (palavra.texto != "" && palavra.visivel)
     {
-        draw_set_font(fnt_witch);
+        draw_set_font(fnt_primaria);
         draw_set_valign(fa_top);
 
         // =============================
@@ -24,11 +24,7 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
         var draw_x = x;
         var draw_y = y - 50;
 
-        var align = fa_center;
-        var spacing = 2;
-        var rotacao = 0;
         var bloqueada = palavra.bloqueada;
-
         var eh_alvo = (global.alvo == id);
         var eh_candidata = (ds_list_find_index(global.palavras_validas, id) != -1);
 
@@ -39,22 +35,16 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
         // =============================
         // PALAVRA ESPAÇADA
         // =============================
-        scr_palavra_espacada(
+        scr_gerar_fonte(
             texto,
             draw_x,
             draw_y,
-            cor_normal,
-            align,
-            spacing,
-
-            // match digitado
+			TIPO_FONTE.ACAO,
+			c_white,
+			fa_center,
+			texto,
             (eh_alvo || eh_candidata) ? global.digitado : "",
-
-            // bloqueada
-            bloqueada,
-
-            // rotação
-            rotacao
+            bloqueada
         );
 
         draw_set_alpha(1);
@@ -67,7 +57,7 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
 }
 
 
-if (balao.visivel)
+if (tipo_interacao == TIPO_INTERACAO.NPC && balao.visivel)
 {
     var escala = 0.3;
 

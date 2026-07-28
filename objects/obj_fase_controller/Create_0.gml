@@ -1,38 +1,38 @@
 mana_visual = 0;
+janela_melhoria = noone
 
+fase = scr_descricao_inicio_fase(global.fase_atual)
 info_inicio_fase = ds_list_create()
 ds_list_add(info_inicio_fase,
-	{texto: "Fase 1", x: 0.5, y: 0.36, color: c_black, align: fa_center},
-	{texto: "", desenho: "mana_bar", x: 0.5, y: 0.4, align: fa_center},
-    {texto: "Conheça a bruxinha Lis e a sua cabana.", x: 0.5, y: 0.55, color: c_black, align: fa_center},
-    {texto: "Menu", x: 0.616, y: 0.768, align: fa_center, color: c_white, acao: "Menu"},
-    {texto: "Iniciar", x: 0.717, y: 0.768, align: fa_center, color: c_white, acao: "Iniciar"},
+	{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+	{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+	{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
+    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
 )
 
 
 info_fim_fase = ds_list_create();
-ds_list_add(info_fim_fase,
-    {texto: "Muito bem!", x: 0.5, y: 0.36, color: c_black, align: fa_center},
-    {texto: "Que pena!", x: 0.5, y: 0.36, color: c_black, align: fa_center},
-    {texto: "", desenho: "mana_bar", x: 0.5, y: 0.4, align: fa_center},
-	
-	{texto: "Tempo: " + string(global.estado_fase.tempo_correndo), x: 0.38, y: 0.5, color: c_black, align: fa_left},
-	{texto: "Mana: " + string(global.estado_fase.mana_pego), x: 0.38, y: 0.55, color: c_black, align: fa_left},
-	{texto: "WPM: " + string(global.estado_fase.wpm), x: 0.38, y: 0.6, color: c_black, align: fa_left},
-	{texto: "Precisão: " + string(global.estado_fase.precisao), x: 0.52, y: 0.5, color: c_black, align: fa_left},
-	{texto: "Palavras completas: " + string(global.estado_fase.palavras_completadas), x: 0.52, y: 0.55, color: c_black, align: fa_left},
-	{texto: "Palavras erradas: " + string(global.estado_fase.palavras_erradas), x: 0.52, y: 0.6, color: c_black, align: fa_left},
-	
-    {texto: "Menu", x: 0.516, y: 0.767, align: fa_center, acao: "Menu"},
-    {texto: "Ir novamente", x: 0.616, y: 0.767, align: fa_center, acao: "novamente"},
-    {texto: "Próximo", x: 0.718, y: 0.767, align: fa_center, acao: "Próximo"}
-);
 
 
 info_pause_fase = ds_list_create();
 ds_list_add(info_pause_fase,
-	{texto: "Em manutenção mística...", x: 0.5, y: 0.55, color: c_black, align: fa_center},
-    {texto: "Menu", x: 0.513, y: 0.78, align: fa_center, color: c_white, acao: "Menu"},
-    {texto: "Ir novamente", x: 0.615, y: 0.78, align: fa_center, color: c_white, acao: "novamente"},
-    {texto: "Continuar", x: 0.717, y: 0.78, align: fa_center, color: c_white, acao: "Continuar"}
+	{texto: "Em manutenção mística...", x: 0.5, y: 0.5, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_center},
+    {texto: "Menu", x: 0.513, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+    {texto: "Ir novamente", x: 0.615, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
+    {texto: "Continuar", x: 0.717, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Continuar"}
 );
+
+info_compra_fase = ds_list_create()
+//ds_list_add(info_compra_fase,
+//	{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
+//	{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+//	{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+//)
+
+info_item_compra = ds_list_create()
+ds_list_add(info_item_compra,
+	{texto: "Cancelar", x: 0.616, y: 0.767, variacao: TIPO_FONTE.ACAO, acao: "Cancelar"},
+	{texto: "Comprar", x: 0.718, y: 0.767, variacao: TIPO_FONTE.ACAO, acao: "Comprar"},
+)
