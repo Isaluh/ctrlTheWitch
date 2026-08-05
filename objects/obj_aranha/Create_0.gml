@@ -1,6 +1,6 @@
 event_inherited();
 
-sprite = spr_npc_aranha
+sprite = spr_aranha
 tipo_interacao = TIPO_INTERACAO.NPC
 variante = TIPO_NPC.ARANHA
 visivel = false

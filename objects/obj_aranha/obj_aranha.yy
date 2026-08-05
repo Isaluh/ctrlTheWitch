@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_npc_aranha",
-    "path":"sprites/spr_npc_aranha/spr_npc_aranha.yy",
+    "name":"spr_aranha",
+    "path":"sprites/spr_aranha/spr_aranha.yy",
   },
   "spriteMaskId":null,
   "visible":true,

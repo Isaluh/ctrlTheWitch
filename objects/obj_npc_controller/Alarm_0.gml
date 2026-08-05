@@ -214,7 +214,7 @@ function pegar_parada_livre(tipo_spawn)
 // Retorna tipo aleatório de NPC da fase
 function escolher_tipo_npc()
 {
-    var lista = fase.npc_tipos;
-    return lista[irandom(array_length(lista) - 1)];
+	var lista = fase.npc_tipos;
+	return lista[irandom(array_length(lista) - 1)];
 }
 }

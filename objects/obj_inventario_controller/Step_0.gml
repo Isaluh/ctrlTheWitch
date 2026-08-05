@@ -4,6 +4,7 @@ if(global.estado_atual_jogo != ESTADO_JOGO.FASE || global.estado_atual_jogo != E
 
 if (keyboard_check(vk_tab))
 {
+	
     for (var i = 0; i < 9; i++)
     {
         if (keyboard_check_pressed(ord(string(i + 1))))

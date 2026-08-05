@@ -50,7 +50,8 @@ enum TIPO_NPC {
     HUMANO_ENTREGADOR,
     FADA,
     DEMONIO,
-    ELFO
+    ELFO,
+	MORCEGO
 }
 
 enum TIPO_MELHORIAS {

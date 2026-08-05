@@ -164,5 +164,17 @@ function scr_regras_npc(){
 	        return palavra
 	    }
 	};
+	
+	// MORCEGO
+	// npc q atrapalha
+	global.regras_npc[TIPO_NPC.MORCEGO] = {
+	    tempo_mult : 1,
+	    dinheiro_mult : 1,
+
+	    modificar_palavra : function(palavra)
+	    {
+	        return string_copy(palavra, 1, 3);
+	    }
+	};
 
 }
