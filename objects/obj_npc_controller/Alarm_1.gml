@@ -33,6 +33,15 @@ if (ran < chance && (tem_item || tem_mana))
 		
 		npc.visivel = true
 		npc.estado = ESTADO_NPC.INDO_PARADA
+		var palavra_base = scr_pegar_palavra();
+		if (palavra_base != "")
+		{
+			npc.palavra.original = palavra_base
+		    var palavra_final = npc.regra.modificar_palavra(palavra_base);
+		    npc.palavra.texto = palavra_final;
+		    npc.palavra.visivel = true
+			npc.palavra.bloqueada = false
+		}
     }
 }
 

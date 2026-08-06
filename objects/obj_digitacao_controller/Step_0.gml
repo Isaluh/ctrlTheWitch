@@ -3,18 +3,6 @@ if (keyboard_check_pressed(20)) {
     caps_ativo = !caps_ativo;
 }
 
-//if (keyboard_check_pressed(vk_enter))
-//{
-//    global.estado_atual_jogo = ESTADO_JOGO.COMPRA
-//	with(obj_interacao){
-//			if(tipo_interacao == TIPO_INTERACAO.ITEM){
-//				palavra.visivel = false
-//			}
-//		}
-//	scr_melhorias();
-//    exit;
-//}
-
  // Pega a última tecla pressionada
 var tecla = keyboard_lastchar;
 if (tecla == "") exit;
@@ -120,6 +108,23 @@ if (global.alvo == noone)
 			        }
 		        }
 		    }
+			
+			if(instance_exists(obj_morcego)) {
+				with (obj_morcego)
+			    {
+					show_debug_message(palavra.texto)
+					show_debug_message(tentativa)
+			        if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
+			        {
+						show_debug_message("entrou parada: " + string(palavra.texto))
+						if (!completo && !palavra.bloqueada)
+				        {
+				            ds_list_add(lista_teste, id);
+				        }
+			        }
+			    }
+			}
+			
             break;
 
         case ESTADO_JOGO.MINIGAME:
@@ -192,14 +197,12 @@ if (global.alvo == noone)
 	exit
 }
 
-show_debug_message("entrar aqui sim")
 switch (global.estado_atual_jogo) {
     case ESTADO_JOGO.MENU:
 		var p = global.alvo;
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";
@@ -231,7 +234,6 @@ switch (global.estado_atual_jogo) {
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";
@@ -263,7 +265,6 @@ switch (global.estado_atual_jogo) {
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";
@@ -299,7 +300,6 @@ switch (global.estado_atual_jogo) {
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";
@@ -327,18 +327,10 @@ switch (global.estado_atual_jogo) {
 
     case ESTADO_JOGO.FASE:
         p = global.alvo.palavra.texto;
-		show_debug_message("palavra alvo: " + string(p))
 		idx = string_length(global.digitado) + 1;
-		
-		show_debug_message("ja digitado: " + string(global.digitado))
-		show_debug_message("tecla: " + string(tecla))
-		show_debug_message("idx: " + string(idx))
-		
-		show_debug_message("é igual a tecla? " + string(string_char_at(p, idx) == tecla))
 
 		if (string_char_at(p, idx) == tecla)
 		{
-			show_debug_message("entrou na correta")
 			if (!stats.iniciou)
 			{
 			    stats.iniciou = true;
@@ -386,6 +378,11 @@ switch (global.estado_atual_jogo) {
 				
 				show_debug_message("foi completo!")
 				global.alvo.completo = true
+				if(global.alvo.sprite == spr_morcego){
+					with(obj_morcego){
+						matou()
+					}
+				}
 				global.estado_fase.palavras_completadas += 1;
 				global.digitado = ""
 				global.alvo = noone;
