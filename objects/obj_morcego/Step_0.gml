@@ -16,15 +16,15 @@ switch (estado)
         {
 			if(ds_list_size(global.inventario) > 0){
 				//remover do inventario o ultimo item
-				var item = ds_list_find_value(global.inventario, ds_list_size(global.inventario) - 1).sprite;
+				var item = ds_list_find_value(global.inventario, ds_list_size(global.inventario) - 1);
 				pegou_algo = item
-				show_debug_message("pegou -> " + string(pegou_algo))
+				show_debug_message("pegou -> " + string(pegou_algo.sprite))
 				ds_list_delete(global.inventario, ds_list_size(global.inventario) - 1);
 			}
 			else if(global.estado_fase.mana_pego > 0 && ds_list_size(global.inventario) == 0){
 				//pegar uma quantia de mana
 				global.estado_fase.mana_pego -= 10;
-				pegou_algo = spr_mana
+				pegou_algo = { tipo: noone, sprite: spr_mana, valor: 0 };
 				show_debug_message("pegou -> " + string(pegou_algo))
 			}
             estado = ESTADO_NPC.SAINDO;
@@ -51,5 +51,11 @@ switch (estado)
 
 function matou(){
 	show_debug_message("matou morcego")
+	if(pegou_algo.sprite == spr_mana){
+		global.estado_fase.mana_pego += 10;
+	}else if(pegou_algo != spr_mana){
+		show_debug_message("voltar pro inventario: " + string(pegou_algo.sprite))
+		ds_list_add(global.inventario, pegou_algo);
+	}
 	instance_destroy()
 }

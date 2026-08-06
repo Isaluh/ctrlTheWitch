@@ -378,7 +378,8 @@ switch (global.estado_atual_jogo) {
 				
 				show_debug_message("foi completo!")
 				global.alvo.completo = true
-				if(global.alvo.sprite == spr_morcego){
+				show_debug_message("alvo: " + string(global.alvo))
+				if(variable_struct_exists(global.alvo, "sprite") && global.alvo.sprite == spr_morcego){
 					with(obj_morcego){
 						matou()
 					}

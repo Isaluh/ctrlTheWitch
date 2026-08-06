@@ -13,17 +13,15 @@ if (global.fase_atual < 2)
 
 // chance aumenta conforme a fase
 var chance = clamp(10 + (global.fase_atual - 3) * 8, 10, 80);
-var ran = irandom(20)
+var ran = irandom(50)
 show_debug_message("chance: " + string(chance))
 show_debug_message("num random: " + string(ran))
 
-var tem_item = ds_list_size(global.inventario) > 0;
-var tem_mana = global.estado_fase.mana_pego > 10;
+var tem_mana = global.estado_fase.mana_pego >= 10;
 
-show_debug_message("tem item? " + string(tem_item))
 show_debug_message("tem mana? " + string(tem_mana))
 
-if (ran < chance && (tem_item || tem_mana))
+if (ran < chance && tem_mana)
 {
 	show_debug_message("dentro da chance")
     if (!instance_exists(obj_morcego))

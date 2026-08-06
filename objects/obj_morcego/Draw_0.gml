@@ -44,12 +44,12 @@ if (palavra.visivel)
 
 if(pegou_algo != noone){
 	draw_sprite_ext(
-        pegou_algo,
+        pegou_algo.sprite,
         0,
         x,
-        y - 16,
-        0.5,
-        0.5,
+        y + 25,
+        0.1,
+        0.1,
         0,
         c_white,
         1
