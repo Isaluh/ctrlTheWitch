@@ -130,7 +130,7 @@ function spawn_npc(tipo_spawn, mesa_alvo)
     var tipo = escolher_tipo_npc();
     var obj_npc = scr_get_obj_por_tipo_npc(tipo);
 
-    var npc = instance_create_layer(507, 769, "npcs", obj_npc);
+    var npc = instance_create_layer(npc.spawn_x, npc.spawn_y, "npcs", obj_npc);
 
     npc.parada = parada;
     npc.visivel = true;

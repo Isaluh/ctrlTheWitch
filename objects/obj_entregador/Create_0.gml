@@ -16,3 +16,6 @@ estado = ESTADO_NPC.DE_FORA
 
 image_xscale = 0.2;
 image_yscale = 0.2;
+
+spawn_x = 1120
+spawn_y = 256
