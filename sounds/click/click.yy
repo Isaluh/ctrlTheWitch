@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"click",
   "parent":{
-    "name":"Ctrl The Witch",
-    "path":"Ctrl The Witch.yyp",
+    "name":"sounds",
+    "path":"folders/sounds.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

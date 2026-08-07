@@ -31,3 +31,22 @@ if (slot_index < ds_list_size(global.inventario))
     );
 
 }
+
+if (keyboard_check(vk_tab))
+{
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+
+    var numero = string(slot_index + 1);
+	
+	scr_gerar_fonte(
+	    numero,
+	    x,
+	    y + 28,
+	    TIPO_FONTE.ACAO,
+	    keyboard_check_pressed(ord(numero))
+	        ? make_color_rgb(133,95,226)
+	        : c_white
+	);
+
+}

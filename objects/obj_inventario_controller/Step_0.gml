@@ -1,15 +1,16 @@
 // =============================
 // 🎒 REMOVER ITEM COM TAB + NÚMERO
-if(global.estado_atual_jogo != ESTADO_JOGO.FASE || global.estado_atual_jogo != ESTADO_JOGO.COMPRA) exit
+if(global.estado_atual_jogo != ESTADO_JOGO.FASE) exit
 
 if (keyboard_check(vk_tab))
 {
-	
     for (var i = 0; i < 9; i++)
     {
         if (keyboard_check_pressed(ord(string(i + 1))))
         {
             var index = i;
+			
+			show_debug_message(index < ds_list_size(global.inventario))
 
             if (index < ds_list_size(global.inventario))
             {
@@ -17,9 +18,7 @@ if (keyboard_check(vk_tab))
 				with(obj_interacao){
 					verificar_pedido_inventario()
 				}
-                show_debug_message("Removeu slot: " + string(index));
             }
-
             break;
         }
     }

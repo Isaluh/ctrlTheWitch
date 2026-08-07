@@ -18,7 +18,7 @@ balao = {
 	visivel: false
 }
 
-velocidade = global.fase_atual < 6 ? 1.4 : 2
+velocidade = global.fase_atual < 6 ? 2 : 2.5
 estado = ESTADO_NPC.DE_FORA
 
 image_xscale = 0.1;

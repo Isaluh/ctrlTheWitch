@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"msc_fundo",
   "parent":{
-    "name":"Ctrl The Witch",
-    "path":"Ctrl The Witch.yyp",
+    "name":"sounds",
+    "path":"folders/sounds.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

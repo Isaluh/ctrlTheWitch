@@ -165,6 +165,17 @@ function scr_regras_npc(){
 	    }
 	};
 	
+	// Entregador
+	global.regras_npc[TIPO_NPC.HUMANO_ENTREGADOR] = {
+	    tempo_mult : 1,
+	    dinheiro_mult : 1,
+
+	    modificar_palavra : function(palavra)
+	    {
+	        return palavra
+	    }
+	};
+	
 	// MORCEGO
 	// npc q atrapalha
 	global.regras_npc[TIPO_NPC.MORCEGO] = {

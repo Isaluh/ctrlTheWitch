@@ -13,21 +13,19 @@ if (global.fase_atual < 2)
 
 // chance aumenta conforme a fase
 var chance = clamp(10 + (global.fase_atual - 3) * 8, 10, 80);
-var ran = irandom(50)
-show_debug_message("chance: " + string(chance))
-show_debug_message("num random: " + string(ran))
-
+var ran = irandom(30) //ver sobre a chance do morcego
 var tem_mana = global.estado_fase.mana_pego >= 10;
 
+show_debug_message("chance: " + string(chance))
+show_debug_message("num random: " + string(ran))
 show_debug_message("tem mana? " + string(tem_mana))
 
 if (ran < chance && tem_mana)
 {
-	show_debug_message("dentro da chance")
     if (!instance_exists(obj_morcego))
     {
-		show_debug_message("criou morcego")
         var npc = instance_create_layer(507, 769, "npcs", obj_morcego);
+		scr_tocar_sfx(entrada_morcego);
 		
 		npc.visivel = true
 		npc.estado = ESTADO_NPC.INDO_PARADA

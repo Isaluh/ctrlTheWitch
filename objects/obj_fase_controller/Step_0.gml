@@ -8,6 +8,7 @@ function fase_ir_para(alvo){
 		room_goto(rm_menu)
     } else if (alvo == "Iniciar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
+		scr_iniciar_fase(global.fase_atual)
 		//scr_iniciar_fase(global.fase_atual)
     } else if (alvo == "novamente") {
         global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
