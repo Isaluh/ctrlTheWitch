@@ -10,6 +10,7 @@ function scr_criar_fase(_id, _dados)
         npc_spawn_duplo_chance : _dados.npc_spawn_duplo_chance,
 
         itens_tipos : _dados.itens_tipos,
+		itens_extras_tipos: _dados.itens_extras_tipos,
         npc_tipos : _dados.npc_tipos,
     };
 }

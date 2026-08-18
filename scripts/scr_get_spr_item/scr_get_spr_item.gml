@@ -18,3 +18,13 @@ function scr_get_spr_item(_tipo)
 
     return -1;
 }
+
+function scr_get_spr_item_extra(_tipo)
+{
+    switch (_tipo)
+    {
+		case TIPO_EXTRA_ITEM.SACO:               return spr_saco;
+    }
+
+    return -1;
+}

@@ -24,7 +24,7 @@ if (ehAssento && paradaPai == noone && idMesaPai != noone) {
 if (npcAtual != noone) 
 {
 	switch(npcAtual.estado){
-		case  ESTADO_NPC.ESPERANDO_PEDIDO:
+		case ESTADO_NPC.ESPERANDO_PEDIDO:
 			if (!ehAssento && !palavra.visivel) 
 		    {
 		        var palavra_base = scr_pegar_palavra();

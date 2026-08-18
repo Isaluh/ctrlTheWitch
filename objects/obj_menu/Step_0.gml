@@ -182,28 +182,28 @@ function menu_ir_para(alvo){
 					//logica pra aumentar ou diminuir os volumes (10 em 10)
 					if(acao_vinculada == "geral"){
 						setaEsquerda.x = 0.58
-						setaEsquerda.y = 0.41
+						setaEsquerda.y = 0.48
 						setaEsquerda.visivel = true
 						setaDireita.x = 0.52
-						setaDireita.y = 0.41
+						setaDireita.y = 0.48
 						setaDireita.visivel = true
 					}
 					
 					if(acao_vinculada == "Música"){
 						setaEsquerda.x = 0.58
-						setaEsquerda.y = 0.46
+						setaEsquerda.y = 0.53
 						setaEsquerda.visivel = true
 						setaDireita.x = 0.52
-						setaDireita.y = 0.46
+						setaDireita.y = 0.53
 						setaDireita.visivel = true
 					}
 					
 					if(acao_vinculada == "SFX"){
 						setaEsquerda.x = 0.58
-						setaEsquerda.y = 0.51
+						setaEsquerda.y = 0.58
 						setaEsquerda.visivel = true
 						setaDireita.x = 0.52
-						setaDireita.y = 0.51
+						setaDireita.y = 0.58
 						setaDireita.visivel = true
 					}
 					

@@ -31,7 +31,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -77,6 +77,7 @@
     {"id":{"name":"obj_pocao","path":"objects/obj_pocao/obj_pocao.yy",},},
     {"id":{"name":"obj_raiz","path":"objects/obj_raiz/obj_raiz.yy",},},
     {"id":{"name":"obj_runa","path":"objects/obj_runa/obj_runa.yy",},},
+    {"id":{"name":"obj_saco","path":"objects/obj_saco/obj_saco.yy",},},
     {"id":{"name":"obj_vampiro","path":"objects/obj_vampiro/obj_vampiro.yy",},},
     {"id":{"name":"obj_varinha","path":"objects/obj_varinha/obj_varinha.yy",},},
     {"id":{"name":"obj_vela","path":"objects/obj_vela/obj_vela.yy",},},
@@ -146,8 +147,10 @@
     {"id":{"name":"spr_parada","path":"sprites/spr_parada/spr_parada.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
     {"id":{"name":"spr_pocao","path":"sprites/spr_pocao/spr_pocao.yy",},},
+    {"id":{"name":"spr_quadro","path":"sprites/spr_quadro/spr_quadro.yy",},},
     {"id":{"name":"spr_raiz","path":"sprites/spr_raiz/spr_raiz.yy",},},
     {"id":{"name":"spr_runa","path":"sprites/spr_runa/spr_runa.yy",},},
+    {"id":{"name":"spr_saco","path":"sprites/spr_saco/spr_saco.yy",},},
     {"id":{"name":"spr_seta_con","path":"sprites/spr_seta_con/spr_seta_con.yy",},},
     {"id":{"name":"spr_seta","path":"sprites/spr_seta/spr_seta.yy",},},
     {"id":{"name":"spr_tab","path":"sprites/spr_tab/spr_tab.yy",},},

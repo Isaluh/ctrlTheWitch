@@ -32,6 +32,10 @@ enum TIPO_ITEM {
 	CAIXA
 }
 
+enum TIPO_EXTRA_ITEM{
+	SACO
+}
+
 
 enum TIPO_PARADA {
     UNICA,

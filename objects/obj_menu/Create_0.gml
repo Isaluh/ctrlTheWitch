@@ -48,20 +48,20 @@ vol_geral = global.volume_geral
 vol_msc = global.volume_musica
 vol_sfx = global.volume_sfx
 ds_list_add(info_menu_ajustes,
-	{texto: "Fonte:", x: 0.45, y: 0.35, color: c_black},
-	{texto: "principal", x: 0.51, y: 0.35, bloqueada: global.fonte == fnt_primaria, color: c_black, acao: "principal"},
-	{texto: "secundária", x: 0.58, y: 0.35, bloqueada: global.fonte != fnt_primaria, color: c_black, acao: "secundária"},
+	{texto: "APARÊNCIA", x: 0.518, y: 0.3, variacao: TIPO_FONTE.TITULO, color: c_black},
+	{texto: "Fonte:", x: 0.43, y: 0.35, align: fa_left, color: c_black},
+	{texto: "principal", x: 0.51, y: 0.35, bloqueada: global.fonte == fnt_primaria, color: c_black, variacao: TIPO_FONTE.ACAO, acao: "principal"},
+	{texto: "secundária", x: 0.58, y: 0.35, bloqueada: global.fonte != fnt_primaria, color: c_black, variacao: TIPO_FONTE.ACAO, acao: "secundária"},
 	
-	{texto: "Aúdio geral:", x: 0.45, y: 0.4, color: c_black, acao: "geral"},
-	{texto: "", desenho : spr_seta_con, x: 0.52, y: 0.41, visivel: false, acao: "direita"},
-	{texto: string(global.volume_geral), x: 0.55, y: 0.4, color: c_black, acao: "valorGeral"},
-	{texto: "", desenho: spr_seta, x: 0.58, y: 0.41, visivel: false, acao: "esquerda"},
-	
-	{texto: "Música", x: 0.45, y: 0.45, color: c_black, acao: "Música"},
-	{texto: string(global.volume_musica), x: 0.55, y: 0.45, color: c_black, acao: "valorMusica"},
-	
-	{texto: "SFX", x: 0.45, y: 0.5, color: c_black, acao: "SFX"},
-	{texto: string(global.volume_sfx), x: 0.55, y: 0.5, color: c_black, acao: "valorSfx"},
+	{texto: "SONS", x: 0.518, y: 0.42, variacao: TIPO_FONTE.TITULO, color: c_black},
+	{texto: "Aúdio geral:", x: 0.43, y: 0.47, align: fa_left, color: c_black, acao: "geral"},
+	{texto: "", desenho : spr_seta_con, x: 0.52, y: 0.47, visivel: false, acao: "direita"},
+	{texto: string(global.volume_geral), x: 0.55, y: 0.47, color: c_black, acao: "valorGeral"},
+	{texto: "", desenho: spr_seta, x: 0.58, y: 0.47, visivel: false, acao: "esquerda"},
+	{texto: "Música:", x: 0.43, y: 0.52, align: fa_left, color: c_black, acao: "Música"},
+	{texto: string(global.volume_musica), x: 0.55, y: 0.52, color: c_black, acao: "valorMusica"},
+	{texto: "SFX:", x: 0.43, y: 0.57, align: fa_left, color: c_black, acao: "SFX"},
+	{texto: string(global.volume_sfx), x: 0.55, y: 0.57, color: c_black, acao: "valorSfx"},
 
     {texto: "", desenho: spr_enter, x: 0.78, y: 0.867, visivel: false, acao: "enter"},
     {texto: "Voltar", x: 0.658, y: 0.855, acao: "Voltar"},

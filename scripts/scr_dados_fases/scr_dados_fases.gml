@@ -11,6 +11,7 @@ function scr_dados_fases()
 		npc_spawn_duplo_chance : 5,
 	
 		itens_tipos      : [TIPO_ITEM.VELA_RITUALISTICA, TIPO_ITEM.ESCAMAS_DE_DRAGAO],
+		itens_extras_tipos: [],
         npc_tipos        : [TIPO_NPC.FRANKENSTEIN],
     });
 
@@ -21,6 +22,7 @@ function scr_dados_fases()
 
         // define o que entra de novo nessa fase
 		var novos_itens = [];
+		var novos_itens_extras = [];
         var novos_npcs = [];
         var novas_melhorias = []; //tirar
 
@@ -38,6 +40,7 @@ function scr_dados_fases()
 
             case 3:
 				novos_itens = [TIPO_ITEM.RUNAS_GRAVADAS_EM_PEDRA, TIPO_ITEM.LAGRIMA_DE_FADA]
+				novos_itens_extras = [TIPO_EXTRA_ITEM.SACO]
 				novos_npcs = [TIPO_NPC.ARANHA, TIPO_NPC.HUMANO_ENTREGADOR]
             break;
 			
@@ -75,6 +78,7 @@ function scr_dados_fases()
 			npc_spawn_duplo_chance : min(5 + (i * 2), 20),
 			
 			itens_tipos     : juntar_arrays(fase_anterior.itens_tipos, novos_itens),
+			itens_extras_tipos: juntar_arrays(fase_anterior.itens_extras_tipos, novos_itens_extras),
             npc_tipos       : juntar_arrays(fase_anterior.npc_tipos, novos_npcs),
         });
     }
@@ -88,6 +92,7 @@ function scr_dados_fases()
 		npc_spawn_duplo_chance : 44,
 		
 		itens_tipos     : global.fases[9].itens_tipos,
+		itens_extras_tipos     : global.fases[9].itens_extras_tipos,
         npc_tipos       : global.fases[9].npc_tipos,
     });
 }

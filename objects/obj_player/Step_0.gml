@@ -37,16 +37,6 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	            speed = 0;
 				seguindo = false;
 			
-	            // Chegou no alvo, adiciona ao inventário se ainda não tiver
-				//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
-				//if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){
-				//	if(alvo_atual.item_data.minigame_tipo != ""){
-				//		show_debug_message("com minigame")
-				//		//se erro -> tira da lista e exit;
-				//		exit;
-				//	}
-				//}
-			
 				show_debug_message("nem tem alvo mas to aqui")
 	            // Se for NPC → entrega itens
 				if (alvo_atual.object_index == obj_parada)
@@ -188,6 +178,27 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 					   show_debug_message("Mana total: " + string(global.estado_fase.mana_pego));
 					}
 					else{
+						
+						// Chegou no alvo, adiciona ao inventário se ainda não tiver
+						//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
+						if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){
+							
+							switch(alvo_atual.variante){
+								case TIPO_EXTRA_ITEM.SACO:
+									show_debug_message("empacotar")
+									obj_saco.fazer_acao()
+								break
+							}
+							
+							if(alvo_atual.minigame != noone){
+								show_debug_message("com minigame")
+								//se erro -> tira da lista e exit;
+								exit;
+							}
+						}
+						
+						
+						
 						// comportamento normal (item → inventário)
 						if(ds_list_size(global.inventario) < global.slots){
 							ds_list_add(global.inventario, alvo_atual);

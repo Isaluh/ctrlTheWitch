@@ -186,7 +186,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		{
 			balao.visivel = false;
     
-			var p = { area_x: 507, area_y: 760, area_aprox: 8 };
+			var p = { area_x: spawn_x, area_y: spawn_y - 9, area_aprox: 8 };
     
 			if (seguindo && path_index == -1)
 			{

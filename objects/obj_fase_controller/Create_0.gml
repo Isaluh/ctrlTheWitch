@@ -19,9 +19,9 @@ info_fim_fase = ds_list_create();
 info_pause_fase = ds_list_create();
 ds_list_add(info_pause_fase,
 	{texto: "Em manutenção mística...", x: 0.5, y: 0.5, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_center},
-    {texto: "Menu", x: 0.513, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
-    {texto: "Ir novamente", x: 0.615, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
-    {texto: "Continuar", x: 0.717, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Continuar"}
+    {texto: "Menu", x: 0.513, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+    {texto: "Ir novamente", x: 0.615, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
+    {texto: "Continuar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Continuar"}
 );
 
 info_compra_fase = ds_list_create()

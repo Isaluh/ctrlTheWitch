@@ -2,7 +2,7 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
 
 	var font = fnt_primaria;
     var color = c_white;
-	var alinhamento = fa_center
+	var alinhamento = _alinhamento
     var contorno = false;
 	var spacing = (global.fonte == fnt_primaria) ? 2 : 0;
 
@@ -17,7 +17,7 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
     {
         //fonte normal + preto
         font = (global.fonte == fnt_primaria) ? fnt_primaria : fnt_secundaria;
-        alinhamento = _alinhamento != fa_right ? _alinhamento : fa_right;
+        alinhamento = _alinhamento;
         color = (_color != c_white) ? _color : c_black;
     }
     else if (_variacao == TIPO_FONTE.INFORMACAO)
@@ -34,6 +34,8 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
         color = (_color != c_white) ? _color : c_white;
         contorno = true;
     }
+	
+	show_debug_message(string(_text) + " -> " + string(_alinhamento == fa_left))
 
     draw_set_font(font);
 
