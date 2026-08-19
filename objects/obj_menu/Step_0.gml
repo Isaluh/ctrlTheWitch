@@ -43,12 +43,12 @@ function menu_ir_para(alvo){
 
 				    show_debug_message("Progresso apagado.");
 				break
-				case "Continuar" :
-					global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+				case "Continuar" :			
+					global.compra = true
 					room_goto(rm_fase)
 					global.fase_atual = global.fase_maxima
 					scr_iniciar_fase(global.fase_atual)
-					show_debug_message("exibir room de fase continuada de onde parou (save)");
+					show_debug_message("exibir room de fase continuada de onde parou (save) no estado compra");
 				break
 				case "Fases" :
 					show_debug_message("exibir room de fases");
@@ -87,33 +87,39 @@ function menu_ir_para(alvo){
 
 			        // 👉 ENTER
 			        if (item.acao == "enter" && item.visivel) {
-						global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-						global.fase_atual = real(acao_vinculada) - 1;
+						//global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+						//global.fase_atual = real(acao_vinculada) - 1;
 	
-						with(obj_fase_controller){
-							fase = scr_descricao_inicio_fase(global.fase_atual)
-							ds_list_clear(info_inicio_fase)
-							ds_list_add(info_inicio_fase,
-								{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
-								{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
-								{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
-							    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
-							    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
-							    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
-							)
-						}
+						//with(obj_fase_controller){
+						//	fase = scr_descricao_inicio_fase(global.fase_atual)
+						//	ds_list_clear(info_inicio_fase)
+						//	ds_list_add(info_inicio_fase,
+						//		{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+						//		{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+						//		{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
+						//	    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+						//	    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+						//	    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
+						//	)
+						//}
 						
+						//room_goto(rm_fase)
+						//scr_iniciar_fase(global.fase_atual)
+						//show_debug_message(global.fase_atual)
+						//var fase_inicio = scr_load_game(global.fase_atual)
+						//global.estado_fase.mana_pego = fase_inicio.mana_pego
+						//show_debug_message("INICIANDO FASE: " + string(acao_vinculada));
+						
+						//with (obj_interacao)
+						//{
+						//    atualizar_visibilidade_itens();
+						//}
+						
+						global.compra = true
 						room_goto(rm_fase)
+						global.fase_atual = real(acao_vinculada) - 1
 						scr_iniciar_fase(global.fase_atual)
-						show_debug_message(global.fase_atual)
-						var fase_inicio = scr_load_game(global.fase_atual)
-						global.estado_fase.mana_pego = fase_inicio.mana_pego
-						show_debug_message("INICIANDO FASE: " + string(acao_vinculada));
-						
-						with (obj_interacao)
-						{
-						    atualizar_visibilidade_itens();
-						}
+						show_debug_message("exibir room de fase continuada de onde parou (save) no estado compra");
 					};
 
 			        // 👉 FASE

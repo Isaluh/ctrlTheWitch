@@ -183,21 +183,21 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 						//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
 						if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){
 							
-							switch(alvo_atual.variante){
-								case TIPO_EXTRA_ITEM.SACO:
-									show_debug_message("empacotar")
-									obj_saco.fazer_acao()
-								break
-							}
-							
 							if(alvo_atual.minigame != noone){
 								show_debug_message("com minigame")
 								//se erro -> tira da lista e exit;
 								exit;
+							}else if(alvo_atual.tempo.max != 0){
+								//itens extras
+								
+								switch(alvo_atual.variante){
+									case TIPO_EXTRA_ITEM.SACO:
+										show_debug_message("empacotar")
+										obj_saco.fazer_acao()
+									break
+								}
 							}
 						}
-						
-						
 						
 						// comportamento normal (item → inventário)
 						if(ds_list_size(global.inventario) < global.slots){
@@ -247,7 +247,7 @@ function adicionar_alvo(novo_alvo)
     ds_list_add(alvos_lista, novo_alvo);
 }
 
-if (global.estado_atual_jogo == ESTADO_JOGO.PAUSE)
+if (global.estado_atual_jogo == ESTADO_JOGO.PAUSE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME)
 {
     path_speed = 0;
 }

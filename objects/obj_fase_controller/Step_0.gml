@@ -1,6 +1,19 @@
-//if (global.estado_atual_jogo != ESTADO_JOGO.FASE) exit;
-
-//pausar o jogo la tras
+if(global.compra){
+	global.estado_atual_jogo = ESTADO_JOGO.COMPRA
+		
+	ds_list_clear(info_compra_fase);
+	ds_list_add(info_compra_fase,
+		{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
+		{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+		{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+	)
+	scr_melhorias();
+	with(obj_interacao){
+		if(tipo_interacao == TIPO_INTERACAO.ITEM){
+			palavra.visivel = false
+		}
+	}
+}
 
 function fase_ir_para(alvo){
 	if (alvo == "Menu") {
@@ -92,8 +105,13 @@ function acao_melhoria(alvo){
 				show_debug_message("finalizar jogo")
 			}else{
 				global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-				global.fase_atual += 1
-				if(global.fase_maxima < global.fase_atual) global.fase_maxima = global.fase_atual
+				if(global.compra){
+					global.compra = false
+				}else{
+					if(global.fase_maxima > global.fase_atual){
+						global.fase_atual += 1
+					}
+				}
 				
 				fase = scr_descricao_inicio_fase(global.fase_atual)
 				ds_list_clear(info_inicio_fase)
@@ -118,75 +136,56 @@ function acao_melhoria(alvo){
 	
 }
 
-//Tempo
-//if (global.estado_atual_jogo == ESTADO_JOGO.FASE) {
-//    global.estado_fase.tempo_correndo += delta_time / 1000000;
-
-//    var tempo_total = global.fases[global.fase_atual].tempo;
-//    var tempo_passado = global.estado_fase.tempo_correndo;
-//    var tempo_restante = max(0, tempo_total - tempo_passado);
-
-//	//se tempo acabar e n tiver mais nenhum npc na tela, fim fase (tempo acabou n libera mais npc)
-//    if (tempo_restante <= 0 && !instance_exists(obj_npc_parent)) {
-        
-//        global.estado_atual_jogo = ESTADO_JOGO.FIM_FASE;
-//        // funções de finalização, mostrar tela de fim, sei lá.
-//    }
-//}
-
-if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
+if (global.estado_atual_jogo == ESTADO_JOGO.FASE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME)
 {
-    global.estado_fase.tempo_correndo += delta_time / 1000000;
+	
+	var objetivo = global.fases[global.fase_atual].mana_objetivo;
 
-    var tempo_limite = global.fases[global.fase_atual].tempo;
-    var tempo_total = global.estado_fase.tempo_correndo;
-
-    // tempo visual da HUD
-    global.estado_fase.tempo_restante = max(0, tempo_limite - tempo_total);
-
-    // impede novos NPCs
-    if (tempo_total >= tempo_limite)
-    {
-        global.estado_fase.spawn_encerrado = true;
-    }
-
-    // acabou tudo
-    if (global.estado_fase.spawn_encerrado
-    && !instance_exists(obj_npc_parent))
-    {
-        scr_finalizar_fase();
-    }
-}
-
-if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
-{
-    var objetivo = global.fases[global.fase_atual].mana_objetivo;
-    
-    // velocidade de enchimento (mana por segundo)
-    //var velocidade = objetivo / 5; // enche em 5 segundos
-    
-    //global.estado_fase.mana_pego += velocidade * (delta_time / 1000000);
-    
     // trava no máximo
     if (global.estado_fase.mana_pego > objetivo)
         global.estado_fase.mana_pego = objetivo;
-		
-	// ===== animação suave =====
-    var alvo = global.estado_fase.mana_pego;
-    var velocidade = 10;
 
-    mana_visual = lerp(
-        mana_visual,
-        alvo,
-        velocidade * (delta_time / 1000000)
-    );
-
-    // trava final
-    if (abs(mana_visual - alvo) < 0.01)
+    // Só atualiza o tempo da fase se NÃO estiver no minigame
+    if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
     {
-        mana_visual = alvo;
+        global.estado_fase.tempo_correndo += delta_time / 1000000;
+
+        var tempo_limite = global.fases[global.fase_atual].tempo;
+        var tempo_total = global.estado_fase.tempo_correndo;
+
+        // tempo visual da HUD
+        global.estado_fase.tempo_restante = max(0, tempo_limite - tempo_total);
+
+        // impede novos NPCs
+        if (tempo_total >= tempo_limite)
+        {
+            global.estado_fase.spawn_encerrado = true;
+        }
+
+        // acabou tudo
+        if (global.estado_fase.spawn_encerrado
+        && !instance_exists(obj_npc_parent))
+        {
+            scr_finalizar_fase();
+        }
+		
+		var alvo = global.estado_fase.mana_pego;
+        var velocidade = 10;
+
+        mana_visual = lerp(
+            mana_visual,
+            alvo,
+            velocidade * (delta_time / 1000000)
+        );
+
+        // trava final
+        if (abs(mana_visual - alvo) < 0.01)
+        {
+            mana_visual = alvo;
+        }
     }
 }
+
 
 function scr_montar_info_fim_fase()
 {

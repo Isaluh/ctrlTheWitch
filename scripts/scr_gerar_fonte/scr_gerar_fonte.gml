@@ -34,8 +34,6 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
         color = (_color != c_white) ? _color : c_white;
         contorno = true;
     }
-	
-	show_debug_message(string(_text) + " -> " + string(_alinhamento == fa_left))
 
     draw_set_font(font);
 

@@ -21,3 +21,5 @@ atualizar_visibilidade_itens_extra()
 
 saco_aberto = false
 itens_selecionados = []
+
+info_minigame = ds_list_create()

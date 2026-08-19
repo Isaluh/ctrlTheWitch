@@ -2,11 +2,12 @@ event_inherited();
 
 if (saco_aberto)
 {
-	
-	var cx = display_get_gui_width() / 2;
+    var cx = display_get_gui_width() / 2;
     var cy = display_get_gui_height() / 2;
-	depth = -10
-	draw_sprite_ext(
+
+    depth = -10;
+
+    draw_sprite_ext(
         spr_quadro,
         10,
         cx,
@@ -17,14 +18,14 @@ if (saco_aberto)
         c_white,
         1
     );
-	
-    //// =========================
-    //// CONFIGURAÇÃO
-    //// =========================
+
+    // =========================
+    // CONFIGURAÇÃO
+    // =========================
 
     var total_slots = global.slots;
-	//var total_slots = 12;
-	var por_linha = 6;
+    var por_linha = 6;
+
     var slot_tamanho = sprite_get_width(spr_inventario) * 0.5;
     var espacamento = slot_tamanho + 8;
 
@@ -34,12 +35,17 @@ if (saco_aberto)
     var altura = linhas * espacamento + 100;
 
 
-    //// =========================
-    //// POSIÇÃO DOS SLOTS
-    //// =========================
+    // =========================
+    // POSIÇÃO DOS SLOTS
+    // =========================
 
     var inicio_x = cx - largura / 2 + espacamento / 2;
     var inicio_y = cy - altura / 2 + espacamento;
+
+
+    // =========================
+    // SLOTS
+    // =========================
 
     for (var i = 0; i < total_slots; i++)
     {
@@ -49,9 +55,12 @@ if (saco_aberto)
         var x_slot = inicio_x + coluna * espacamento;
         var y_slot = inicio_y + linha * espacamento;
 
-    //    // =========================
-    //    // SLOT
-    //    // =========================
+        var selecionado = slot_selecionado(i);
+
+
+        // =========================
+        // SLOT
+        // =========================
 
         draw_sprite_ext(
             spr_inventario,
@@ -61,12 +70,15 @@ if (saco_aberto)
             0.5,
             0.5,
             0,
-            c_white,
+            selecionado
+                ? make_color_rgb(133,95,226)
+                : c_white,
             1
         );
 
+
         // =========================
-        // ITEM, SE EXISTIR
+        // ITEM
         // =========================
 
         if (i < ds_list_size(global.inventario))
@@ -79,7 +91,10 @@ if (saco_aberto)
             var slot_w = sprite_get_width(spr_inventario) * 0.5;
             var slot_h = sprite_get_height(spr_inventario) * 0.5;
 
-            var escala = min(slot_w / spr_w, slot_h / spr_h) * 0.5;
+            var escala = min(
+                slot_w / spr_w,
+                slot_h / spr_h
+            ) * 0.5;
 
             draw_sprite_ext(
                 item.sprite,
@@ -94,78 +109,58 @@ if (saco_aberto)
             );
         }
 
+
         // =========================
-        // NÚMERO
+        // NÚMERO DO SLOT
         // =========================
 
         draw_set_halign(fa_center);
         draw_set_valign(fa_middle);
 
-        scr_gerar_fonte(
-            string(i + 1),
-            x_slot + 7,
-            y_slot + 40,
-            TIPO_FONTE.ACAO,
-            keyboard_check_pressed(ord(i + 1))
-	        ? make_color_rgb(133,95,226)
-	        : c_white
-        );
-		
-		var selecionado = slot_selecionado(i);
+        // Procura a ação correspondente
+        // a este slot dentro da lista
+        if (i < ds_list_size(info_minigame) - 2)
+        {
+            var info = info_minigame[| i];
 
-		if (selecionado)
-		{
-		    draw_sprite_ext(
-		        spr_inventario,
-		        0,
-		        x_slot + 5,
-		        y_slot + 5,
-		        0.5,
-		        0.5,
-		        0,
-		        make_color_rgb(133,95,226),
-		        1
-		    );
-		}
-		else
-		{
-		    draw_sprite_ext(
-		        spr_inventario,
-		        0,
-		        x_slot + 5,
-		        y_slot + 5,
-		        0.5,
-		        0.5,
-		        0,
-		        c_white,
-		        1
-		    );
-		}
+            scr_gerar_fonte(
+                info.texto,
+                x_slot + 7,
+                y_slot + 40,
+                info.variacao,
+                keyboard_check_pressed(ord(i + 1))
+                    ? make_color_rgb(133,95,226)
+                    : c_white
+            );
+        }
     }
 
+
     // =========================
-    // SAIR / CONTINUAR
+    // AÇÕES FIXAS
     // =========================
 
-    scr_gerar_fonte(
-        "Sair",
-        cx + 68,
-        cy + 184,
-        TIPO_FONTE.ACAO,
-		c_white,
-		fa_center,
-		"Sair",
-        global.digitado
-    );
+    var total_acoes = ds_list_size(info_minigame);
 
-    scr_gerar_fonte(
-        "Empacotar",
-        cx + 218,
-        cy + 184,
-        TIPO_FONTE.ACAO,
-        c_white,
-		fa_center,
-		"Empacotar",
-        global.digitado
-    );
+    for (var i = 0; i < total_acoes; i++)
+    {
+        var info = info_minigame[| i];
+
+        // Os primeiros itens são os slots.
+        // Aqui desenhamos apenas as ações
+        // que possuem posição definida.
+        if (info.x != 0 && info.y != 0)
+        {
+            scr_gerar_fonte(
+                info.texto,
+                display_get_gui_width() * info.x,
+                display_get_gui_height() * info.y,
+                info.variacao,
+                c_white,
+                fa_center,
+                info.acao,
+                global.digitado
+            );
+        }
+    }
 }

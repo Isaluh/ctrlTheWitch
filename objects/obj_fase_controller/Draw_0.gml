@@ -340,39 +340,36 @@ if (estado == ESTADO_JOGO.COMPRA)
 
 
 // ===== VELA DE TEMPO =====
-if (estado == ESTADO_JOGO.FASE) {
-    var tempo_total = global.fases[global.fase_atual].tempo;
-    var tempo_passado = global.estado_fase.tempo_correndo;
-    var tempo_restante = max(0, tempo_total - tempo_passado);
+if (estado != ESTADO_JOGO.FASE && estado != ESTADO_JOGO.MINIGAME) exit;
 
-    var texto_tempo = scr_tempo_formatado(tempo_restante);
+var tempo_total = global.fases[global.fase_atual].tempo;
+var tempo_passado = global.estado_fase.tempo_correndo;
+var tempo_restante = max(0, tempo_total - tempo_passado);
 
-    var vela_x = 29;               
-    var vela_y = 213;              
-    var vela_largura = 60;        
-    var vela_altura = 300;        
+var texto_tempo = scr_tempo_formatado(tempo_restante);
 
-    var proporcao_restante = tempo_restante / tempo_total;
-    var altura_visivel = vela_altura * proporcao_restante;
+var vela_x = 29;               
+var vela_y = 213;              
+var vela_largura = 60;        
+var vela_altura = 300;        
 
-    draw_sprite_stretched(
-        spr_vela_tempo, 0,
-        vela_x,
-        vela_y + (vela_altura - altura_visivel),
-        vela_largura,
-        altura_visivel
-    );
+var proporcao_restante = tempo_restante / tempo_total;
+var altura_visivel = vela_altura * proporcao_restante;
 
-    draw_set_font(fnt_primaria);
-    draw_set_color(c_white);
-    draw_set_halign(fa_center);
-    draw_set_valign(fa_top);
-    draw_text(vela_x + vela_largura * 0.5, vela_y + vela_altura + 10, texto_tempo);
-}
+draw_sprite_stretched(
+    spr_vela_tempo, 0,
+    vela_x,
+    vela_y + (vela_altura - altura_visivel),
+    vela_largura,
+    altura_visivel
+);
 
+draw_set_font(fnt_primaria);
+draw_set_color(c_white);
+draw_set_halign(fa_center);
+draw_set_valign(fa_top);
+draw_text(vela_x + vela_largura * 0.5, vela_y + vela_altura + 10, texto_tempo);
 
-// ===== MANA DURANTE A FASE =====
-if (global.estado_atual_jogo != ESTADO_JOGO.FASE) exit;
 
 var margem = 32;
 var largura = 300;

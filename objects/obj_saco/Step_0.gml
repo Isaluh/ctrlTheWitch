@@ -1,38 +1,92 @@
 event_inherited();
 
 function fazer_acao(){
-	//vai abrir o inventário na tela no meio com numeros e vai selecionar os numeros que quiser
 	saco_aberto = true
 	global.estado_atual_jogo = ESTADO_JOGO.MINIGAME
 	
+	// limpa ações anteriores
+    ds_list_clear(info_minigame);
+
+    // =================================
+    // SLOTS DO INVENTÁRIO
+    // =================================
+
+    var total_itens = global.slots;
+
+    for (var i = 0; i < total_itens; i++)
+    {
+        var tecla = string(i + 1);
+
+        ds_list_add(
+            info_minigame,
+            {
+                texto: tecla,
+                x: 0,
+                y: 0,
+                variacao: TIPO_FONTE.ACAO,
+                acao: tecla
+            }
+        );
+    }
+
+    // =================================
+    // AÇÕES FIXAS
+    // =================================
+
+    ds_list_add(
+        info_minigame,
+        {
+            texto: "Sair",
+            x: 0.616,
+            y: 0.767,
+            variacao: TIPO_FONTE.ACAO,
+            acao: "Sair"
+        }
+    );
+
+    ds_list_add(
+        info_minigame,
+        {
+            texto: "Empacotar",
+            x: 0.718,
+            y: 0.767,
+            variacao: TIPO_FONTE.ACAO,
+            acao: "Empacotar"
+        }
+    );
 }
 
 if(saco_aberto)
 {
-	switch (global.digitado)
-    {
-        case "Empacotar":
-            // fazer próxima etapa
-        break;
+	var tecla = keyboard_lastchar;
+	keyboard_lastchar = "";
 
-        case "Sair":
-            itens_selecionados = [];
-            saco_aberto = false;
-            global.estado_atual_jogo = ESTADO_JOGO.FASE;
-        break;
-    }
+	//switch (global.digitado)
+    //{
+    //    case "Empacotar":
+    //        // fazer próxima etapa
+    //    break;
+
+    //    case "Sair":
+    //        itens_selecionados = [];
+    //        saco_aberto = false;
+    //        global.estado_atual_jogo = ESTADO_JOGO.FASE;
+    //    break;
+    //}
 
     // =========================
     // SELEÇÃO DOS SLOTS
     // =========================
 
-    if (global.digitado != "")
+    if (tecla != "")
     {
-        var numero = real(global.digitado);
+        var numero = real(keyboard_lastchar);
+		show_debug_message("numero pego: " + string(numero))
 
         // garante que realmente é um número válido
         if (numero >= 1 && numero <= global.slots)
         {
+			show_debug_message("dentro de slots")
             var indice = numero - 1;
 
             // Só seleciona se ainda não estiver selecionado
@@ -49,7 +103,7 @@ if(saco_aberto)
 
             // MUITO IMPORTANTE:
             // limpar depois de processar o número
-            global.digitado = "";
+            keyboard_lastchar = "";
         }
     }
 }
@@ -58,32 +112,3 @@ function slot_selecionado(_indice)
 {
     return array_contains(itens_selecionados, _indice);
 }
-
-
-//function selecionar_item(_index)
-//{
-//    if (_index >= ds_list_size(global.inventario))
-//        return;
-
-//    // Já selecionado? Não adiciona novamente
-//    for (var i = 0; i < array_length(itens_selecionados); i++)
-//    {
-//        if (itens_selecionados[i] == _index)
-//        {
-//            return;
-//        }
-//    }
-
-//    array_push(itens_selecionados, _index);
-//}
-
-//function item_selecionado(_index)
-//{
-//    for (var i = 0; i < array_length(itens_selecionados); i++)
-//    {
-//        if (itens_selecionados[i] == _index)
-//            return true;
-//    }
-
-//    return false;
-//}
