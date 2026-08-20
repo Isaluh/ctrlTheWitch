@@ -1,11 +1,17 @@
 event_inherited();
 
 function fazer_acao(){
+	
+	if(possivel_pegar) {
+		possivel_pegar = false
+		exit
+	}
+	
 	saco_aberto = true
 	global.estado_atual_jogo = ESTADO_JOGO.MINIGAME
 	
 	// limpa ações anteriores
-    ds_list_clear(info_minigame);
+    ds_list_clear(global.info_minigame);
 
     // =================================
     // SLOTS DO INVENTÁRIO
@@ -16,15 +22,17 @@ function fazer_acao(){
     for (var i = 0; i < total_itens; i++)
     {
         var tecla = string(i + 1);
+		var tem_item = i < ds_list_size(global.inventario);
 
         ds_list_add(
-            info_minigame,
+            global.info_minigame,
             {
                 texto: tecla,
                 x: 0,
                 y: 0,
                 variacao: TIPO_FONTE.ACAO,
-                acao: tecla
+                acao: tecla,
+				bloqueada: !tem_item
             }
         );
     }
@@ -34,81 +42,117 @@ function fazer_acao(){
     // =================================
 
     ds_list_add(
-        info_minigame,
+        global.info_minigame,
         {
             texto: "Sair",
-            x: 0.616,
-            y: 0.767,
+            x: 0.547,
+            y: 0.74,
             variacao: TIPO_FONTE.ACAO,
             acao: "Sair"
         }
     );
 
     ds_list_add(
-        info_minigame,
+        global.info_minigame,
         {
             texto: "Empacotar",
-            x: 0.718,
-            y: 0.767,
+            x: 0.66,
+            y: 0.74,
             variacao: TIPO_FONTE.ACAO,
             acao: "Empacotar"
         }
     );
 }
 
-if(saco_aberto)
-{
-	var tecla = keyboard_lastchar;
-	keyboard_lastchar = "";
+function opcoes(alvo){
+	
+	show_debug_message("estou em opcoes com alvo em: " + string(alvo))
+	
+	switch(alvo){
+		case "Empacotar":
+            // fazer próxima etapa
+			em_tempo = true;
+			palavra.bloqueada = true
+		    possivel_pegar = false;
 
-	//switch (global.digitado)
-    //{
-    //    case "Empacotar":
-    //        // fazer próxima etapa
-    //    break;
+		    // Reseta o cronômetro
+		    tempo.correndo = tempo.max;
+			
+			//salvar os itens de cada slot selecionado e excluir de inventario, pq tecnicamente eles estao dentro do saco
+			for (var i = array_length(itens_selecionados) - 1; i >= 0; i--)
+			{
+			    var numero_slot = itens_selecionados[i];
+			    var indice = numero_slot - 1;
 
-    //    case "Sair":
-    //        itens_selecionados = [];
-    //        saco_aberto = false;
-    //        global.estado_atual_jogo = ESTADO_JOGO.FASE;
-    //    break;
-    //}
+			    if (indice >= 0 && indice < ds_list_size(global.inventario))
+			    {
+			        var item = global.inventario[| indice];
 
-    // =========================
-    // SELEÇÃO DOS SLOTS
-    // =========================
+			        // Mantém a ordem original
+			        array_insert(itens_no_saco, 0, item);
 
-    if (tecla != "")
+			        // Tira do inventário
+			        ds_list_delete(global.inventario, indice);
+			    }
+			}
+
+		    // Aqui você pode fechar o menu do saco
+		    opcoes("Sair")
+        return;
+
+        case "Sair":
+            itens_selecionados = [];
+            saco_aberto = false;
+            global.estado_atual_jogo = ESTADO_JOGO.FASE;
+        return;
+	}
+
+    var numero = real(alvo);
+	show_debug_message("numero slot selecionado: " + string(numero))
+
+    if (numero < 1 || numero > global.slots)
+        return;
+
+    var indice = numero - 1;
+
+    if (indice >= ds_list_size(global.inventario))
     {
-        var numero = real(keyboard_lastchar);
-		show_debug_message("numero pego: " + string(numero))
-
-        // garante que realmente é um número válido
-        if (numero >= 1 && numero <= global.slots)
-        {
-			show_debug_message("dentro de slots")
-            var indice = numero - 1;
-
-            // Só seleciona se ainda não estiver selecionado
-            var pos = array_find_index(itens_selecionados, indice);
-
-            if (pos == -1)
-            {
-                array_push(itens_selecionados, indice);
-            }
-            else
-            {
-                array_delete(itens_selecionados, pos, 1);
-            }
-
-            // MUITO IMPORTANTE:
-            // limpar depois de processar o número
-            keyboard_lastchar = "";
-        }
+        show_debug_message("slot vazio, seleção bloqueada");
+        return;
     }
+
+    var pos = -1;
+
+	for (var s = 0; s < array_length(itens_selecionados); s++)
+	{
+	    if (itens_selecionados[s] == numero)
+	    {
+	        pos = s;
+	        break;
+	    }
+	}
+
+	if (pos == -1)
+	{
+	    array_push(itens_selecionados, numero);
+		show_debug_message("tamanho selecionado: " + string(array_length(itens_selecionados)))
+	}
+	else
+	{
+	    array_delete(itens_selecionados, pos, 1);
+	}
 }
 
-function slot_selecionado(_indice)
+if (em_tempo)
 {
-    return array_contains(itens_selecionados, _indice);
+    tempo.correndo -= delta_time / 1000000;
+
+    if (tempo.correndo <= 0)
+    {
+        tempo.correndo = 0;
+
+        em_tempo = false;
+        possivel_pegar = true;
+		palavra.bloqueada = false
+    }
 }

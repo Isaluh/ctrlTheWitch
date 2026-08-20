@@ -192,17 +192,29 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 								
 								switch(alvo_atual.variante){
 									case TIPO_EXTRA_ITEM.SACO:
-										show_debug_message("empacotar")
-										obj_saco.fazer_acao()
+										if(obj_saco.possivel_pegar){
+											// comportamento normal (item → inventário)
+											if(ds_list_size(global.inventario) < global.slots){
+												ds_list_add(global.inventario, alvo_atual);
+											}
+											obj_saco.possivel_pegar = false
+										}else{
+											obj_saco.fazer_acao()
+										}
 									break
+								}
+							}else{
+								// comportamento normal (item → inventário)
+								if(ds_list_size(global.inventario) < global.slots){
+									ds_list_add(global.inventario, alvo_atual);
 								}
 							}
 						}
 						
-						// comportamento normal (item → inventário)
-						if(ds_list_size(global.inventario) < global.slots){
-							ds_list_add(global.inventario, alvo_atual);
-						}
+						//// comportamento normal (item → inventário)
+						//if(ds_list_size(global.inventario) < global.slots){
+						//	ds_list_add(global.inventario, alvo_atual);
+						//}
 					}
 				
 					scr_devolver_palavra(alvo_atual.palavra.texto);

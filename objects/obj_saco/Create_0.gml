@@ -21,5 +21,8 @@ atualizar_visibilidade_itens_extra()
 
 saco_aberto = false
 itens_selecionados = []
+em_tempo = false
+possivel_pegar = false
+itens_no_saco = [];
 
-info_minigame = ds_list_create()
+global.info_minigame = ds_list_create()

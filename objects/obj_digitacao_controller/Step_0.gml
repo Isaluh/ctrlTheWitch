@@ -128,7 +128,8 @@ if (global.alvo == noone)
             break;
 
         case ESTADO_JOGO.MINIGAME:
-            show_debug_message("MINIGAME ativo");
+			//so tem 1
+			passar_por_lista(global.info_minigame, tentativa, lista_teste)
             break;
 
         case ESTADO_JOGO.PAUSE:
@@ -184,8 +185,19 @@ if (global.alvo == noone)
 			var p = global.alvo;
 		    if (global.digitado == p)
 		    {
-				show_debug_message("ja acabou e passou")
 		        with(obj_menu){menu_ir_para(p)}
+
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+		    }	
+		}
+		
+		if(global.estado_atual_jogo == ESTADO_JOGO.MINIGAME){
+			var p = global.alvo;
+		    if (global.digitado == p)
+		    {
+		        with(obj_saco){opcoes(p)}
 
 		        global.digitado = "";
 		        global.alvo = noone;
@@ -415,7 +427,34 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.MINIGAME:
-        show_debug_message("MINIGAME ativo");
+        p = global.alvo;
+	
+	    if (global.digitado == p)
+	    {
+	        with(obj_saco){opcoes(p)}
+
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_saco){opcoes(p)}
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
+		
         break;
 
     case ESTADO_JOGO.PAUSE:
@@ -423,7 +462,6 @@ switch (global.estado_atual_jogo) {
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";
@@ -454,7 +492,6 @@ switch (global.estado_atual_jogo) {
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";
@@ -485,7 +522,6 @@ switch (global.estado_atual_jogo) {
 
 	    if (global.digitado == p)
 	    {
-			show_debug_message("ja acabou e passou")
 	        with(obj_menu){menu_ir_para(p)}
 
 	        global.digitado = "";

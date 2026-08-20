@@ -49,13 +49,24 @@ if (saco_aberto)
 
     for (var i = 0; i < total_slots; i++)
     {
+		var numero_slot = i + 1;
+		
         var coluna = i mod por_linha;
         var linha = i div por_linha;
 
         var x_slot = inicio_x + coluna * espacamento;
         var y_slot = inicio_y + linha * espacamento;
 
-        var selecionado = slot_selecionado(i);
+        var selecionado = false;
+
+		for (var s = 0; s < array_length(itens_selecionados); s++)
+		{
+		    if (itens_selecionados[s] == numero_slot)
+		    {
+		        selecionado = true;
+		        break;
+		    }
+		}
 
 
         // =========================
@@ -71,7 +82,7 @@ if (saco_aberto)
             0.5,
             0,
             selecionado
-                ? make_color_rgb(133,95,226)
+                ? make_color_rgb(150,116,237)
                 : c_white,
             1
         );
@@ -119,19 +130,24 @@ if (saco_aberto)
 
         // Procura a ação correspondente
         // a este slot dentro da lista
-        if (i < ds_list_size(info_minigame) - 2)
+        if (i < ds_list_size(global.info_minigame) - 2)
         {
-            var info = info_minigame[| i];
+            var info = global.info_minigame[| i];
 
             scr_gerar_fonte(
                 info.texto,
                 x_slot + 7,
                 y_slot + 40,
                 info.variacao,
-                keyboard_check_pressed(ord(i + 1))
+                keyboard_check_pressed(ord(string(numero_slot)))
                     ? make_color_rgb(133,95,226)
-                    : c_white
+                    : c_white,
+				fa_center,
+				info.texto,
+				global.digitado,
+				variable_struct_exists(info, "bloqueada") ? info.bloqueada : false
             );
+			// || global.inventario[| i].sprite == obj_saco (tem q bloquear se for saco)
         }
     }
 
@@ -140,11 +156,11 @@ if (saco_aberto)
     // AÇÕES FIXAS
     // =========================
 
-    var total_acoes = ds_list_size(info_minigame);
+    var total_acoes = ds_list_size(global.info_minigame);
 
     for (var i = 0; i < total_acoes; i++)
     {
-        var info = info_minigame[| i];
+        var info = global.info_minigame[| i];
 
         // Os primeiros itens são os slots.
         // Aqui desenhamos apenas as ações
@@ -159,8 +175,48 @@ if (saco_aberto)
                 c_white,
                 fa_center,
                 info.acao,
-                global.digitado
+                global.digitado,
+				info.texto == "Empacotar" && array_length(itens_selecionados) == 0
             );
         }
     }
+}
+
+if (em_tempo)
+{
+    var barra_largura = 60;
+    var barra_altura = 8;
+
+    var perc = clamp(
+        tempo.correndo / tempo.max,
+        0,
+        1
+    );
+
+    var bx_barra = x - barra_largura * 0.5;
+    var by_barra = y - 70;
+
+    // Fundo
+    draw_set_color(c_black);
+
+    draw_rectangle(
+        bx_barra - 1,
+        by_barra - 1,
+        bx_barra + barra_largura + 1,
+        by_barra + barra_altura + 1,
+        false
+    );
+
+    // Preenchimento
+    draw_set_color(c_yellow);
+
+    draw_rectangle(
+        bx_barra,
+        by_barra,
+        bx_barra + barra_largura * perc,
+        by_barra + barra_altura,
+        false
+    );
+
+    draw_set_color(c_white);
 }
