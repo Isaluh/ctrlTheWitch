@@ -46,8 +46,11 @@ var spawn_duplo = false;
 if (progresso > 0.4 && npc_restantes > 1)
 {
     var chance = lerp(5, fase.npc_spawn_duplo_chance, progresso);
-    if (irandom(50) < chance)
-        spawn_duplo = true;
+    if (irandom(50) < chance){
+		spawn_duplo = true;
+		show_debug_message("SPAWN DUPLO")
+	}
+        
 }
 
 if (spawn_duplo)
@@ -144,11 +147,7 @@ function pegar_parada_livre(tipo_spawn, obj_npc)
         {
 			if(objeto_npc_spawn == obj_entregador && ehEntrega){
 				array_push(livres, id);
-				break
-			}
-			
-			// Apenas paradas únicas ou mesas pequenas
-            if (variante == TIPO_PARADA.UNICA && !ehAssento && !ehEntrega){
+			}else if (variante == TIPO_PARADA.UNICA && !ehAssento && !ehEntrega && objeto_npc_spawn != obj_entregador){
                 array_push(livres, id);
 			}
             else if (variante == TIPO_PARADA.MESA && array_length(subParadas) == 1){
@@ -192,13 +191,101 @@ function pegar_parada_livre(tipo_spawn, obj_npc)
     return livres[irandom(array_length(livres) - 1)];
 }
 
+//function spawn_npc(tipo_spawn, obj_npc, mesa_alvo = undefined)
+//{
+//    //show_debug_message("Spawnando NPC do tipo: " + tipo_spawn);
+//    var parada;
+//	if (tipo_spawn == "duplo" && !is_undefined(mesa_alvo))
+//    {
+//        // pega um assento livre da mesa
+//        var assentos = mesa_alvo.subParadas;
+
+//        for (var i = 0; i < array_length(assentos); i++)
+//        {
+//            var a = assentos[i];
+
+//            if (instance_exists(a) && a.disponivel)
+//            {
+//                parada = a;
+//                break;
+//            }
+//        }
+//    }
+//    else {
+//        parada = pegar_parada_livre(tipo_spawn, obj_npc);
+
+//		if (parada == noone && obj_npc == obj_entregador)
+//		{
+//		    show_debug_message(
+//		        "Entregador sem parada de entrega. Trocando NPC."
+//		    );
+
+
+//		    var tipo_substituto =
+//		        escolher_tipo_npc_sem_entregador();
+
+
+//		    // Existe outro tipo de NPC disponível
+//		    if (tipo_substituto != noone)
+//		    {
+//		        obj_npc =
+//		            scr_get_obj_por_tipo_npc(
+//		                tipo_substituto
+//		            );
+
+
+//		        parada =
+//		            pegar_parada_livre(
+//		                "normal",
+//		                obj_npc
+//		            );
+
+
+//		        show_debug_message(
+//		            "Entregador substituído por outro NPC."
+//		        );
+//		    }
+//		}
+
+//	    if (parada == noone)
+//	    {
+//	        return;
+//	    }
+
+//	    var npc = instance_create_layer(0, 0, "npcs", obj_npc);
+//		npc.x = npc.spawn_x
+//		npc.y = npc.spawn_y
+	
+//	    npc.parada = parada;
+//	    npc.visivel = true;
+//	    parada.disponivel = false;
+//	    parada.npcAtual = npc;
+	
+//		if (parada.ehAssento)
+//		{
+//		    parada.paradaPai.disponivel = false;
+//		}
+
+//	    npc.estado = ESTADO_NPC.INDO_PARADA;
+
+//	    npc_restantes--;
+//	    npc_vivos++;
+
+//	    //show_debug_message("NPC spawnado. Restam " + string(npc_restantes) + " NPCs.");
+//	}
+//}
+
 function spawn_npc(tipo_spawn, obj_npc, mesa_alvo = undefined)
 {
-    //show_debug_message("Spawnando NPC do tipo: " + tipo_spawn);
-    var parada;
-	if (tipo_spawn == "duplo" && !is_undefined(mesa_alvo))
+    var parada = noone;
+
+
+    // =========================================================
+    // DESCOBRIR PARADA
+    // =========================================================
+
+    if (tipo_spawn == "duplo" && !is_undefined(mesa_alvo))
     {
-        // pega um assento livre da mesa
         var assentos = mesa_alvo.subParadas;
 
         for (var i = 0; i < array_length(assentos); i++)
@@ -212,37 +299,115 @@ function spawn_npc(tipo_spawn, obj_npc, mesa_alvo = undefined)
             }
         }
     }
-    else {
-        parada = pegar_parada_livre(tipo_spawn, obj_npc);
+    else
+    {
+        parada = pegar_parada_livre(
+            "normal",
+            obj_npc
+        );
 
-		//show_debug_message(parada.ehAssento)
-		//show_debug_message(parada.area_x)
-	    if (parada == noone)
-	    {
-	        //show_debug_message("Nenhuma parada livre disponível para spawn de NPC");
-	        return;
-	    }
 
-	    var npc = instance_create_layer(0, 0, "npcs", obj_npc);
-		npc.x = npc.spawn_x
-		npc.y = npc.spawn_y
-	
-	    npc.parada = parada;
-	    npc.visivel = true;
-	    parada.disponivel = false;
-		//show_debug_message(parada.disponivel)
-	    parada.npcAtual = npc;
-	
-		if (parada.ehAssento)
-		{
-		    parada.paradaPai.disponivel = false;
-		}
+        // -----------------------------------------------------
+        // ENTREGADOR SEM PARADA
+        // -----------------------------------------------------
 
-	    npc.estado = ESTADO_NPC.INDO_PARADA;
+        if (parada == noone && obj_npc == obj_entregador)
+        {
+            show_debug_message(
+                "Entregador sem parada. Trocando tipo."
+            );
 
-	    npc_restantes--;
-	    npc_vivos++;
 
-	    //show_debug_message("NPC spawnado. Restam " + string(npc_restantes) + " NPCs.");
-	}
+            var tipo_substituto =
+                escolher_tipo_npc_sem_entregador();
+
+
+            if (tipo_substituto != noone)
+            {
+                obj_npc =
+                    scr_get_obj_por_tipo_npc(
+                        tipo_substituto
+                    );
+
+
+                parada =
+                    pegar_parada_livre(
+                        "normal",
+                        obj_npc
+                    );
+            }
+        }
+    }
+
+
+    // =========================================================
+    // SEM PARADA → NÃO SPAWNA
+    // =========================================================
+
+    if (parada == noone)
+    {
+        show_debug_message(
+            "Não existe parada disponível."
+        );
+
+        return;
+    }
+
+
+    // =========================================================
+    // CRIAR NPC
+    // =========================================================
+
+    var npc =
+        instance_create_layer(
+            0,
+            0,
+            "npcs",
+            obj_npc
+        );
+
+
+    npc.x = npc.spawn_x;
+    npc.y = npc.spawn_y;
+
+    npc.parada = parada;
+    npc.visivel = true;
+
+
+    // =========================================================
+    // OCUPAR PARADA
+    // =========================================================
+
+    parada.disponivel = false;
+    parada.npcAtual = npc;
+
+
+    if (parada.ehAssento)
+    {
+        parada.paradaPai.disponivel = false;
+    }
+
+
+    // =========================================================
+    // ESTADO
+    // =========================================================
+
+    npc.estado =
+        ESTADO_NPC.INDO_PARADA;
+
+
+    // =========================================================
+    // CONTADORES
+    // =========================================================
+
+    npc_restantes--;
+    npc_vivos++;
+
+
+    show_debug_message(
+        "NPC spawnado: "
+        + string(obj_npc)
+        + " | Restam: "
+        + string(npc_restantes)
+    );
 }

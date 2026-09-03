@@ -85,6 +85,7 @@ if (estado == ESTADO_JOGO.INICIO_FASE
 	                draw_x + 12,
 	                draw_y - 10,
 					TIPO_FONTE.SUBTITULO,
+					c_black
 	            );
             }
 			else if(item.desenho == "obj_mana_cortados"){
@@ -193,6 +194,7 @@ if (estado == ESTADO_JOGO.COMPRA)
         var draw_y = item.y * h;
 
 		var variacao = variable_struct_exists(item, "variacao") ? item.variacao : TIPO_FONTE.ACAO;
+		var color = variable_struct_exists(item, "color") ? item.color : c_black;
         var visivel = variable_struct_exists(item, "visivel") ? item.visivel : true;
         var bloqueada = variable_struct_exists(item, "bloqueada") ? item.bloqueada : false;
         var eh_opcao = variable_struct_exists(item, "acao");
@@ -212,7 +214,7 @@ if (estado == ESTADO_JOGO.COMPRA)
                 draw_x,
                 draw_y,
 				variacao,
-				c_white,
+				color,
 				fa_center,
 				variable_struct_exists(item, "acao") ? item.acao : "",
                 match ? global.digitado : "",
@@ -225,7 +227,8 @@ if (estado == ESTADO_JOGO.COMPRA)
                 texto,
                 draw_x,
                 draw_y,
-				variacao
+				variacao,
+				color
             );
         }
 
@@ -325,7 +328,8 @@ if (estado == ESTADO_JOGO.COMPRA)
 			        texto,
 			        draw_x,
 			        draw_y,
-					variacao
+					variacao,
+					variable_struct_exists(item, "color") ? item.color : c_white
 			    );
 			}
 

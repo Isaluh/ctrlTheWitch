@@ -5,10 +5,10 @@ tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_EXTRA_ITEM.SACO
 visivel = false
 tempo = {
-	max : 8,
-	correndo : 8
+	max : 3,
+	correndo : 3
 }
-valor = 0
+valor = 1
 
 minigame = noone
 palavra = {
@@ -21,8 +21,6 @@ atualizar_visibilidade_itens_extra()
 
 saco_aberto = false
 itens_selecionados = []
-em_tempo = false
-possivel_pegar = false
 itens_no_saco = [];
 
 global.info_minigame = ds_list_create()

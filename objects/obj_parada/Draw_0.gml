@@ -80,86 +80,235 @@ if (!ehAssento)
             largura_balao,
             altura_balao
         );
+		
+		var p = pedido.itens;
+		var qtd = array_length(p);
+		
+		if (qtd > 0)
+		{
+		    var margem = 16;
+		    var espacamento = 10;
+		    var tamanho_max_item = 28;
 
-        var p = pedido.itens;
-        var qtd = array_length(p);
+		    var eh_entregador = false;
 
-        if (qtd > 0)
-        {
-            var margem = 16;
-            var espacamento = 10;
-            var tamanho_max_item = 28;
+		    if (instance_exists(npcAtual))
+		    {
+		        eh_entregador = (npcAtual.variante == TIPO_NPC.HUMANO_ENTREGADOR);
+		    }
 
-            // =============================
-            // MAIOR ALTURA
-            // =============================
-            var maior_altura = 0;
+		    // =========================================================
+		    // 📦 PEDIDO NORMAL
+		    // =========================================================
+		    if (!eh_entregador)
+		    {
+		        var maior_altura = 0;
 
-            for (var i = 0; i < qtd; i++)
-            {
-                var h = sprite_get_height(p[i].sprite);
+		        for (var i = 0; i < qtd; i++)
+		        {
+		            var h = sprite_get_height(p[i].sprite);
 
-                if (h > maior_altura)
-                    maior_altura = h;
-            }
+		            if (h > maior_altura)
+		                maior_altura = h;
+		        }
 
-            // =============================
-            // SCALE
-            // =============================
-            var scale = tamanho_max_item / maior_altura;
+		        var scale = tamanho_max_item / maior_altura;
 
-            // =============================
-            // LARGURA TOTAL
-            // =============================
-            var largura_itens = 0;
+		        var largura_itens = 0;
 
-            for (var i = 0; i < qtd; i++)
-            {
-                var spr = p[i].sprite;
+		        for (var i = 0; i < qtd; i++)
+		        {
+		            var spr = p[i].sprite;
 
-                largura_itens += sprite_get_width(spr) * scale;
+		            largura_itens += sprite_get_width(spr) * scale;
 
-                if (i > 0)
-                    largura_itens += espacamento;
-            }
+		            if (i > 0)
+		                largura_itens += espacamento;
+		        }
 
-            // =============================
-            // AJUSTE BALÃO
-            // =============================
-            largura_balao = largura_itens + margem * 2;
+		        largura_balao = largura_itens + margem * 2;
 
-            bx = x - largura_balao / 2;
+		        bx = x - largura_balao / 2;
 
-            // =============================
-            // POSIÇÃO INICIAL
-            // =============================
-            var pos_x = bx + (largura_balao - largura_itens) / 2;
+		        var pos_x = bx + (largura_balao - largura_itens) / 2;
 
-            // =============================
-            // DESENHAR ITENS
-            // =============================
-            for (var i = 0; i < qtd; i++)
-            {
-                var spr = p[i].sprite;
+		        for (var i = 0; i < qtd; i++)
+		        {
+		            var spr = p[i].sprite;
 
-                var item_w = sprite_get_width(spr) * scale;
-                var item_h = sprite_get_height(spr) * scale;
+		            var item_w = sprite_get_width(spr) * scale;
+		            var item_h = sprite_get_height(spr) * scale;
 
-                draw_sprite_ext(
-                    spr,
-                    0,
-                    pos_x + item_w * 0.5,
-                    by + altura_balao * 0.5,
-                    scale,
-                    scale,
-                    0,
-                    c_white,
-                    1
-                );
+		            draw_sprite_ext(
+		                spr,
+		                0,
+		                pos_x + item_w * 0.5,
+		                by + altura_balao * 0.5,
+		                scale,
+		                scale,
+		                0,
+		                c_white,
+		                1
+		            );
 
-                pos_x += item_w + espacamento;
-            }
-        }
+		            pos_x += item_w + espacamento;
+		        }
+		    }
+			else
+			{
+			    // =========================================================
+			    // 📦 ENTREGADOR
+			    // =========================================================
+
+			    var saco = p[0];
+			    var saco_spr = saco.sprite;
+
+			    // ---------------------------------------------------------
+			    // CONFIGURAÇÃO DO SACO
+			    // ---------------------------------------------------------
+
+			    var saco_tamanho = 32;
+			    var opacidade_saco = 0.86;
+
+			    var saco_scale =
+			        saco_tamanho / sprite_get_height(saco_spr);
+
+			    var saco_w =
+			        sprite_get_width(saco_spr) * saco_scale;
+
+			    var saco_h =
+			        sprite_get_height(saco_spr) * saco_scale;
+
+
+			    // ---------------------------------------------------------
+			    // CONFIGURAÇÃO DOS ITENS
+			    // ---------------------------------------------------------
+
+			    var item_scale = saco_scale * 0.96;
+
+			    var espacamento_vertical = 2;
+			    var opacidade_item = 1;
+
+
+			    // ---------------------------------------------------------
+			    // CALCULAR TAMANHO DA COLUNA
+			    // ---------------------------------------------------------
+
+			    var maior_item_w = 0;
+			    var altura_itens = 0;
+
+			    for (var i = 1; i < qtd; i++)
+			    {
+			        var spr = p[i].sprite;
+
+			        var item_w =
+			            sprite_get_width(spr) * item_scale;
+
+			        var item_h =
+			            sprite_get_height(spr) * item_scale;
+
+			        maior_item_w =
+			            max(maior_item_w, item_w);
+
+			        altura_itens += item_h;
+
+			        if (i > 1)
+			        {
+			            altura_itens += espacamento_vertical;
+			        }
+			    }
+
+
+			    // ---------------------------------------------------------
+			    // TAMANHO DO BALÃO
+			    // ---------------------------------------------------------
+
+			    var largura_conteudo =
+			        max(saco_w, maior_item_w);
+
+			    var altura_conteudo =
+			        max(saco_h, altura_itens);
+
+			    largura_balao =
+			        largura_conteudo + margem * 2;
+
+			    altura_balao =
+			        altura_conteudo + margem * 2;
+
+
+			    // ---------------------------------------------------------
+			    // POSIÇÃO DO BALÃO
+			    // ---------------------------------------------------------
+
+			    bx =
+			        x - largura_balao * 0.5;
+
+
+			    // ---------------------------------------------------------
+			    // CENTRO DO BALÃO
+			    // ---------------------------------------------------------
+
+			    var centro_x =
+			        bx + largura_balao * 0.5;
+
+			    var centro_y =
+			        by + altura_balao * 0.5;
+
+
+			    // ---------------------------------------------------------
+			    // DESENHAR SACO
+			    // ---------------------------------------------------------
+
+			    draw_sprite_ext(
+			        saco_spr,
+			        0,
+			        centro_x,
+			        centro_y,
+			        saco_scale,
+			        saco_scale,
+			        0,
+			        c_white,
+			        opacidade_saco
+			    );
+
+
+			    // ---------------------------------------------------------
+			    // DESENHAR ITENS
+			    // ---------------------------------------------------------
+
+			    var y_inicial =
+			        centro_y - altura_itens * 0.5;
+
+			    for (var i = 1; i < qtd; i++)
+			    {
+			        var spr = p[i].sprite;
+
+			        var item_w =
+			            sprite_get_width(spr) * item_scale;
+
+			        var item_h =
+			            sprite_get_height(spr) * item_scale;
+
+
+			        draw_sprite_ext(
+			            spr,
+			            0,
+			            centro_x,
+			            y_inicial + item_h * 0.5,
+			            item_scale,
+			            item_scale,
+			            0,
+			            c_white,
+			            opacidade_item
+			        );
+
+
+			        y_inicial +=
+			            item_h +
+			            espacamento_vertical;
+			    }
+			}
+		}
     }
 }
 

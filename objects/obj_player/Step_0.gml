@@ -37,7 +37,6 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	            speed = 0;
 				seguindo = false;
 			
-				show_debug_message("nem tem alvo mas to aqui")
 	            // Se for NPC → entrega itens
 				if (alvo_atual.object_index == obj_parada)
 				{
@@ -79,31 +78,107 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	                /// =========================
 	                if (estado_npc == ESTADO_NPC.ESPERANDO_PEDIDO)
 	                {
-	                    // percorre o pedido do NPC
-	                    for (var i = array_length(p) - 1; i >= 0; i--)
-	                    {
-	                        var item_pedido = p[i];
-	                        show_debug_message("qro ver")
-	                        show_debug_message(item_pedido)
-	                        show_debug_message(item_pedido.sprite)
+						var eh_entregador = (alvo_atual.variante == TIPO_NPC.HUMANO_ENTREGADOR);
+						if (eh_entregador)
+					    {
+					        // Percorre os slots do inventário
+					        for (var j = 0; j < ds_list_size(global.inventario); j++)
+					        {
+					            var item_inv = global.inventario[| j];
 
-	                        // procura no inventário
-	                        for (var j = ds_list_size(global.inventario) - 1; j >= 0; j--)
-	                        {
-	                            var item_inv = global.inventario[| j];
+					            // Só nos interessam sacos
+					            if (item_inv.object_index != obj_saco)
+					                continue;
 
-	                            if (item_inv.sprite == item_pedido.sprite)
-	                            {
-	                                // remove do inventário
-	                                ds_list_delete(global.inventario, j);
+					            var itens_saco = item_inv.itens_no_saco;
+					            var qtd_saco = array_length(itens_saco);
 
-	                                // remove do pedido
-	                                array_delete(p, i, 1);
+					            if (qtd_saco <= 0)
+					                continue;
 
-	                                break;
-	                            }
-	                        }
-	                    }
+					            // Verificar se TODOS os itens do saco pertencem ao pedido
+					            var saco_valido = true;
+
+					            for (var k = 0; k < qtd_saco; k++)
+					            {
+					                var item_saco = itens_saco[k];
+					                var item_pertence_pedido = false;
+
+					                // Procura esse item dentro do pedido
+					                for (var i = 0; i < array_length(p); i++)
+					                {
+					                    if (p[i].sprite == item_saco.sprite)
+					                    {
+					                        item_pertence_pedido = true;
+					                        break;
+					                    }
+					                }
+
+					                // Tem item dentro do saco que não foi pedido
+					                if (!item_pertence_pedido)
+					                {
+					                    saco_valido = false;
+					                    break;
+					                }
+					            }
+
+					            // Esse saco tem algum item que não pertence ao pedido → pula para o próximo saco
+					            if (!saco_valido)
+					                continue;
+
+					            // O saco é válido!
+					            // Agora removemos do pedido os itens que estavam dentro desse saco.
+					            for (var k = qtd_saco - 1; k >= 0; k--)
+					            {
+					                var item_saco = itens_saco[k];
+									
+					                // Procura esse item no pedido
+					                for (var i = array_length(p) - 1; i >= 0; i--)
+					                {
+					                    if (p[i].sprite == item_saco.sprite)
+					                    {
+					                        array_delete(p, i, 1);
+					                        break;
+					                    }
+					                }
+					            }
+
+								if(array_length(p) == 1 && p[0].sprite == spr_saco){
+									array_delete(p, 0, 1);
+								}
+							
+					            ds_list_delete(
+					                global.inventario,
+					                j
+					            );
+								
+					            break;
+					        }
+					    }
+						else {
+		                    // percorre o pedido do NPC
+		                    for (var i = array_length(p) - 1; i >= 0; i--)
+		                    {
+		                        var item_pedido = p[i];
+
+		                        // procura no inventário
+		                        for (var j = ds_list_size(global.inventario) - 1; j >= 0; j--)
+		                        {
+		                            var item_inv = global.inventario[| j];
+
+		                            if (item_inv.sprite == item_pedido.sprite)
+		                            {
+		                                // remove do inventário
+		                                ds_list_delete(global.inventario, j);
+
+		                                // remove do pedido
+		                                array_delete(p, i, 1);
+
+		                                break;
+		                            }
+		                        }
+		                    }
+						}
 
 	                    alvo_atual.parada.pedido.itens = p;
 
@@ -182,14 +257,16 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 						// Chegou no alvo, adiciona ao inventário se ainda não tiver
 						//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
 						if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){
-							
 							if(alvo_atual.minigame != noone){
-								show_debug_message("com minigame")
-								//se erro -> tira da lista e exit;
-								exit;
-							}else if(alvo_atual.tempo.max != 0){
-								//itens extras
+								alvo_pro_sucesso = alvo_atual
+								switch(alvo_atual.minigame){
+									case MINIGAME_TIPO.AMULETO:
+										with(obj_amuleto){fazer_acao()}
+									break
+								}
+							}else if(alvo_atual.tempo.max != 0 && alvo_atual.minigame == noone){
 								
+								//itens extras
 								switch(alvo_atual.variante){
 									case TIPO_EXTRA_ITEM.SACO:
 										if(obj_saco.possivel_pegar){
@@ -262,4 +339,10 @@ function adicionar_alvo(novo_alvo)
 if (global.estado_atual_jogo == ESTADO_JOGO.PAUSE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME)
 {
     path_speed = 0;
+}
+
+function item_pegar_sucesso(){
+	if(ds_list_size(global.inventario) < global.slots){
+		ds_list_add(global.inventario, alvo_pro_sucesso);
+	}
 }

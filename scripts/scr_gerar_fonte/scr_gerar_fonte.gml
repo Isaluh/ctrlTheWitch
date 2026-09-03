@@ -10,7 +10,7 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
     {
         //fonte maior + preto + maiusculo
         font = (global.fonte == fnt_primaria) ? fnt_primaria_titulo : fnt_secundaria_titulo;
-        color = (_color != c_white) ? _color : c_black;
+        color = _color;
         _text = string_upper(_text);
     }
     else if (_variacao == TIPO_FONTE.SUBTITULO)
@@ -18,7 +18,7 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
         //fonte normal + preto
         font = (global.fonte == fnt_primaria) ? fnt_primaria : fnt_secundaria;
         alinhamento = _alinhamento;
-        color = (_color != c_white) ? _color : c_black;
+        color = _color;
     }
     else if (_variacao == TIPO_FONTE.INFORMACAO)
     {

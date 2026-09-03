@@ -42,3 +42,15 @@ function scr_itens(_tipo)
     show_debug_message("Item inválido: " + string(_tipo));
     return undefined;
 }
+
+function scr_itens_extras(_tipo)
+{
+    switch (_tipo)
+    {
+        case TIPO_EXTRA_ITEM.SACO:
+            return { tipo: _tipo, sprite: spr_saco, valor: 1 };
+    }
+
+    show_debug_message("Item inválido: " + string(_tipo));
+    return undefined;
+}

@@ -179,6 +179,8 @@ if (global.alvo == noone)
     // só sobrou uma → ativa
     if (ds_list_size(global.palavras_validas) == 1)
     {
+		
+		show_debug_message("SO UMA ATIVA")
 	    global.alvo = global.palavras_validas[|0];
 		
 		if(global.estado_atual_jogo == ESTADO_JOGO.MENU_FASES){
@@ -197,7 +199,7 @@ if (global.alvo == noone)
 			var p = global.alvo;
 		    if (global.digitado == p)
 		    {
-		        with(obj_saco){opcoes(p)}
+		        minigame_selecionado(p)
 
 		        global.digitado = "";
 		        global.alvo = noone;
@@ -431,7 +433,7 @@ switch (global.estado_atual_jogo) {
 	
 	    if (global.digitado == p)
 	    {
-	        with(obj_saco){opcoes(p)}
+	        minigame_selecionado(p)
 
 	        global.digitado = "";
 	        global.alvo = noone;
@@ -448,13 +450,13 @@ switch (global.estado_atual_jogo) {
 	        // completou exatamente agora
 	        if (global.digitado == p)
 	        {
-	            with(obj_saco){opcoes(p)}
+	            minigame_selecionado(p)
 	            global.digitado = "";
 	            global.alvo = noone;
 	            ds_list_clear(global.palavras_validas);
 	        }
-	    }
-		
+		}
+	    
         break;
 
     case ESTADO_JOGO.PAUSE:
@@ -567,5 +569,16 @@ function passar_por_lista(lista, tentativa, lista_teste){
 				}
 		    }
 		} 
+	}
+}
+
+function minigame_selecionado(p){
+	switch(global.minigame_atual){
+		case noone:
+			with(obj_saco){opcoes(p)}
+		break
+		case MINIGAME_TIPO.AMULETO:
+			with(obj_amuleto){opcoes(p)}
+		break
 	}
 }

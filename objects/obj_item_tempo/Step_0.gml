@@ -1,0 +1,15 @@
+event_inherited();
+
+if (em_tempo)
+{
+    tempo.correndo -= delta_time / 1000000;
+
+    if (tempo.correndo <= 0)
+    {
+        tempo.correndo = 0;
+
+        em_tempo = false;
+        possivel_pegar = true;
+		palavra.bloqueada = false
+    }
+}

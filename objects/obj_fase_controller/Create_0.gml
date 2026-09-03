@@ -4,10 +4,10 @@ janela_melhoria = noone
 fase = scr_descricao_inicio_fase(global.fase_atual)
 info_inicio_fase = ds_list_create()
 ds_list_add(info_inicio_fase,
-	{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+	{texto: fase.titulo, x: 0.5, y: 0.35, color: c_black, variacao: TIPO_FONTE.TITULO},
 	{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
 	{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
-    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_center},
     {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
     {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
 )

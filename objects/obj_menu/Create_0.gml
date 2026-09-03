@@ -15,9 +15,9 @@ ds_list_add(info_menu,
 apagar_progresso = false
 info_jogo_progresso = ds_list_create()
 ds_list_add(info_jogo_progresso,
-	{texto: "Novo Jogo?", variacao: TIPO_FONTE.TITULO, x: 0.5, y: 0.35},
-	{texto: "Deseja apagar o seu progresso anterior", x: 0.5, y: 0.5, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
-	{texto: "e iniciar um novo jogo?", x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+	{texto: "Novo Jogo?", variacao: TIPO_FONTE.TITULO, color: c_black, x: 0.5, y: 0.35},
+	{texto: "Deseja apagar o seu progresso anterior", x: 0.5, y: 0.5, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_center},
+	{texto: "e iniciar um novo jogo?", x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_center},
 	{texto: "Cancelar", x: 0.616, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Cancelar"},
 	{texto: "Apagar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Apagar"},
 )

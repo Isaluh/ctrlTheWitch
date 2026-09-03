@@ -44,7 +44,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 			        var item = par.pedido.itens[i];
 			        valor_total += item.valor;
 
-			        show_debug_message("Item: " + string(item.tipo) + " | valor: " + string(item.valor));
+			        show_debug_message("Item: " + string(item.sprite) + " | valor: " + string(item.valor));
 			    }
 
 			    valor = valor_total;
@@ -232,22 +232,89 @@ function verificar_pedido_inventario()
 	
 	show_debug_message("verificando pedidos")
     var desbloqueia = false;
+	var eh_entregador = (variante == TIPO_NPC.HUMANO_ENTREGADOR);
 
-    for (var i = 0; i < array_length(p.pedido.itens); i++)
+    if (eh_entregador)
     {
-        var item_pedido = p.pedido.itens[i];
-
+        // Procura SACOS no inventário
         for (var j = 0; j < ds_list_size(global.inventario); j++)
         {
-            if (global.inventario[| j].sprite == item_pedido.sprite)
+            var item_inv =
+                global.inventario[| j];
+
+            // Item solto não serve para entregador
+            if (item_inv.object_index != obj_saco)
+                continue;
+
+            var itens_saco = item_inv.itens_no_saco;
+
+            var qtd_saco = array_length(itens_saco);
+
+            // Saco vazio não serve
+            if (qtd_saco <= 0)
+                continue;
+
+            // Verificar se TODOS os itens do saco pertencem ao pedido
+            var saco_valido = true;
+
+            for (var k = 0; k < qtd_saco; k++)
+            {
+                var item_saco = itens_saco[k];
+                var pertence_pedido = false;
+
+                // Procura o item do saco no pedido
+                for (var i = 0; i < array_length(p.pedido.itens); i++)
+                {
+                    var item_pedido =
+                        p.pedido.itens[i];
+
+                    if (item_pedido.sprite == item_saco.sprite)
+                    {
+                        pertence_pedido = true;
+                        break;
+                    }
+                }
+
+                // Tem item no saco que não foi pedido
+                if (!pertence_pedido)
+                {
+                    saco_valido = false;
+                    break;
+                }
+            }
+
+            // Encontrou um saco que pode ser entregue
+            if (saco_valido)
             {
                 desbloqueia = true;
                 break;
             }
         }
+    }
+	else {
+        for (var i = 0; i < array_length(p.pedido.itens); i++)
+        {
+            var item_pedido =
+                p.pedido.itens[i];
 
-        if (desbloqueia) break;
+            for (var j = 0; j < ds_list_size(global.inventario); j++)
+            {
+                var item_inv =
+                    global.inventario[| j];
+
+                if (item_inv.sprite == item_pedido.sprite)
+                {
+                    desbloqueia = true;
+                    break;
+                }
+            }
+
+
+            if (desbloqueia)
+                break;
+        }
     }
 
-    p.palavra.bloqueada = !desbloqueia;
+    p.palavra.bloqueada =
+        !desbloqueia;
 }

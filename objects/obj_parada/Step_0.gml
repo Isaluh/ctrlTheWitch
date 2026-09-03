@@ -37,10 +37,17 @@ if (npcAtual != noone)
 		        }
 				var pedido_gerado = noone
 				if(global.fase_atual >= 4){
+					//se for entregador colocar dento de obj_saco
 					pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 3);
 				}else{
+					//se for entregador colocar dento de obj_saco
 					pedido_gerado = scr_pegar_pedido(global.fase_atual, 1, 2);
 				}
+
+				if (npcAtual.variante == TIPO_NPC.HUMANO_ENTREGADOR) {
+				    array_insert(pedido_gerado, 0, scr_itens_extras(TIPO_EXTRA_ITEM.SACO));
+				}
+				
 				pedido.itens = pedido_gerado;
 				pedido.visivel = true;
 				balao.visivel = true;

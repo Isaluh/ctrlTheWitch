@@ -5,8 +5,8 @@ tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.AMULETO
 visivel = false
 tempo = {
-	max : 0,
-	correndo : 0
+	max : 12,
+	correndo : 12
 }
 valor = 22
 
@@ -19,3 +19,5 @@ palavra = {
 
 atualizar_visibilidade_itens()
 
+amuleto_aberto = false
+selecioandos = []

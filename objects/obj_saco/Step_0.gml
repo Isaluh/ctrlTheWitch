@@ -16,7 +16,7 @@ function fazer_acao(){
     // =================================
     // SLOTS DO INVENTÁRIO
     // =================================
-
+	
     var total_itens = global.slots;
 
     for (var i = 0; i < total_itens; i++)
@@ -40,6 +40,16 @@ function fazer_acao(){
     // =================================
     // AÇÕES FIXAS
     // =================================
+	
+	ds_list_add(
+        global.info_minigame,
+        {
+            texto: "Max: " + string(global.fase_atual >= 4 ? 3 : 2) ,
+            x: 0.5,
+            y: 0.36,
+            variacao: TIPO_FONTE.SUBTITULO,
+        }
+    );
 
     ds_list_add(
         global.info_minigame,
@@ -78,7 +88,6 @@ function opcoes(alvo){
 		    // Reseta o cronômetro
 		    tempo.correndo = tempo.max;
 			
-			//salvar os itens de cada slot selecionado e excluir de inventario, pq tecnicamente eles estao dentro do saco
 			for (var i = array_length(itens_selecionados) - 1; i >= 0; i--)
 			{
 			    var numero_slot = itens_selecionados[i];
@@ -106,7 +115,7 @@ function opcoes(alvo){
             global.estado_atual_jogo = ESTADO_JOGO.FASE;
         return;
 	}
-
+					
     var numero = real(alvo);
 	show_debug_message("numero slot selecionado: " + string(numero))
 
@@ -114,10 +123,11 @@ function opcoes(alvo){
         return;
 
     var indice = numero - 1;
+	var item = global.inventario[| indice];
 
-    if (indice >= ds_list_size(global.inventario))
+    if (indice >= ds_list_size(global.inventario) || item.variante == TIPO_EXTRA_ITEM.SACO)
     {
-        show_debug_message("slot vazio, seleção bloqueada");
+        show_debug_message("slot vazio ou item é um saco -> bloqueado");
         return;
     }
 
@@ -134,25 +144,34 @@ function opcoes(alvo){
 
 	if (pos == -1)
 	{
+	    var limite_itens = (global.fase_atual >= 4) ? 3 : 2;
+
+	    if (array_length(itens_selecionados) >= limite_itens)
+	    {
+	        show_debug_message(
+	            "Limite de itens atingido: " +
+	            string(limite_itens)
+	        );
+
+	        return;
+	    }
+
 	    array_push(itens_selecionados, numero);
-		show_debug_message("tamanho selecionado: " + string(array_length(itens_selecionados)))
+
+	    show_debug_message(
+	        "Tamanho selecionado: " +
+	        string(array_length(itens_selecionados)) +
+	        "/" +
+	        string(limite_itens)
+	    );
 	}
 	else
 	{
 	    array_delete(itens_selecionados, pos, 1);
+
+	    show_debug_message(
+	        "Item removido. Tamanho selecionado: " +
+	        string(array_length(itens_selecionados))
+	    );
 	}
-}
-
-if (em_tempo)
-{
-    tempo.correndo -= delta_time / 1000000;
-
-    if (tempo.correndo <= 0)
-    {
-        tempo.correndo = 0;
-
-        em_tempo = false;
-        possivel_pegar = true;
-		palavra.bloqueada = false
-    }
 }

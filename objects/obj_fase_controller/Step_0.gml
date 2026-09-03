@@ -3,9 +3,9 @@ if(global.compra){
 		
 	ds_list_clear(info_compra_fase);
 	ds_list_add(info_compra_fase,
-		{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
-		{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
-		{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+		{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
+		{texto: "Inventário (3)", x: 0.4, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+		{texto: "Pronto", x: 0.8, y: 0.1, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 	)
 	scr_melhorias();
 	with(obj_interacao){
@@ -34,9 +34,9 @@ function fase_ir_para(alvo){
 		
 		ds_list_clear(info_compra_fase);
 		ds_list_add(info_compra_fase,
-			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
-			{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
+			{texto: "Inventário (3)", x: 0.4, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Pronto", x: 0.8, y: 0.1, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 		scr_melhorias();
 		with(obj_interacao){
@@ -59,9 +59,9 @@ function add_melhoria(alvo){
 		
 		ds_list_clear(info_compra_fase);
 		ds_list_add(info_compra_fase,
-			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
-			{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
+			{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, color: c_white, acao: "Inventário"},
+			{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, color: c_white, acao: "Pronto"},
 		)
 	}
 	else if(alvo == "Pronto") acao_melhoria(alvo)
@@ -76,9 +76,9 @@ function add_melhoria(alvo){
 			
 			ds_list_clear(info_item_compra)
 		    ds_list_add(info_item_compra,
-				{texto: janela_melhoria.nome, x: 0.5, y: 0.38, variacao: TIPO_FONTE.TITULO},
-				{texto: janela_melhoria.descricao, x: 0.5, y: 0.45, variacao: TIPO_FONTE.SUBTITULO},
-				{texto: "Custo: " + string(janela_melhoria.custo), variacao: TIPO_FONTE.SUBTITULO, x: 0.5, y: 0.55},
+				{texto: janela_melhoria.nome, x: 0.5, y: 0.38, color: c_black, variacao: TIPO_FONTE.TITULO},
+				{texto: janela_melhoria.descricao, x: 0.5, y: 0.45, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
+				{texto: "Custo: " + string(janela_melhoria.custo), color: c_black, variacao: TIPO_FONTE.SUBTITULO, x: 0.5, y: 0.55},
 				{texto: "", desenho: "mana", x: 0.54, y: 0.545, align: fa_center},
 	
 				{texto: "Cancelar", x: 0.616, y: 0.78, variacao: TIPO_FONTE.ACAO, acao: "Cancelar"},
@@ -116,10 +116,10 @@ function acao_melhoria(alvo){
 				fase = scr_descricao_inicio_fase(global.fase_atual)
 				ds_list_clear(info_inicio_fase)
 				ds_list_add(info_inicio_fase,
-					{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+					{texto: fase.titulo, x: 0.5, y: 0.35, color: c_black, variacao: TIPO_FONTE.TITULO},
 					{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
 					{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
-				    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+				    {texto: fase.descricao, x: 0.5, y: 0.55, color: c_black, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
 				    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
 				    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
 				)
@@ -200,16 +200,16 @@ function scr_montar_info_fim_fase()
 	var sucess = global.estado_fase.fase_completa
 
     ds_list_add(info_fim_fase,
-        {texto: sucess ? "Muito bem!": "Que pena!", x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
+        {texto: sucess ? "Muito bem!": "Que pena!", x: 0.5, y: 0.35, color: c_black, variacao: TIPO_FONTE.TITULO},
 		{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
 		{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
 		
-		{texto: "Tempo: " + string(tempo), x: 0.4, y: 0.55, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
-		{texto: "Mana: " + string(mana), x: 0.4, y: 0.6, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
-		{texto: "WPM: " + string(wpm), x: 0.4, y: 0.65, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
-		{texto: "Precisão: " + string(precisao), x: 0.52, y: 0.55, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
-		{texto: "Palavras completas: " + string(ok), x: 0.52, y: 0.6, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
-		{texto: "Palavras erradas: " + string(err), x: 0.52, y: 0.65, align: fa_left, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Tempo: " + string(tempo), x: 0.4, y: 0.55, align: fa_left, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Mana: " + string(mana), x: 0.4, y: 0.6, align: fa_left, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "WPM: " + string(wpm), x: 0.4, y: 0.65, align: fa_left, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Precisão: " + string(precisao), x: 0.52, y: 0.55, align: fa_left, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Palavras completas: " + string(ok), x: 0.52, y: 0.6, align: fa_left, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
+		{texto: "Palavras erradas: " + string(err), x: 0.52, y: 0.65, align: fa_left, color: c_black, variacao: TIPO_FONTE.SUBTITULO},
 
         {texto: "Menu", x: 0.515, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
 	    {texto: "Ir novamente", x: 0.615, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "novamente"},

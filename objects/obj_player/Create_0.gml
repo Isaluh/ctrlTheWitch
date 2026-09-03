@@ -4,3 +4,5 @@ area_aprox = 30
 
 caminho = path_add();
 seguindo = false;
+
+alvo_pro_sucesso = noone
