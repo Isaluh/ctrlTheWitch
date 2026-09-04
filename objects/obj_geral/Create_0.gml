@@ -15,6 +15,7 @@ global.fase_atual = 0;
 
 global.mana_compra = 0;
 global.slots = 2;
+global.compra = false;
 
 global.fases = [];
 // Palavras

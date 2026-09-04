@@ -1,5 +1,3 @@
-show_debug_message("criando obj_menu")
-
 acao_vinculada = noone
 
 info_menu = ds_list_create()
