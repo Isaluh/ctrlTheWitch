@@ -431,3 +431,32 @@ for (var i = 1; i <= 3; i++)
 draw_set_color(c_white);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
+
+
+
+// ---------------
+
+// GRID
+//var grid_size = 32;
+
+//draw_set_alpha(0.25);
+//draw_set_color(c_white);
+
+//for (var xx = 0; xx < room_width; xx += grid_size) {
+//    draw_line(xx, 0, xx, room_height);
+//}
+
+//for (var yy = 0; yy < room_height; yy += grid_size) {
+//    draw_line(0, yy, room_width, yy);
+//}
+
+
+//// COLLISORS
+//draw_set_alpha(0.4);
+//draw_set_color(c_red);
+
+//with (obj_colisao) {
+//    draw_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, false);
+//}
+
+//draw_set_alpha(1);

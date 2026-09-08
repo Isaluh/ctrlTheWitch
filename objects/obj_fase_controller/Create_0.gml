@@ -12,9 +12,7 @@ ds_list_add(info_inicio_fase,
     {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
 )
 
-
 info_fim_fase = ds_list_create();
-
 
 info_pause_fase = ds_list_create();
 ds_list_add(info_pause_fase,
@@ -25,11 +23,6 @@ ds_list_add(info_pause_fase,
 );
 
 info_compra_fase = ds_list_create()
-//ds_list_add(info_compra_fase,
-//	{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, variacao: TIPO_FONTE.ACAO},
-//	{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
-//	{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
-//)
 
 info_item_compra = ds_list_create()
 ds_list_add(info_item_compra,

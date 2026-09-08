@@ -13,7 +13,7 @@ if (!ehAssento)
     {
         var texto = palavra.texto;
         var draw_x = x;
-        var draw_y = ehParavel ? y - 100 : y - 60;
+        var draw_y = ehParavel ? y - 110 : y - 70;
 
         // =============================
         // CONFIG
@@ -59,257 +59,372 @@ if (!ehAssento)
     // 💬 BALÃO + PEDIDO
     // =============================
     if (balao.visivel)
-    {
-        var escala = 0.3;
-
-        var largura_balao = (sprite_get_width(spr_balao_pedido) - 10) * escala;
-        var altura_balao  = sprite_get_height(spr_balao_pedido) * escala;
-
-        var offset_y = -10;
-
-        var palavra_y = ehParavel ? y - 95 : y - 55;
-
-        var by = palavra_y + offset_y - altura_balao;
-        var bx = x - largura_balao / 2;
-
-        draw_sprite_stretched(
-            spr_balao_pedido,
-            0,
-            bx,
-            by,
-            largura_balao,
-            altura_balao
-        );
-		
-		var p = pedido.itens;
-		var qtd = array_length(p);
-		
-		if (qtd > 0)
-		{
-		    var margem = 16;
-		    var espacamento = 10;
-		    var tamanho_max_item = 28;
+	{
+	    // =========================================================
+	    // CONFIGURAÇÃO GERAL
+	    // =========================================================
 
-		    var eh_entregador = false;
+	    var escala_balao_base = 0.3;
 
-		    if (instance_exists(npcAtual))
-		    {
-		        eh_entregador = (npcAtual.variante == TIPO_NPC.HUMANO_ENTREGADOR);
-		    }
+	    var offset_y = -10;
+	    var palavra_y = ehParavel ? y - 105 : y - 65;
 
-		    // =========================================================
-		    // 📦 PEDIDO NORMAL
-		    // =========================================================
-		    if (!eh_entregador)
-		    {
-		        var maior_altura = 0;
+	    var p = pedido.itens;
+	    var qtd = array_length(p);
 
-		        for (var i = 0; i < qtd; i++)
-		        {
-		            var h = sprite_get_height(p[i].sprite);
+	    if (qtd > 0)
+	    {
+	        var margem = 16;
+	        var espacamento = 10;
 
-		            if (h > maior_altura)
-		                maior_altura = h;
-		        }
+	        var eh_entregador = false;
 
-		        var scale = tamanho_max_item / maior_altura;
+	        if (instance_exists(npcAtual))
+	        {
+	            eh_entregador =
+	                (npcAtual.variante == TIPO_NPC.HUMANO_ENTREGADOR);
+	        }
 
-		        var largura_itens = 0;
 
-		        for (var i = 0; i < qtd; i++)
-		        {
-		            var spr = p[i].sprite;
+	        // =========================================================
+	        // 📦 PEDIDO NORMAL
+	        // =========================================================
 
-		            largura_itens += sprite_get_width(spr) * scale;
+	        if (!eh_entregador)
+	        {
+	            // ESCALA DOS ITENS
+	            // Todos os itens usam EXATAMENTE essa escala.
+	            var escalaI = 0.1;
 
-		            if (i > 0)
-		                largura_itens += espacamento;
-		        }
+	            var largura_itens = 0;
+	            var maior_altura_item = 0;
 
-		        largura_balao = largura_itens + margem * 2;
+	            // -----------------------------------------------------
+	            // CALCULAR TAMANHO DOS ITENS
+	            // -----------------------------------------------------
 
-		        bx = x - largura_balao / 2;
+	            for (var i = 0; i < qtd; i++)
+	            {
+	                var spr = p[i].sprite;
 
-		        var pos_x = bx + (largura_balao - largura_itens) / 2;
+	                var item_w =
+	                    sprite_get_width(spr) * escalaI;
 
-		        for (var i = 0; i < qtd; i++)
-		        {
-		            var spr = p[i].sprite;
+	                var item_h =
+	                    sprite_get_height(spr) * escalaI;
+
+	                largura_itens += item_w;
 
-		            var item_w = sprite_get_width(spr) * scale;
-		            var item_h = sprite_get_height(spr) * scale;
+	                maior_altura_item =
+	                    max(maior_altura_item, item_h);
 
-		            draw_sprite_ext(
-		                spr,
-		                0,
-		                pos_x + item_w * 0.5,
-		                by + altura_balao * 0.5,
-		                scale,
-		                scale,
-		                0,
-		                c_white,
-		                1
-		            );
+	                if (i > 0)
+	                {
+	                    largura_itens += espacamento;
+	                }
+	            }
 
-		            pos_x += item_w + espacamento;
-		        }
-		    }
-			else
-			{
-			    // =========================================================
-			    // 📦 ENTREGADOR
-			    // =========================================================
 
-			    var saco = p[0];
-			    var saco_spr = saco.sprite;
+	            // -----------------------------------------------------
+	            // TAMANHO DO BALÃO
+	            // -----------------------------------------------------
 
-			    // ---------------------------------------------------------
-			    // CONFIGURAÇÃO DO SACO
-			    // ---------------------------------------------------------
+	            var largura_base =
+	                (sprite_get_width(spr_balao_pedido) - 10)
+	                * escala_balao_base;
 
-			    var saco_tamanho = 32;
-			    var opacidade_saco = 0.86;
+	            var altura_base =
+	                sprite_get_height(spr_balao_pedido)
+	                * escala_balao_base;
 
-			    var saco_scale =
-			        saco_tamanho / sprite_get_height(saco_spr);
+	            largura_balao =
+	                max(
+	                    largura_base,
+	                    largura_itens + margem * 2
+	                );
 
-			    var saco_w =
-			        sprite_get_width(saco_spr) * saco_scale;
+	            altura_balao =
+	                max(
+	                    altura_base,
+	                    maior_altura_item + margem * 2
+	                );
 
-			    var saco_h =
-			        sprite_get_height(saco_spr) * saco_scale;
 
+	            // -----------------------------------------------------
+	            // POSIÇÃO DO BALÃO
+	            // -----------------------------------------------------
 
-			    // ---------------------------------------------------------
-			    // CONFIGURAÇÃO DOS ITENS
-			    // ---------------------------------------------------------
+	            var by =
+	                palavra_y
+	                + offset_y
+	                - altura_balao;
 
-			    var item_scale = saco_scale * 0.96;
+	            var bx =
+	                x - largura_balao * 0.5;
 
-			    var espacamento_vertical = 2;
-			    var opacidade_item = 1;
 
+	            // -----------------------------------------------------
+	            // DESENHAR BALÃO
+	            // -----------------------------------------------------
 
-			    // ---------------------------------------------------------
-			    // CALCULAR TAMANHO DA COLUNA
-			    // ---------------------------------------------------------
+	            draw_sprite_stretched(
+	                spr_balao_pedido,
+	                0,
+	                bx,
+	                by,
+	                largura_balao,
+	                altura_balao
+	            );
 
-			    var maior_item_w = 0;
-			    var altura_itens = 0;
 
-			    for (var i = 1; i < qtd; i++)
-			    {
-			        var spr = p[i].sprite;
+	            // -----------------------------------------------------
+	            // DESENHAR ITENS
+	            // -----------------------------------------------------
 
-			        var item_w =
-			            sprite_get_width(spr) * item_scale;
+	            var pos_x =
+	                bx
+	                + (largura_balao - largura_itens) * 0.5;
 
-			        var item_h =
-			            sprite_get_height(spr) * item_scale;
+	            var centro_y =
+	                by
+	                + altura_balao * 0.5;
 
-			        maior_item_w =
-			            max(maior_item_w, item_w);
+	            for (var i = 0; i < qtd; i++)
+	            {
+	                var spr = p[i].sprite;
 
-			        altura_itens += item_h;
+	                var item_w =
+	                    sprite_get_width(spr) * escalaI;
 
-			        if (i > 1)
-			        {
-			            altura_itens += espacamento_vertical;
-			        }
-			    }
+	                draw_sprite_ext(
+	                    spr,
+	                    0,
+	                    pos_x + item_w * 0.5,
+	                    centro_y,
+	                    escalaI,
+	                    escalaI,
+	                    0,
+	                    c_white,
+	                    1
+	                );
 
+	                pos_x +=
+	                    item_w
+	                    + espacamento;
+	            }
+	        }
 
-			    // ---------------------------------------------------------
-			    // TAMANHO DO BALÃO
-			    // ---------------------------------------------------------
 
-			    var largura_conteudo =
-			        max(saco_w, maior_item_w);
+	        // =========================================================
+	        // 📦 ENTREGADOR
+	        // =========================================================
 
-			    var altura_conteudo =
-			        max(saco_h, altura_itens);
+	        else
+	        {
+	            var saco = p[0];
+	            var saco_spr = saco.sprite;
 
-			    largura_balao =
-			        largura_conteudo + margem * 2;
 
-			    altura_balao =
-			        altura_conteudo + margem * 2;
+	            // -----------------------------------------------------
+	            // CONFIGURAÇÃO DO SACO
+	            // -----------------------------------------------------
 
+	            // Escala FIXA do saco
+	            var saco_scale = 0.1;
 
-			    // ---------------------------------------------------------
-			    // POSIÇÃO DO BALÃO
-			    // ---------------------------------------------------------
+	            var opacidade_saco = 0.86;
 
-			    bx =
-			        x - largura_balao * 0.5;
 
+	            // -----------------------------------------------------
+	            // CONFIGURAÇÃO DOS ITENS
+	            // -----------------------------------------------------
 
-			    // ---------------------------------------------------------
-			    // CENTRO DO BALÃO
-			    // ---------------------------------------------------------
+	            // Todos os itens da coluna usam a MESMA escala.
+	            // Menor que o saco.
+	            var item_scale = 0.07;
 
-			    var centro_x =
-			        bx + largura_balao * 0.5;
+	            var espacamento_vertical = 2;
+	            var opacidade_item = 1;
 
-			    var centro_y =
-			        by + altura_balao * 0.5;
 
+	            // -----------------------------------------------------
+	            // TAMANHO DO SACO
+	            // -----------------------------------------------------
 
-			    // ---------------------------------------------------------
-			    // DESENHAR SACO
-			    // ---------------------------------------------------------
+	            var saco_w =
+	                sprite_get_width(saco_spr)
+	                * saco_scale;
 
-			    draw_sprite_ext(
-			        saco_spr,
-			        0,
-			        centro_x,
-			        centro_y,
-			        saco_scale,
-			        saco_scale,
-			        0,
-			        c_white,
-			        opacidade_saco
-			    );
+	            var saco_h =
+	                sprite_get_height(saco_spr)
+	                * saco_scale;
 
 
-			    // ---------------------------------------------------------
-			    // DESENHAR ITENS
-			    // ---------------------------------------------------------
+	            // -----------------------------------------------------
+	            // CALCULAR TAMANHO DA COLUNA
+	            // -----------------------------------------------------
 
-			    var y_inicial =
-			        centro_y - altura_itens * 0.5;
+	            var maior_item_w = 0;
+	            var altura_itens = 0;
 
-			    for (var i = 1; i < qtd; i++)
-			    {
-			        var spr = p[i].sprite;
+	            for (var i = 1; i < qtd; i++)
+	            {
+	                var spr = p[i].sprite;
 
-			        var item_w =
-			            sprite_get_width(spr) * item_scale;
+	                var item_w =
+	                    sprite_get_width(spr)
+	                    * item_scale;
 
-			        var item_h =
-			            sprite_get_height(spr) * item_scale;
+	                var item_h =
+	                    sprite_get_height(spr)
+	                    * item_scale;
 
+	                maior_item_w =
+	                    max(maior_item_w, item_w);
 
-			        draw_sprite_ext(
-			            spr,
-			            0,
-			            centro_x,
-			            y_inicial + item_h * 0.5,
-			            item_scale,
-			            item_scale,
-			            0,
-			            c_white,
-			            opacidade_item
-			        );
+	                altura_itens += item_h;
 
+	                if (i > 1)
+	                {
+	                    altura_itens +=
+	                        espacamento_vertical;
+	                }
+	            }
 
-			        y_inicial +=
-			            item_h +
-			            espacamento_vertical;
-			    }
-			}
-		}
-    }
+
+	            // -----------------------------------------------------
+	            // TAMANHO DO CONTEÚDO
+	            // -----------------------------------------------------
+
+	            var largura_conteudo =
+	                max(saco_w, maior_item_w);
+
+	            var altura_conteudo =
+	                max(saco_h, altura_itens);
+
+
+	            // -----------------------------------------------------
+	            // TAMANHO DO BALÃO
+	            // -----------------------------------------------------
+
+	            var largura_base =
+	                (sprite_get_width(spr_balao_pedido) - 10)
+	                * escala_balao_base;
+
+	            var altura_base =
+	                sprite_get_height(spr_balao_pedido)
+	                * escala_balao_base;
+
+	            largura_balao =
+	                max(
+	                    largura_base,
+	                    largura_conteudo + margem * 2
+	                );
+
+	            altura_balao =
+	                max(
+	                    altura_base,
+	                    altura_conteudo + margem * 2
+	                );
+
+
+	            // -----------------------------------------------------
+	            // POSIÇÃO DO BALÃO
+	            // -----------------------------------------------------
+
+	            var by =
+	                palavra_y
+	                + offset_y
+	                - altura_balao;
+
+	            var bx =
+	                x - largura_balao * 0.5;
+
+
+	            // -----------------------------------------------------
+	            // CENTRO DO BALÃO
+	            // -----------------------------------------------------
+
+	            var centro_x =
+	                bx + largura_balao * 0.5;
+
+	            var centro_y =
+	                by + altura_balao * 0.5;
+
+
+	            // -----------------------------------------------------
+	            // DESENHAR BALÃO
+	            // -----------------------------------------------------
+
+	            draw_sprite_stretched(
+	                spr_balao_pedido,
+	                0,
+	                bx,
+	                by,
+	                largura_balao,
+	                altura_balao
+	            );
+
+
+	            // -----------------------------------------------------
+	            // DESENHAR SACO
+	            // -----------------------------------------------------
+
+	            draw_sprite_ext(
+	                saco_spr,
+	                0,
+	                centro_x,
+	                centro_y,
+	                saco_scale,
+	                saco_scale,
+	                0,
+	                c_white,
+	                opacidade_saco
+	            );
+
+
+	            // -----------------------------------------------------
+	            // DESENHAR ITENS
+	            // -----------------------------------------------------
+
+	            var y_inicial =
+	                centro_y
+	                - altura_itens * 0.5;
+
+	            for (var i = 1; i < qtd; i++)
+	            {
+	                var spr = p[i].sprite;
+
+	                var item_w =
+	                    sprite_get_width(spr)
+	                    * item_scale;
+
+	                var item_h =
+	                    sprite_get_height(spr)
+	                    * item_scale;
+
+
+	                draw_sprite_ext(
+	                    spr,
+	                    0,
+	                    centro_x,
+	                    y_inicial + item_h * 0.5,
+	                    item_scale,
+	                    item_scale,
+	                    0,
+	                    c_white,
+	                    opacidade_item
+	                );
+
+
+	                y_inicial +=
+	                    item_h
+	                    + espacamento_vertical;
+	            }
+	        }
+	    }
+	}
+
 }
 
 // =============================
@@ -348,7 +463,7 @@ if (instance_exists(npc_para_barra))
         var barra_largura = 60;
         var barra_altura = 8;
 
-        var offset_y_barra = ehParavel ? y - 110 : y - 70;
+        var offset_y_barra = ehParavel ? y - 120 : y - 80;
 
         var perc = clamp(
             npc_para_barra.tempo.correndo / npc_para_barra.tempo.max,
