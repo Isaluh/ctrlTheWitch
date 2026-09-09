@@ -344,7 +344,13 @@ if (estado == ESTADO_JOGO.COMPRA)
 
 
 // ===== VELA DE TEMPO =====
+
 if (estado != ESTADO_JOGO.FASE && estado != ESTADO_JOGO.MINIGAME) exit;
+
+
+// ==============================
+// TEMPO
+// ==============================
 
 var tempo_total = global.fases[global.fase_atual].tempo;
 var tempo_passado = global.estado_fase.tempo_correndo;
@@ -352,34 +358,161 @@ var tempo_restante = max(0, tempo_total - tempo_passado);
 
 var texto_tempo = scr_tempo_formatado(tempo_restante);
 
-var vela_x = 29;               
-var vela_y = 213;              
-var vela_largura = 60;        
-var vela_altura = 300;        
+var proporcao = 1;
 
-var proporcao_restante = tempo_restante / tempo_total;
-var altura_visivel = vela_altura * proporcao_restante;
+if (tempo_total > 0)
+{
+    proporcao = clamp(
+        tempo_restante / tempo_total,
+        0,
+        1
+    );
+}
 
-draw_sprite_stretched(
-    spr_vela_tempo, 0,
+
+// ==============================
+// POSIÇÃO / ESCALA
+// ==============================
+
+var vela_x = -20;
+var vela_y = 220;
+
+var escala = 0.22;
+
+
+// Tamanho original da sprite
+var sprite_w = sprite_get_width(spr_vela_tempo);
+var sprite_h = sprite_get_height(spr_vela_tempo);
+
+
+// ==============================
+// PARTES DA VELA
+// ==============================
+
+// Ajuste esses valores para sua sprite
+var top_h = 200;
+var bottom_h = 210;
+
+var meio_h = sprite_h - top_h - bottom_h;
+
+
+// ==============================
+// ALTURAS VISUAIS
+// ==============================
+
+var top_tela = top_h * escala;
+var bottom_tela = bottom_h * escala;
+var meio_tela = meio_h * escala;
+
+
+// Quanto do meio ainda existe
+var meio_atual = meio_tela * proporcao;
+
+
+// ==============================
+// TOP
+// ==============================
+
+// O TOP DESCE conforme o tempo passa
+var top_y = vela_y + (meio_tela - meio_atual);
+
+
+draw_sprite_part_ext(
+    spr_vela_tempo,
+    0,
+
+    0,
+    0,
+    sprite_w,
+    top_h,
+
     vela_x,
-    vela_y + (vela_altura - altura_visivel),
-    vela_largura,
-    altura_visivel
+    top_y,
+
+    escala,
+    escala,
+
+    c_white,
+    1
 );
+
+
+// ==============================
+// MEIO
+// ==============================
+
+if (meio_atual > 0)
+{
+    var meio_source_h = meio_h * proporcao;
+
+    draw_sprite_part_ext(
+        spr_vela_tempo,
+        0,
+
+        0,
+        top_h,
+        sprite_w,
+        meio_source_h,
+
+        vela_x,
+        top_y + top_tela,
+
+        escala,
+        escala,
+
+        c_white,
+        1
+    );
+}
+
+
+// ==============================
+// BOTTOM
+// ==============================
+
+// O BOTTOM NÃO SE MOVE
+
+draw_sprite_part_ext(
+    spr_vela_tempo,
+    0,
+
+    0,
+    top_h + meio_h,
+    sprite_w,
+    bottom_h,
+
+    vela_x,
+    vela_y + top_tela + meio_tela,
+
+    escala,
+    escala,
+
+    c_white,
+    1
+);
+
+
+// ==============================
+// TEXTO
+// ==============================
 
 draw_set_font(fnt_primaria);
 draw_set_color(c_white);
 draw_set_halign(fa_center);
 draw_set_valign(fa_top);
-draw_text(vela_x + vela_largura * 0.5, vela_y + vela_altura + 10, texto_tempo);
+
+draw_text(
+    (vela_x + (sprite_w * escala) * 0.5) - 6,
+    vela_y + (sprite_h * escala) - 35,
+    texto_tempo
+);
 
 
 // ========================================
 // BARRA DE MANA
 // ========================================
 
-var escala = 0.2;
+escala = 0.2;
 
 var largura_sprite = sprite_get_width(spr_mana_barra) * escala; 
 var altura_sprite = sprite_get_height(spr_mana_barra) * escala;
