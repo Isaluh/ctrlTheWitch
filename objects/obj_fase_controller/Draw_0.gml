@@ -375,62 +375,168 @@ draw_set_valign(fa_top);
 draw_text(vela_x + vela_largura * 0.5, vela_y + vela_altura + 10, texto_tempo);
 
 
-var margem = 32;
-var largura = 300;
-var altura = 26;
+// ========================================
+// BARRA DE MANA
+// ========================================
 
-var x1 = display_get_gui_width() - largura - margem;
-var y1 = margem;
+var escala = 0.2;
+
+var largura_sprite = sprite_get_width(spr_mana_barra) * escala; 
+var altura_sprite = sprite_get_height(spr_mana_barra) * escala;
+
+var largura = largura_sprite - 85;
+var altura = altura_sprite - 60;
+
+// RESET
+draw_set_color(c_white);
+
+// Centro da tela
+var centro_x = display_get_gui_width() * 0.82;
+
+var x1 = (centro_x - largura * 0.5) + 22;
+var y1 = 32;
+
 var x2 = x1 + largura;
 var y2 = y1 + altura;
 
+
+// ========================================
+// MANA
+// ========================================
+
 var objetivo = global.fases[global.fase_atual].mana_objetivo;
-var mana = clamp(mana_visual, 0, objetivo);
+var mana = clamp(mana_visual, 0, objetivo)
 
 var largura_preenchida = (mana / objetivo) * largura;
+
+
+// ========================================
+// FUNDO DA BARRA
+// ========================================
 
 var cor_fundo = make_color_rgb(15, 25, 55);
 var cor_barra = make_color_rgb(70, 210, 255);
 
 draw_set_color(cor_fundo);
-draw_roundrect(x1, y1, x2, y2, false);
+
+draw_roundrect(
+    x1,
+    y1 + 3,
+    x2,
+    y2,
+    false
+);
+
+
+// ========================================
+// PREENCHIMENTO DA MANA
+// ========================================
 
 draw_set_color(cor_barra);
-draw_roundrect(x1, y1, x1 + largura_preenchida, y2, false);
 
-// divisões
-var divisao_largura = largura / 3;
-var valor_divisao = objetivo / 3;
+draw_roundrect(
+    x1,
+    y1 + 3,
+    x1 + largura_preenchida,
+    y2,
+    false
+);
+
+
+// ========================================
+// SPRITE DA MOLDURA
+// ========================================
 
 draw_set_color(c_white);
-draw_set_halign(fa_center);
-draw_set_valign(fa_top);
+
+draw_sprite_ext(
+    spr_mana_barra,
+    0,
+    centro_x,
+    y1 + altura * 0.5,
+    escala,
+    escala,
+    0,
+    c_white,
+    1
+);
+
+
+// ========================================
+// DIVISÕES
+// ========================================
+
+var divisao_largura = largura / 3;
+
+for (var i = 1; i < 3; i++)
+{
+    var xx = x1 + divisao_largura * i;
+    var valor = round((objetivo / 3) * i);
+
+    if (mana >= valor)
+        draw_set_color(c_black);
+    else
+        draw_set_color(c_white);
+
+    draw_line(
+        xx,
+        y1 + 3,
+        xx,
+        y2
+    );
+}
+
+// ========================================
+// NÚMEROS ANTES DAS DIVISÕES
+// ========================================
+
+draw_set_halign(fa_right);
+draw_set_valign(fa_middle);
 
 for (var i = 1; i <= 3; i++)
 {
     var xx = x1 + divisao_largura * i;
-    var valor = round(valor_divisao * i);
+    var valor = round((objetivo / 3) * i);
 
-    // linha sempre branca
-    draw_set_color(c_white);
+    var texto_x = xx - 5;
+    var texto_y = (y1 + altura * 0.5) + 2;
 
-    if (i < 3)
-    {
-        draw_line(xx, y1, xx, y2);
-    }
+    // ========================================
+    // MANA ATINGIU O VALOR
+    // ========================================
 
-    // número muda de cor
     if (mana >= valor)
-        draw_set_color(make_color_rgb(70, 210, 255));
+    {
+        // Contorno branco
+        draw_set_color(c_black);
+
+        draw_text(
+            texto_x,
+            texto_y,
+            string(valor)
+        );
+    }
+    
     else
+    {
         draw_set_color(c_white);
 
-    draw_text(xx, y2 + 6, string(valor));
+        draw_text(
+            texto_x,
+            texto_y,
+            string(valor)
+        );
+    }
 }
 
-draw_set_color(c_white);
+
+// ========================================
+// RESET
+// ========================================
+
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
+draw_set_color(c_white);
 
 
 

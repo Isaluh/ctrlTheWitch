@@ -38,7 +38,7 @@ function scr_save_game(fasesalvar, dadosFase)
         ini_write_real(sec, "palavras_completadas", dadosFase.palavras_completadas);
         ini_write_real(sec, "palavras_erradas", dadosFase.palavras_erradas);
         ini_write_real(sec, "npc_restantes", dadosFase.npc_restantes);
-        ini_write_real(sec, "fase_completa", true);
+        ini_write_real(sec, "fase_completa", dadosFase.fase_completa);
 
         show_debug_message("Save atualizado!");
     }

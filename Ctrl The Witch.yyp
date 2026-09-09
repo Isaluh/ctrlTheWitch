@@ -144,6 +144,7 @@
     {"id":{"name":"spr_lagrima","path":"sprites/spr_lagrima/spr_lagrima.yy",},},
     {"id":{"name":"spr_lixo","path":"sprites/spr_lixo/spr_lixo.yy",},},
     {"id":{"name":"spr_lobisomem","path":"sprites/spr_lobisomem/spr_lobisomem.yy",},},
+    {"id":{"name":"spr_mana_barra","path":"sprites/spr_mana_barra/spr_mana_barra.yy",},},
     {"id":{"name":"spr_mana_obj","path":"sprites/spr_mana_obj/spr_mana_obj.yy",},},
     {"id":{"name":"spr_mana","path":"sprites/spr_mana/spr_mana.yy",},},
     {"id":{"name":"spr_menu","path":"sprites/spr_menu/spr_menu.yy",},},

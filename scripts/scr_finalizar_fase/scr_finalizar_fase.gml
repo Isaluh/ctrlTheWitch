@@ -22,6 +22,7 @@ function scr_finalizar_fase()
     // marca fase como completa SOMENTE se ganhou pelo menos 1
     if (mana_ganha > 0)
     {
+		show_debug_message("fase completa ein!!!!")
         estado.fase_completa = true;
     }
 
