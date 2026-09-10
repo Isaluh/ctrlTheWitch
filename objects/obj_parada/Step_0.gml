@@ -66,9 +66,9 @@ if (npcAtual != noone)
 		        }
 				var pedido_gerado = noone
 				if(global.fase_atual >= 4){
-					pedido_gerado = scr_pegar_pedido(global.fase_atual, 2, 3);
-				}else{
 					pedido_gerado = scr_pegar_pedido(global.fase_atual, 3, 4);
+				}else{
+					pedido_gerado = scr_pegar_pedido(global.fase_atual, 2, 3);
 				}
 				paradaPai.pedido.itens = pedido_gerado;
 				paradaPai.pedido.visivel = true;

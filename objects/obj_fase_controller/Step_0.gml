@@ -3,9 +3,9 @@ if(global.compra){
 		
 	ds_list_clear(info_compra_fase);
 	ds_list_add(info_compra_fase,
-		{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-		{texto: "Inventário (3)", x: 0.4, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
-		{texto: "Pronto", x: 0.8, y: 0.1, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+		{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
+		{texto: "Inventário [3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+		{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 	)
 	scr_melhorias();
 	with(obj_interacao){
@@ -33,10 +33,10 @@ function fase_ir_para(alvo){
 		global.estado_atual_jogo = ESTADO_JOGO.COMPRA
 		
 		ds_list_clear(info_compra_fase);
-		ds_list_add(info_compra_fase,
-			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário (3)", x: 0.4, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
-			{texto: "Pronto", x: 0.8, y: 0.1, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
+			ds_list_add(info_compra_fase,
+			{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
+			{texto: "Inventário [3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 		scr_melhorias();
 		with(obj_interacao){
@@ -59,9 +59,9 @@ function add_melhoria(alvo){
 		
 		ds_list_clear(info_compra_fase);
 		ds_list_add(info_compra_fase,
-			{texto: "Mana Compra = " + string(global.mana_compra), x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário (3)", x: 0.4, y: 0.05, variacao: TIPO_FONTE.ACAO, color: c_white, acao: "Inventário"},
-			{texto: "Pronto", x: 0.8, y: 0.1, variacao: TIPO_FONTE.ACAO, color: c_white, acao: "Pronto"},
+			{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
+			{texto: "Inventário [3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 	}
 	else if(alvo == "Pronto") acao_melhoria(alvo)

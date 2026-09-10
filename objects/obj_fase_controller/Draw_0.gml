@@ -180,6 +180,11 @@ if (estado == ESTADO_JOGO.COMPRA)
 	var w = display_get_gui_width();
     var h = display_get_gui_height();
 
+    // Fundo escuro
+    draw_set_alpha(0.2);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, w, h, false);
+
     var lista_info = info_compra_fase;
 
     // ===============================
@@ -200,6 +205,123 @@ if (estado == ESTADO_JOGO.COMPRA)
         var eh_opcao = variable_struct_exists(item, "acao");
 
         draw_set_alpha(bloqueada ? 0.7 : 1);
+		
+		if (variable_struct_exists(item, "desenho") && visivel)
+        {
+            if (item.desenho == "mana" && texto != "")
+            {	   
+				draw_set_font(fnt_primaria);
+
+		        // ===============================
+		        // POSIÇÃO DO FIM DO TEXTO
+		        // ===============================
+
+		        var largura_texto = string_width(texto);
+
+		        // Como o texto está centralizado
+		        var fim_texto = draw_x + largura_texto * 0.5;
+
+		        // ===============================
+		        // SPRITE
+		        // ===============================
+
+		        var escala_mana = 0.11;
+		        var sprite_w = sprite_get_width(spr_mana) * escala_mana;
+
+		        var espacamento = 15;
+
+		        var mana_x =
+		            fim_texto +
+		            espacamento +
+		            sprite_w * 0.5;
+
+		        var mana_y = draw_y + 4;
+
+		        draw_sprite_ext(
+		            spr_mana,
+		            0,
+		            mana_x,
+		            mana_y + 2,
+		            escala_mana,
+		            escala_mana,
+		            0,
+		            c_white,
+		            1
+		        );
+
+		        // ===============================
+		        // FECHAMENTO ]
+		        // ===============================
+
+		        var fecha_x =
+		            mana_x +
+		            sprite_w * 0.5 +
+		            espacamento;
+
+		        draw_set_color(c_white);
+		        draw_text(
+		            fecha_x - 10,
+		            draw_y,
+		            "]"
+		        );
+			}
+			else if (item.desenho == "obj_mana")
+			{	   
+			    // ===============================
+			    // Ícone
+			    // ===============================
+			    var escala = 0.12;
+
+			    var sprite_w = sprite_get_width(spr_mana_obj) * escala;
+			    var sprite_h = sprite_get_height(spr_mana_obj) * escala;
+
+			    var padding = 4;
+			    var raio = 6;
+
+			    // ===============================
+			    // FUNDO ARREDONDADO
+			    // ===============================
+			    draw_set_color(make_color_rgb(206, 177, 163));
+			    draw_set_alpha(1);
+
+			    draw_roundrect(
+			        draw_x - sprite_w * 0.5 - padding,
+			        draw_y - sprite_h * 0.5 - padding,
+			        draw_x + sprite_w * 0.5 + padding,
+			        draw_y + sprite_h * 0.5 + padding,
+			        false
+			    );
+
+			    // ===============================
+			    // SPRITE
+			    // ===============================
+			    draw_set_color(c_white);
+
+			    draw_sprite_ext(
+			        spr_mana_obj,
+			        0,
+			        draw_x,
+			        draw_y,
+			        escala,
+			        escala,
+			        0,
+			        c_white,
+			        1
+			    );
+
+			    // ===============================
+			    // VALOR
+			    // ===============================
+			    scr_gerar_fonte(
+			        global.mana_compra,
+			        draw_x + 12,
+			        draw_y - 10,
+			        TIPO_FONTE.SUBTITULO,
+			        c_black
+			    );
+			}
+
+		}
 
         // ===============================
         // TEXTO / OPÇÕES
@@ -243,13 +365,11 @@ if (estado == ESTADO_JOGO.COMPRA)
 	{
 		var cx = w * 0.5;
 		var cy = h * 0.5;
-
-		// Fundo escuro
-		draw_set_alpha(0.6);
-		draw_set_color(c_black);
-		draw_rectangle(0, 0, w, h, false);
-		draw_set_alpha(1);
-
+		
+		draw_set_alpha(0.5);
+	    draw_set_color(c_black);
+	    draw_rectangle(0, 0, w, h, false);
+	
 		// Sprite
 		var scale = 0.5; 
 		draw_sprite_ext(spr_tela_info_fase, 0, cx, cy, scale, scale, 0, c_white, 1);
@@ -374,7 +494,7 @@ if (tempo_total > 0)
 // POSIÇÃO / ESCALA
 // ==============================
 
-var vela_x = -20;
+var vela_x = -22;
 var vela_y = 220;
 
 var escala = 0.22;

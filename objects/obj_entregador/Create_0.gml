@@ -14,8 +14,8 @@ balao = {
 }
 estado = ESTADO_NPC.DE_FORA
 
-image_xscale = 0.11;
-image_yscale = 0.11;
+image_xscale = 0.25;
+image_yscale = 0.25;
 
 spawn_x = 1120
 spawn_y = 256
