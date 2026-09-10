@@ -363,7 +363,7 @@ var proporcao = 1;
 if (tempo_total > 0)
 {
     proporcao = clamp(
-        tempo_restante / tempo_total,
+        (tempo_total - tempo_passado) / tempo_total,
         0,
         1
     );
@@ -390,7 +390,7 @@ var sprite_h = sprite_get_height(spr_vela_tempo);
 // ==============================
 
 // Ajuste esses valores para sua sprite
-var top_h = 200;
+var top_h = 400;
 var bottom_h = 210;
 
 var meio_h = sprite_h - top_h - bottom_h;
@@ -631,7 +631,7 @@ for (var i = 1; i <= 3; i++)
     var xx = x1 + divisao_largura * i;
     var valor = round((objetivo / 3) * i);
 
-    var texto_x = xx - 5;
+    var texto_x = xx - 8;
     var texto_y = (y1 + altura * 0.5) + 2;
 
     // ========================================

@@ -17,21 +17,18 @@ function scr_finalizar_fase()
     if (mana_ganha > 0)
     {
         global.mana_compra += mana_ganha;
-    }
-
-    // marca fase como completa SOMENTE se ganhou pelo menos 1
-    if (mana_ganha > 0)
-    {
+		
+		// marca fase como completa SOMENTE se ganhou pelo menos 1
 		show_debug_message("fase completa ein!!!!")
         estado.fase_completa = true;
+		
+		// salva progresso máximo liberado
+	    if (fase.id >= global.fase_maxima)
+	    {
+	        global.fase_maxima = fase.id;
+	    }
     }
-
-    // salva progresso máximo liberado
-    if (fase.id >= global.fase_maxima)
-    {
-        global.fase_maxima = fase.id;
-    }
-	
+    
 	var digitacao =
     instance_find(obj_digitacao_controller, 0);
 
