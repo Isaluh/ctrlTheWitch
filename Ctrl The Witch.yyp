@@ -35,6 +35,7 @@
   },
   "name":"Ctrl The Witch",
   "resources":[
+    {"id":{"name":"ext_capslock","path":"extensions/ext_capslock/ext_capslock.yy",},},
     {"id":{"name":"fnt_primaria_info","path":"fonts/fnt_primaria_info/fnt_primaria_info.yy",},},
     {"id":{"name":"fnt_primaria_titulo","path":"fonts/fnt_primaria_titulo/fnt_primaria_titulo.yy",},},
     {"id":{"name":"fnt_primaria","path":"fonts/fnt_primaria/fnt_primaria.yy",},},

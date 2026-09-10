@@ -1,11 +1,12 @@
-//verificar oq posso fazer
-if (keyboard_check_pressed(20)) {
-    caps_ativo = !caps_ativo;
+caps_ativo = (caps_lock_ativo() == 1);
+
+var tecla = keyboard_lastchar;
+
+if (tecla == "")
+{
+    exit;
 }
 
- // Pega a última tecla pressionada
-var tecla = keyboard_lastchar;
-if (tecla == "") exit;
 keyboard_lastchar = "";
 
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE && keyboard_check_pressed(vk_escape)){
