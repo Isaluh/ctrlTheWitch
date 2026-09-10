@@ -4,7 +4,7 @@ if(global.compra){
 	ds_list_clear(info_compra_fase);
 	ds_list_add(info_compra_fase,
 		{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-		{texto: "Inventário [3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+		{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
 		{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 	)
 	scr_melhorias();
@@ -35,7 +35,7 @@ function fase_ir_para(alvo){
 		ds_list_clear(info_compra_fase);
 			ds_list_add(info_compra_fase,
 			{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário [3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
 			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 		scr_melhorias();
@@ -60,7 +60,7 @@ function add_melhoria(alvo){
 		ds_list_clear(info_compra_fase);
 		ds_list_add(info_compra_fase,
 			{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário [3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
+			{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário"},
 			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 	}

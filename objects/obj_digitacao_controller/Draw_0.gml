@@ -32,65 +32,65 @@ if (caps_ativo) {
     );
 }
 
-if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
-{
-    var draw_x = 0.06 * w;
-    var draw_y = 0.90 * h;
+//if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
+//{
+//    var draw_x = 0.06 * w;
+//    var draw_y = 0.90 * h;
 
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_middle);
-    draw_set_color(c_white);
+//    draw_set_halign(fa_left);
+//    draw_set_valign(fa_middle);
+//    draw_set_color(c_white);
 
-    var wpm_atual = 0;
+//    var wpm_atual = 0;
 
-	if (ds_list_size(stats.wpms) > 0)
-	{
-	    wpm_atual =
-	        stats.wpms[| ds_list_size(stats.wpms) - 1];
-	}
+//	if (ds_list_size(stats.wpms) > 0)
+//	{
+//	    wpm_atual =
+//	        stats.wpms[| ds_list_size(stats.wpms) - 1];
+//	}
 
-	draw_text(
-	    draw_x,
-	    draw_y - 22,
-	    "WPM: " + string(round(wpm_atual))
-	);
+//	draw_text(
+//	    draw_x,
+//	    draw_y - 22,
+//	    "WPM: " + string(round(wpm_atual))
+//	);
 	
-	var soma = 0;
-	var total = ds_list_size(stats.wpms);
+//	var soma = 0;
+//	var total = ds_list_size(stats.wpms);
 
-	for (var i = 0; i < total; i++)
-	{
-	    soma += stats.wpms[| i];
-	}
+//	for (var i = 0; i < total; i++)
+//	{
+//	    soma += stats.wpms[| i];
+//	}
 
-	var wpm_medio = 0;
+//	var wpm_medio = 0;
 
-	if (total > 0)
-	{
-	    wpm_medio = soma / total;
-	}
+//	if (total > 0)
+//	{
+//	    wpm_medio = soma / total;
+//	}
 
-	draw_text(
-	    draw_x,
-	    draw_y,
-	    "WPM media: " + string(round(wpm_medio))
-	);
+//	draw_text(
+//	    draw_x,
+//	    draw_y,
+//	    "WPM media: " + string(round(wpm_medio))
+//	);
 
-    draw_text(
-        draw_x,
-        draw_y + 22,
-        "Precisao: " + string(round(stats.precisao)) + "%"
-    );
+//    draw_text(
+//        draw_x,
+//        draw_y + 22,
+//        "Precisao: " + string(round(stats.precisao)) + "%"
+//    );
 
-    draw_text(
-        draw_x,
-        draw_y + 44,
-        "Corretas: " + string(stats.teclas_corretas)
-    );
+//    draw_text(
+//        draw_x,
+//        draw_y + 44,
+//        "Corretas: " + string(stats.teclas_corretas)
+//    );
 
-    draw_text(
-        draw_x,
-        draw_y + 66,
-        "Erradas: " + string(stats.teclas_erradas)
-    );
-}
+//    draw_text(
+//        draw_x,
+//        draw_y + 66,
+//        "Erradas: " + string(stats.teclas_erradas)
+//    );
+//}
