@@ -18,6 +18,8 @@ if (amuleto_aberto)
         c_white,
         1
     );
+	
+	depth = 0
 
     // =========================
     // CONFIGURAÇÃO

@@ -31,7 +31,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -138,8 +138,6 @@
     {"id":{"name":"spr_frankenstein","path":"sprites/spr_frankenstein/spr_frankenstein.yy",},},
     {"id":{"name":"spr_frasco","path":"sprites/spr_frasco/spr_frasco.yy",},},
     {"id":{"name":"spr_fundo_amuleto","path":"sprites/spr_fundo_amuleto/spr_fundo_amuleto.yy",},},
-    {"id":{"name":"spr_fundo_parede","path":"sprites/spr_fundo_parede/spr_fundo_parede.yy",},},
-    {"id":{"name":"spr_fundo_preto","path":"sprites/spr_fundo_preto/spr_fundo_preto.yy",},},
     {"id":{"name":"spr_gato","path":"sprites/spr_gato/spr_gato.yy",},},
     {"id":{"name":"spr_grimorio","path":"sprites/spr_grimorio/spr_grimorio.yy",},},
     {"id":{"name":"spr_interacao","path":"sprites/spr_interacao/spr_interacao.yy",},},
