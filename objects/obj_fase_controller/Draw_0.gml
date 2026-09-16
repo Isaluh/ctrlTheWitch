@@ -225,7 +225,7 @@ if (estado == ESTADO_JOGO.COMPRA)
 		        // SPRITE
 		        // ===============================
 
-		        var escala_mana = 0.1;
+		        var escala_mana = 0.09;
 		        var sprite_w = sprite_get_width(spr_mana) * escala_mana;
 
 		        var espacamento = 15;

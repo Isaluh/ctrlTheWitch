@@ -1,4 +1,6 @@
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
+	depth = -y
+	
 	if (ds_list_size(alvos_lista) > 0)
 	{
 		path_speed = velocidade;
@@ -325,6 +327,8 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	{
 	    speed = 0;
 	}
+}else{
+	depth = 0
 }
 
 // ===============================

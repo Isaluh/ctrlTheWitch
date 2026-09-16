@@ -18,18 +18,51 @@ function fazer_acao(){
 	
 	// GABARITO
 	var x_gabarito = [0.4, 0.5, 0.6];
-	
+
 	for (var i = 0; i < 3; i++)
 	{
-		ds_list_add(
-			global.info_minigame,
-			{
-				texto: gabarito[| i],
-				x: x_gabarito[i],
-				y: 0.24,
-				variacao: TIPO_FONTE.ACAO,
-			}
-		);
+	    var palavra = gabarito[| i];
+	    var texto_exibido = "";
+	    var letra_revelada = false;
+
+	    for (var j = 1; j <= string_length(palavra); j++)
+	    {
+	        if (irandom(1) == 1)
+	        {
+	            texto_exibido += string_char_at(palavra, j);
+	            letra_revelada = true;
+	        }
+	        else
+	        {
+	            texto_exibido += "_";
+	        }
+	    }
+
+	    // Garante que pelo menos uma letra apareça
+	    if (!letra_revelada)
+	    {
+	        var letra = irandom_range(1, string_length(palavra));
+
+	        texto_exibido = "";
+
+	        for (var j = 1; j <= string_length(palavra); j++)
+	        {
+	            if (j == letra)
+	                texto_exibido += string_char_at(palavra, j);
+	            else
+	                texto_exibido += "_";
+	        }
+	    }
+
+	    ds_list_add(
+	        global.info_minigame,
+	        {
+	            texto: texto_exibido,
+	            x: x_gabarito[i],
+	            y: 0.24,
+	            variacao: TIPO_FONTE.ACAO,
+	        }
+	    );
 	}
 	
 	

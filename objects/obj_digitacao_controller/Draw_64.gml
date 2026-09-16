@@ -15,6 +15,7 @@ draw_text_transformed(
     0
 );
 
+
 if (caps_ativo) {
 
     var draw_x = 0.06 * w;

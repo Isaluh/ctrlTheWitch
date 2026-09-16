@@ -1,3 +1,9 @@
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
+	depth = -y
+}else{
+	depth = 0
+}
+
 if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JOGO.FASE && variante != TIPO_NPC.MORCEGO){
 	switch(estado)
 	{
