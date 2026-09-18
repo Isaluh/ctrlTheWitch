@@ -1,6 +1,11 @@
-if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME || global.estado_atual_jogo == ESTADO_JOGO.PAUSE){
 	depth = -y
-	
+}else{
+	depth = 0
+}
+
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
+
 	if (ds_list_size(alvos_lista) > 0)
 	{
 		path_speed = velocidade;
@@ -9,6 +14,13 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 
 		if (instance_exists(alvo_atual))
 	    {
+
+			if(variable_struct_exists(alvo_atual, "tipo_interacao") && alvo_atual.tipo_interacao = TIPO_INTERACAO.ITEM && alvo_atual.em_fila == false){
+				show_debug_message("ITEM")
+				scr_devolver_palavra(alvo_atual.palavra.texto);
+				alvo_atual.palavra.texto = scr_pegar_palavra();
+				alvo_atual.em_fila = true
+			}
 	   
 		   // resolve parada pai
 		    if (alvo_atual.object_index == obj_parada && alvo_atual.paradaPai != noone)
@@ -38,6 +50,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 				path_end();
 	            speed = 0;
 				seguindo = false;
+				alvo_atual.em_fila = false
 			
 	            // Se for NPC → entrega itens
 				if (alvo_atual.object_index == obj_parada)
@@ -296,8 +309,9 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 						//}
 					}
 				
-					scr_devolver_palavra(alvo_atual.palavra.texto);
-					alvo_atual.palavra.texto = scr_pegar_palavra();
+					//scr_devolver_palavra(alvo_atual.palavra.texto);
+					//alvo_atual.palavra.texto = scr_pegar_palavra();
+					
 				
 				}
 			
@@ -327,8 +341,6 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	{
 	    speed = 0;
 	}
-}else{
-	depth = 0
 }
 
 // ===============================

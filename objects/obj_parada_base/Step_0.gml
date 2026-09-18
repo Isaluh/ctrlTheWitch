@@ -7,7 +7,7 @@ if (completo)
     completo = false;
 }
 
-if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME || global.estado_atual_jogo == ESTADO_JOGO.PAUSE){
 	depth = -y
 }else{
 	depth = 0

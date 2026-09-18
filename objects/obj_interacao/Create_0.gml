@@ -2,6 +2,7 @@ area_aprox = 50
 area_x = x
 area_y = y
 completo = false
+em_fila = false
 
 function atualizar_visibilidade_itens()
 {
