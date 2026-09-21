@@ -1,7 +1,7 @@
-if(global.estado_atual_jogo == ESTADO_JOGO.FASE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME || global.estado_atual_jogo == ESTADO_JOGO.PAUSE){
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	depth = -y
 }else{
-	depth = 0
+	depth = original_depth
 }
 
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
@@ -14,19 +14,24 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 
 		if (instance_exists(alvo_atual))
 	    {
-
-			if(variable_struct_exists(alvo_atual, "tipo_interacao") && alvo_atual.tipo_interacao = TIPO_INTERACAO.ITEM && alvo_atual.em_fila == false){
-				show_debug_message("ITEM")
-				scr_devolver_palavra(alvo_atual.palavra.texto);
-				alvo_atual.palavra.texto = scr_pegar_palavra();
-				alvo_atual.em_fila = true
-			}
 	   
 		   // resolve parada pai
 		    if (alvo_atual.object_index == obj_parada && alvo_atual.paradaPai != noone)
 		    {
 		        alvo_atual = alvo_atual.paradaPai;
 		    }
+			
+			if(alvo_atual.em_fila == false){
+				show_debug_message("ITEM")
+				if(variable_struct_exists(alvo_atual, "tipo_interacao") && alvo_atual.tipo_interacao = TIPO_INTERACAO.ITEM){
+					scr_devolver_palavra(alvo_atual.palavra.texto);
+					alvo_atual.palavra.texto = scr_pegar_palavra();
+				}else{
+					alvo_atual.palavra.bloqueada = true
+				}
+				
+				alvo_atual.em_fila = true
+			}
 
 		    var alvo_x = alvo_atual.area_x;
 		    var alvo_y = alvo_atual.area_y;

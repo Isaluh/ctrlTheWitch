@@ -1,7 +1,7 @@
-if(global.estado_atual_jogo == ESTADO_JOGO.FASE || global.estado_atual_jogo == ESTADO_JOGO.MINIGAME || global.estado_atual_jogo == ESTADO_JOGO.PAUSE){
+if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	depth = -y
 }else{
-	depth = 0
+	depth = original_depth
 }
 
 if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JOGO.FASE && variante != TIPO_NPC.MORCEGO){

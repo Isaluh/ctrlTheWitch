@@ -20,3 +20,4 @@ pedido = {
 
 paradaPai = noone;
 subParadas = [];
+em_fila = false

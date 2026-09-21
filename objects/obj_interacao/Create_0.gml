@@ -3,6 +3,7 @@ area_x = x
 area_y = y
 completo = false
 em_fila = false
+original_depth = depth
 
 function atualizar_visibilidade_itens()
 {

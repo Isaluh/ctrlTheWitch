@@ -51,7 +51,7 @@ if (!ehAssento)
             bloqueada
         );
 		
-		if (global.alvo.npcAtual.em_fila)
+		if (em_fila)
 		{
 		    var largura_texto = string_width(texto);
 		    var metade_texto = largura_texto / 2;
@@ -59,10 +59,10 @@ if (!ehAssento)
 		    draw_sprite_ext(
 		        spr_estrela,
 		        0,
-		        draw_x + metade_texto + 10,
-		        draw_y + 4,
-		        0.05,
-		        0.05,
+		        draw_x + metade_texto + 14,
+		        draw_y + 3,
+		        0.06,
+		        0.06,
 		        0,
 		        c_white,
 		        1

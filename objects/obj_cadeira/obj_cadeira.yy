@@ -1,9 +1,7 @@
 {
   "$GMObject":"",
   "%Name":"obj_cadeira",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"obj_cadeira",
   "overriddenProperties":[],
@@ -11,7 +9,10 @@
     "name":"objects",
     "path":"folders/objects.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_itens_cenario",
+    "path":"objects/obj_itens_cenario/obj_itens_cenario.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

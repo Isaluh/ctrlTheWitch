@@ -21,8 +21,20 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
         // =============================
         var texto = palavra.texto;
 
-        var draw_x = x;
-        var draw_y = y - 50;
+        var largura_sprite = sprite_get_width(sprite_index) * abs(image_xscale);
+		var altura_sprite  = sprite_get_height(sprite_index) * abs(image_yscale);
+
+		var offset_x = sprite_get_xoffset(sprite_index) * abs(image_xscale);
+		var offset_y = sprite_get_yoffset(sprite_index) * abs(image_yscale);
+
+		// Limite superior real da sprite
+		var topo_sprite = y - offset_y;
+
+		// Espaçamento entre a sprite e a palavra
+		var espacamento = 30;
+
+		var draw_x = x + (largura_sprite / 2) - offset_x;
+		var draw_y = topo_sprite - espacamento;
 
         var bloqueada = palavra.bloqueada;
         var eh_alvo = (global.alvo == id);
@@ -55,10 +67,10 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
 		    draw_sprite_ext(
 		        spr_estrela,
 		        0,
-		        draw_x + metade_texto + 10,
-		        draw_y + 4,
-		        0.05,
-		        0.05,
+		        draw_x + metade_texto + 14,
+		        draw_y + 3,
+		        0.06,
+		        0.06,
 		        0,
 		        c_white,
 		        1
