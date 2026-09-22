@@ -5,7 +5,7 @@ if (saco_aberto)
     var cx = display_get_gui_width() / 2;
     var cy = display_get_gui_height() / 2;
 
-    depth = -100;
+    depth = -300;
 
     draw_sprite_ext(
         spr_quadro,

@@ -5,6 +5,8 @@ completo = false
 em_fila = false
 original_depth = depth
 
+show_debug_message("DEPTH DE OBJ_INTERACAO: " + string(original_depth))
+
 function atualizar_visibilidade_itens()
 {
 	show_debug_message("vendo visibilidade de itens")

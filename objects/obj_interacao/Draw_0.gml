@@ -61,16 +61,17 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
 		
 		if (em_fila)
 		{
-		    var largura_texto = string_width(texto);
-		    var metade_texto = largura_texto / 2;
+		    // Canto inferior direito da sprite
+		    var direita_sprite = x + largura_sprite - offset_x;
+		    var baixo_sprite = y + altura_sprite - offset_y;
 
 		    draw_sprite_ext(
 		        spr_estrela,
 		        0,
-		        draw_x + metade_texto + 14,
-		        draw_y + 3,
-		        0.06,
-		        0.06,
+		        direita_sprite - 12,
+		        baixo_sprite - 18,
+		        0.08,
+		        0.08,
 		        0,
 		        c_white,
 		        1

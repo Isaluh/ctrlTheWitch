@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"spr_bancada_baixo",
   "bboxMode":0,
-  "bbox_bottom":688,
+  "bbox_bottom":691,
   "bbox_left":0,
-  "bbox_right":1793,
+  "bbox_right":1839,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"640428eb-5881-4e72-af72-27e22e1009dd","name":"640428eb-5881-4e72-af72-27e22e1009dd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"f4da3bd7-ebff-4ca7-b95b-697353b11080","name":"f4da3bd7-ebff-4ca7-b95b-697353b11080","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":689,
+  "height":692,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"af58a7f4-2058-4373-ba6e-5b507b2fd416","blendMode":0,"displayName":"default","isLocked":false,"name":"af58a7f4-2058-4373-ba6e-5b507b2fd416","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"455d1a6d-4999-444f-a65e-a4a3b9c53c28","blendMode":0,"displayName":"default","isLocked":false,"name":"455d1a6d-4999-444f-a65e-a4a3b9c53c28","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_bancada_baixo",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"640428eb-5881-4e72-af72-27e22e1009dd","path":"sprites/spr_bancada_baixo/spr_bancada_baixo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"3ba2bfc4-599a-4cc9-aaa3-44da934b0e2b","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"f4da3bd7-ebff-4ca7-b95b-697353b11080","path":"sprites/spr_bancada_baixo/spr_bancada_baixo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"8ea56eff-2109-4b3f-9b31-649a5b223744","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":1794,
+  "width":1840,
 }

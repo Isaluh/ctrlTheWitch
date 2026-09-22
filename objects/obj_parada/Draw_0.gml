@@ -1,4 +1,4 @@
-   event_inherited();
+event_inherited();
 //draw_self();
 
 if (!ehAssento)
@@ -53,21 +53,33 @@ if (!ehAssento)
 		
 		if (em_fila)
 		{
-		    var largura_texto = string_width(texto);
-		    var metade_texto = largura_texto / 2;
+		    var largura_sprite = sprite_get_width(npcAtual.sprite_index) * abs(npcAtual.image_xscale);
+		    var altura_sprite  = sprite_get_height(npcAtual.sprite_index) * abs(npcAtual.image_yscale);
 
+		    var offset_x = sprite_get_xoffset(npcAtual.sprite_index) * abs(npcAtual.image_xscale);
+		    var offset_y = sprite_get_yoffset(npcAtual.sprite_index) * abs(npcAtual.image_yscale);
+
+		    // Limites reais da sprite na tela
+		    var esquerda_sprite = npcAtual.x - offset_x;
+		    var topo_sprite = npcAtual.y - offset_y;
+
+		    var direita_sprite = esquerda_sprite + largura_sprite;
+		    var baixo_sprite = topo_sprite + altura_sprite;
+
+		    // Estrela no canto inferior direito, levemente para dentro/cima
 		    draw_sprite_ext(
 		        spr_estrela,
 		        0,
-		        draw_x + metade_texto + 14,
-		        draw_y + 3,
-		        0.06,
-		        0.06,
+		        direita_sprite - 10,
+		        baixo_sprite - 14,
+		        0.085,
+		        0.085,
 		        0,
 		        c_white,
 		        1
 		    );
 		}
+
 
         draw_set_alpha(1);
         draw_set_color(c_white);
