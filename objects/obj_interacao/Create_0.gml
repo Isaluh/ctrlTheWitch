@@ -3,9 +3,6 @@ area_x = x
 area_y = y
 completo = false
 em_fila = false
-original_depth = depth
-
-show_debug_message("DEPTH DE OBJ_INTERACAO: " + string(original_depth))
 
 function atualizar_visibilidade_itens()
 {

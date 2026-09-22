@@ -1,3 +1,4 @@
+depth = -100
 var w = display_get_gui_width();
 var h = display_get_gui_height();
 

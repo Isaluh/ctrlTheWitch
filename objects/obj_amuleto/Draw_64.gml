@@ -1,5 +1,3 @@
-event_inherited();
-
 if (amuleto_aberto)
 {
     var cx = display_get_gui_width() / 2;

@@ -6,4 +6,3 @@ caminho = path_add();
 seguindo = false;
 
 alvo_pro_sucesso = noone
-original_depth = depth

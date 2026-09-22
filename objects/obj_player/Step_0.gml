@@ -1,7 +1,5 @@
-if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
-	depth = -y
-}else{
-	depth = original_depth
+if(global.estado_atual_jogo != ESTADO_JOGO.MENU && global.estado_atual_jogo != ESTADO_JOGO.MENU_FASES && global.estado_atual_jogo != ESTADO_JOGO.MENU_AJUSTES){
+	depth = -y;
 }
 
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
