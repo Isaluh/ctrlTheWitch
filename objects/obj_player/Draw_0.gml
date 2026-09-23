@@ -1,5 +1,20 @@
 draw_self();
 
+//var y_depth = y;
+
+//draw_set_color(c_yellow);
+//draw_circle(x, y, 4, false);
+
+//draw_set_color(c_red);
+//draw_circle(x, y_depth, 5, false);
+
+//draw_set_color(c_lime);
+//draw_line(x, y, x, y_depth);
+
+//draw_set_color(c_white);
+//draw_text(x + 8, y_depth, "depth=" + string(y_depth)
+//);
+
 //draw_set_color(c_red);
 //draw_set_alpha(0.3);
 //draw_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, false);

@@ -23,7 +23,7 @@
   ],
   "name":"spr_cadeira",
   "nineSlice":null,
-  "origin":1,
+  "origin":7,
   "parent":{
     "name":"sprites",
     "path":"folders/sprites.yy",
@@ -76,7 +76,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":98,
-    "yorigin":0,
+    "yorigin":226,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

@@ -1,5 +1,9 @@
 if(global.estado_atual_jogo != ESTADO_JOGO.MENU && global.estado_atual_jogo != ESTADO_JOGO.MENU_FASES && global.estado_atual_jogo != ESTADO_JOGO.MENU_AJUSTES){
-	depth = -y;
+	if(tipo_interacao == TIPO_INTERACAO.ITEM){
+		depth = -(y + (sprite_get_height(sprite_index) * abs(image_yscale)) * 0.5 + 20);
+	}else{
+		depth = -y;
+	}
 }
 
 if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JOGO.FASE && variante != TIPO_NPC.MORCEGO){

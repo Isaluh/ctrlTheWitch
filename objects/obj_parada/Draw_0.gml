@@ -5,6 +5,20 @@ if (!ehAssento)
 {
     draw_set_font(fnt_primaria);
     draw_set_valign(fa_top);
+	
+	var topo_npc = y;
+
+	if (ehParavel && instance_exists(npcAtual))
+	{
+	    var escala_x_npc = abs(npcAtual.image_xscale);
+	    var escala_y_npc = abs(npcAtual.image_yscale);
+
+	    var offset_y_npc =
+	        sprite_get_yoffset(npcAtual.sprite_index) * escala_y_npc;
+
+	    topo_npc =
+	        npcAtual.y - offset_y_npc;
+	}
 
     // =============================
     // 📝 PALAVRA
@@ -13,7 +27,15 @@ if (!ehAssento)
     {
         var texto = palavra.texto;
         var draw_x = x;
-        var draw_y = ehParavel ? y - 110 : y - 70;
+        var draw_y;
+		if (ehParavel && instance_exists(npcAtual))
+		{
+			draw_y = topo_npc - 20;
+		}
+		else
+		{
+			draw_y = y - 70;
+		}
 
         // =============================
         // CONFIG
@@ -97,7 +119,15 @@ if (!ehAssento)
 	    var escala_balao_base = 0.3;
 
 	    var offset_y = -10;
-	    var palavra_y = ehParavel ? y - 105 : y - 65;
+	    var palavra_y;
+		if (ehParavel && instance_exists(npcAtual))
+		{
+		    palavra_y = topo_npc - 15;
+		}
+		else
+		{
+		    palavra_y = y - 65;
+		}
 
 	    var p = pedido.itens;
 	    var qtd = array_length(p);
@@ -493,7 +523,21 @@ if (instance_exists(npc_para_barra))
         var barra_largura = 60;
         var barra_altura = 8;
 
-        var offset_y_barra = ehParavel ? y - 120 : y - 80;
+        var offset_y_barra;
+		if (ehParavel && instance_exists(npc_para_barra))
+		{
+		    var topo_barra =
+		        npc_para_barra.y
+		        - sprite_get_yoffset(npc_para_barra.sprite_index)
+		        * abs(npc_para_barra.image_yscale);
+
+		    offset_y_barra = topo_barra - 30;
+		}
+		else
+		{
+		    offset_y_barra = y - 80;
+		}
+
 
         var perc = clamp(
             npc_para_barra.tempo.correndo / npc_para_barra.tempo.max,
