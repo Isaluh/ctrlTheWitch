@@ -1,5 +1,7 @@
 event_inherited();
 
+area_aprox = 100
+
 sprite = spr_raiz
 tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.RAIZ_DE_MANDRAGORA

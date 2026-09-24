@@ -28,7 +28,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 			    else if (!seguindo)
 			    {
 			        show_debug_message("entrou")
-			        obj_path_controller.ir_para(id, p);
+			        obj_path_controller.ir_para(id, p, false);
 			    }
 	        }
 	    }
@@ -206,7 +206,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 			}
 			else if (!seguindo)
 			{
-			    obj_path_controller.ir_para(id, p);
+			    obj_path_controller.ir_para(id, p, false);
 			}
 		}
 		break;

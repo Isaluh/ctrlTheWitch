@@ -393,6 +393,12 @@ switch (global.estado_atual_jogo) {
 				
 				show_debug_message("foi completo!")
 				global.alvo.completo = true
+				if(variable_struct_exists(global.alvo, "tipo_interacao") && global.alvo.tipo_interacao = TIPO_INTERACAO.ITEM){
+					scr_devolver_palavra(global.alvo.palavra.texto);
+					global.alvo.palavra.texto = scr_pegar_palavra();
+				}else{
+					global.alvo.palavra.bloqueada = true
+				}
 				show_debug_message("alvo: " + string(global.alvo))
 				if(variable_struct_exists(global.alvo, "sprite") && global.alvo.sprite == spr_morcego){
 					with(obj_morcego){

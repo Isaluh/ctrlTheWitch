@@ -1,5 +1,7 @@
 event_inherited();
 
+area_aprox = 30
+
 sprite = spr_escama
 tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.ESCAMAS_DE_DRAGAO

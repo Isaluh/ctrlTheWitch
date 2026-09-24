@@ -75,36 +75,59 @@ if (!ehAssento)
 		
 		if (em_fila)
 		{
-		    var largura_sprite = sprite_get_width(npcAtual.sprite_index) * abs(npcAtual.image_xscale);
-		    var altura_sprite  = sprite_get_height(npcAtual.sprite_index) * abs(npcAtual.image_yscale);
+			var largura_sprite;
+		    var altura_sprite;
+		    var offset_x;
+		    var offset_y;
+		    var esquerda_sprite;
+		    var topo_sprite;
+		    var direita_sprite;
+		    var baixo_sprite;
+			
+			if(ehParavel){
+				largura_sprite = sprite_get_width(npcAtual.sprite_index) * abs(npcAtual.image_xscale);
+			    altura_sprite  = sprite_get_height(npcAtual.sprite_index) * abs(npcAtual.image_yscale);
 
-		    var offset_x = sprite_get_xoffset(npcAtual.sprite_index) * abs(npcAtual.image_xscale);
-		    var offset_y = sprite_get_yoffset(npcAtual.sprite_index) * abs(npcAtual.image_yscale);
+			    offset_x = sprite_get_xoffset(npcAtual.sprite_index) * abs(npcAtual.image_xscale);
+			    offset_y = sprite_get_yoffset(npcAtual.sprite_index) * abs(npcAtual.image_yscale);
 
-		    // Limites reais da sprite na tela
-		    var esquerda_sprite = npcAtual.x - offset_x;
-		    var topo_sprite = npcAtual.y - offset_y;
+			    // Limites reais da sprite na tela
+			    esquerda_sprite = npcAtual.x - offset_x;
+			    topo_sprite = npcAtual.y - offset_y;
 
-		    var direita_sprite = esquerda_sprite + largura_sprite;
-		    var baixo_sprite = topo_sprite + altura_sprite;
+			    direita_sprite = (esquerda_sprite + largura_sprite) - 10;
+			    baixo_sprite = (topo_sprite + altura_sprite) - 14;
+			}else{
+			    largura_sprite = sprite_get_width(subParadas[0].npcAtual.sprite_index) * abs(subParadas[0].npcAtual.image_xscale);
+			    altura_sprite  = sprite_get_height(subParadas[0].npcAtual.sprite_index) * abs(subParadas[0].npcAtual.image_yscale);
 
-		    // Estrela no canto inferior direito, levemente para dentro/cima
-		    draw_sprite_ext(
-		        spr_estrela,
-		        0,
-		        direita_sprite - 10,
-		        baixo_sprite - 14,
-		        0.085,
-		        0.085,
-		        0,
-		        c_white,
-		        1
-		    );
-		}
+			    offset_x = sprite_get_xoffset(subParadas[0].npcAtual.sprite_index) * abs(subParadas[0].npcAtual.image_xscale);
+			    offset_y = sprite_get_yoffset(subParadas[0].npcAtual.sprite_index) * abs(subParadas[0].npcAtual.image_yscale);
 
+			    // Limites reais da sprite na tela
+			    esquerda_sprite = subParadas[0].npcAtual.x - offset_x;
+			    topo_sprite = subParadas[0].npcAtual.y - offset_y;
 
-        draw_set_alpha(1);
-        draw_set_color(c_white);
+			    direita_sprite = (esquerda_sprite + largura_sprite) - 10;
+			    baixo_sprite = (topo_sprite + altura_sprite) - 14;
+			}
+			
+			 // Estrela no canto inferior direito, levemente para dentro/cima
+			draw_sprite_ext(
+				spr_estrela,
+				0,
+				direita_sprite,
+				baixo_sprite,
+				0.085,
+				0.085,
+				0,
+				c_white,
+				1
+				);
+			}
+
+			draw_set_alpha(1);
+			draw_set_color(c_white);
     }
 
     // =============================

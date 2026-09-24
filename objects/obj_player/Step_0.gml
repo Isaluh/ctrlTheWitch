@@ -3,6 +3,17 @@ if(global.estado_atual_jogo != ESTADO_JOGO.MENU && global.estado_atual_jogo != E
 }
 
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
+	
+	// Marca todos os alvos que estão na fila
+	for (var i = 0; i < ds_list_size(alvos_lista); i++)
+	{
+	    var alvo = alvos_lista[| i];
+
+	    if (instance_exists(alvo))
+	    {
+	        alvo.em_fila = true;
+	    }
+	}
 
 	if (ds_list_size(alvos_lista) > 0)
 	{
@@ -18,18 +29,6 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 		    {
 		        alvo_atual = alvo_atual.paradaPai;
 		    }
-			
-			if(alvo_atual.em_fila == false){
-				show_debug_message("ITEM")
-				if(variable_struct_exists(alvo_atual, "tipo_interacao") && alvo_atual.tipo_interacao = TIPO_INTERACAO.ITEM){
-					scr_devolver_palavra(alvo_atual.palavra.texto);
-					alvo_atual.palavra.texto = scr_pegar_palavra();
-				}else{
-					alvo_atual.palavra.bloqueada = true
-				}
-				
-				alvo_atual.em_fila = true
-			}
 
 		    var alvo_x = alvo_atual.area_x;
 		    var alvo_y = alvo_atual.area_y;
@@ -43,7 +42,12 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 		    {
 				if (!seguindo)
 				{
-				    obj_path_controller.ir_para(self, alvo_atual); 
+					if(variable_struct_exists(alvo_atual, "tipo_interacao") && alvo_atual.tipo_interacao = TIPO_INTERACAO.ITEM){
+						obj_path_controller.ir_para(self, alvo_atual, true); 
+					}
+					else{
+						obj_path_controller.ir_para(self, alvo_atual, false); 
+					}
 				}
 
 		        exit; // importante pra não executar lógica de chegada antes da hora
