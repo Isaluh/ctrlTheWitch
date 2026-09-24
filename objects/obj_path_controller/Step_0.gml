@@ -23,15 +23,15 @@ function ir_para(_inst, _alvo, _aproximado)
     var end_y = _alvo.area_y;
 	
 	if(_aproximado){
-		end_x = _alvo.area_x + _alvo.area_aprox;
+		end_x = _alvo.area_x;
 		end_y = _alvo.area_y + _alvo.area_aprox;
 	}
 	
 	// Debug visual da linha reta testada
-	global.debug_path_start_x = start_x;
-	global.debug_path_start_y = start_y;
-	global.debug_path_end_x = end_x;
-	global.debug_path_end_y = end_y;
+	//global.debug_path_start_x = start_x;
+	//global.debug_path_start_y = start_y;
+	//global.debug_path_end_x = end_x;
+	//global.debug_path_end_y = end_y;
 
 	var reta_livre = collision_line(
 	    start_x,
@@ -43,7 +43,7 @@ function ir_para(_inst, _alvo, _aproximado)
 	    true
 	) == noone;
 
-	global.debug_path_livre = reta_livre;
+	//global.debug_path_livre = reta_livre;
 
 
     // =========================================================
@@ -55,6 +55,8 @@ function ir_para(_inst, _alvo, _aproximado)
     //
     if (reta_livre)
     {
+		
+		show_debug_message("INDO DE LINHA RETA")
         path_clear_points(path);
 
         path_add_point(path, start_x, start_y, 100);
@@ -64,7 +66,7 @@ function ir_para(_inst, _alvo, _aproximado)
 
         with (_inst)
         {
-            path_start(caminho, velocidade, path_action_stop, false);
+            path_start(caminho, velocidade, path_action_stop, true);
         }
 
         return true;
@@ -75,6 +77,7 @@ function ir_para(_inst, _alvo, _aproximado)
     // 2. TEM COLISÃO -> USA O MP_GRID
     // =========================================================
 
+	show_debug_message("INDO DE COLISIONS")
     mp_grid_clear_all(grid);
     mp_grid_add_instances(grid, obj_colisao, false);
 
@@ -123,28 +126,29 @@ function ir_para(_inst, _alvo, _aproximado)
     // 3. SE FALHOU, LIBERA MAIS AO REDOR E TENTA NOVAMENTE
     // =========================================================
 
-    if (!ok || path_get_length(path) <= 0)
-    {
-        // Libera uma área um pouco maior ao redor do início
-        for (var xx = -4; xx <= 4; xx++)
-        {
-            for (var yy = -4; yy <= 4; yy++)
-            {
-                mp_grid_clear_cell(grid, sx + xx, sy + yy);
-                mp_grid_clear_cell(grid, ex + xx, ey + yy);
-            }
-        }
+    //if (!ok || path_get_length(path) <= 0)
+    //{
+	//	show_debug_message("LIBERANDO AREA MAIOR E TENTANDO DNV COM COLISIONS")
+    //    // Libera uma área um pouco maior ao redor do início
+    //    for (var xx = -4; xx <= 4; xx++)
+    //    {
+    //        for (var yy = -4; yy <= 4; yy++)
+    //        {
+    //            mp_grid_clear_cell(grid, sx + xx, sy + yy);
+    //            mp_grid_clear_cell(grid, ex + xx, ey + yy);
+    //        }
+    //    }
 
-        ok = mp_grid_path(
-            grid,
-            path,
-            start_x,
-            start_y,
-            end_x,
-            end_y,
-            true
-        );
-    }
+    //    ok = mp_grid_path(
+    //        grid,
+    //        path,
+    //        start_x,
+    //        start_y,
+    //        end_x,
+    //        end_y,
+    //        true
+    //    );
+    //}
 
 
     // =========================================================
@@ -156,6 +160,7 @@ function ir_para(_inst, _alvo, _aproximado)
     //
     if (!ok || path_get_length(path) <= 0)
     {
+		show_debug_message("DEU RUIM FORTE MAS VAI ASSIM MESMO")
         show_debug_message(
             "PATH FAIL: " + object_get_name(_inst.object_index)
             + " -> usando caminho direto"
@@ -176,7 +181,7 @@ function ir_para(_inst, _alvo, _aproximado)
 
     with (_inst)
     {
-        path_start(caminho, velocidade, path_action_stop, false);
+        path_start(caminho, velocidade, path_action_stop, true);
     }
 
     return true;

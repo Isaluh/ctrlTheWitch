@@ -21,50 +21,50 @@ draw_self();
 //draw_set_alpha(1);
 
 ////VER AREA APROX
-draw_set_color(c_olive);
-draw_set_alpha(0.4);
-draw_circle(x, y, area_aprox, false);
-draw_set_alpha(1);
+//draw_set_color(c_olive);
+//draw_set_alpha(0.4);
+//draw_circle(x, y, area_aprox, false);
+//draw_set_alpha(1);
 
-if (global.debug_path_livre)
-    draw_set_color(c_lime);
-else
-    draw_set_color(c_red);
+//if (global.debug_path_livre)
+//    draw_set_color(c_lime);
+//else
+//    draw_set_color(c_red);
 
-draw_set_alpha(0.7);
+//draw_set_alpha(0.7);
 
-draw_line(
-    global.debug_path_start_x,
-    global.debug_path_start_y,
-    global.debug_path_end_x,
-    global.debug_path_end_y
-);
+//draw_line(
+//    global.debug_path_start_x,
+//    global.debug_path_start_y,
+//    global.debug_path_end_x,
+//    global.debug_path_end_y
+//);
 
-draw_set_alpha(1);
-draw_set_color(c_white);
+//draw_set_alpha(1);
+//draw_set_color(c_white);
 
 
-if (seguindo && path_exists(caminho))
-{
-    draw_set_color(c_lime);
+//if (seguindo && path_exists(caminho))
+//{
+//    draw_set_color(c_lime);
 
-    var n = path_get_number(caminho);
+//    var n = path_get_number(caminho);
 
-    for (var i = 0; i < n - 1; i++)
-    {
-        var x1 = path_get_point_x(caminho, i);
-        var y1 = path_get_point_y(caminho, i);
-        var x2 = path_get_point_x(caminho, i + 1);
-        var y2 = path_get_point_y(caminho, i + 1);
+//    for (var i = 0; i < n - 1; i++)
+//    {
+//        var x1 = path_get_point_x(caminho, i);
+//        var y1 = path_get_point_y(caminho, i);
+//        var x2 = path_get_point_x(caminho, i + 1);
+//        var y2 = path_get_point_y(caminho, i + 1);
 
-        draw_line(x1, y1, x2, y2);
-        draw_circle(x1, y1, 3, false);
-    }
+//        draw_line(x1, y1, x2, y2);
+//        draw_circle(x1, y1, 3, false);
+//    }
 
-    draw_set_alpha(0.2)
-    draw_set_color(c_lime);
-    draw_circle(x, y, area_aprox, false);
-	draw_set_alpha(1)
+//    draw_set_alpha(0.2)
+//    draw_set_color(c_lime);
+//    draw_circle(x, y, area_aprox, false);
+//	draw_set_alpha(1)
 
     //if (instance_exists(alvo))
     //{
@@ -73,4 +73,4 @@ if (seguindo && path_exists(caminho))
     //}
 
     //draw_set_alpha(1);
-}
+//}

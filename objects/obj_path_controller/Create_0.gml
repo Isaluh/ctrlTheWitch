@@ -9,3 +9,5 @@ grid = mp_grid_create(
 
 mp_grid_add_instances(grid, obj_colisao, false);
 
+//end_x = noone;
+//end_y = noone;

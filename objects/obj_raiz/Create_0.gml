@@ -1,6 +1,6 @@
 event_inherited();
 
-area_aprox = 100
+area_aprox = 95
 
 sprite = spr_raiz
 tipo_interacao = TIPO_INTERACAO.ITEM
