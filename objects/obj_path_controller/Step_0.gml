@@ -125,6 +125,12 @@ function ir_para(_inst, _alvo, _aproximado)
 
     if (!ok || path_get_length(path) <= 0)
     {
+		
+		show_debug_message(
+            "PATH FAIL: " + object_get_name(_inst.object_index)
+            + " -> usando caminho direto"
+        );
+		
         // Libera uma área um pouco maior ao redor do início
         for (var xx = -4; xx <= 4; xx++)
         {
@@ -154,18 +160,18 @@ function ir_para(_inst, _alvo, _aproximado)
     // Se mesmo assim não encontrou caminho, não deixa o comando
     // simplesmente morrer. Cria uma reta até o destino.
     //
-    if (!ok || path_get_length(path) <= 0)
-    {
-        show_debug_message(
-            "PATH FAIL: " + object_get_name(_inst.object_index)
-            + " -> usando caminho direto"
-        );
+    //if (!ok || path_get_length(path) <= 0)
+    //{
+    //    show_debug_message(
+    //        "PATH FAIL: " + object_get_name(_inst.object_index)
+    //        + " -> usando caminho direto"
+    //    );
 
-        path_clear_points(path);
+    //    path_clear_points(path);
 
-        path_add_point(path, start_x, start_y, 100);
-        path_add_point(path, end_x, end_y, 100);
-    }
+    //    path_add_point(path, start_x, start_y, 100);
+    //    path_add_point(path, end_x, end_y, 100);
+    //}
 
 
     // =========================================================
