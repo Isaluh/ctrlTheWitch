@@ -7,8 +7,8 @@ seguindo = false;
 
 alvo_pro_sucesso = noone
 
-global.debug_path_start_x = noone;
-global.debug_path_start_y = noone;
-global.debug_path_end_x = noone;
-global.debug_path_end_y = noone;
-global.debug_path_livre = noone;
+//global.debug_path_start_x = noone;
+//global.debug_path_start_y = noone;
+//global.debug_path_end_x = noone;
+//global.debug_path_end_y = noone;
+//global.debug_path_livre = noone;

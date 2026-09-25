@@ -1,6 +1,6 @@
 if(global.estado_atual_jogo != ESTADO_JOGO.MENU && global.estado_atual_jogo != ESTADO_JOGO.MENU_FASES && global.estado_atual_jogo != ESTADO_JOGO.MENU_AJUSTES){
 	if(tipo_interacao == TIPO_INTERACAO.ITEM){
-		depth = -(y + (sprite_get_height(sprite_index) * abs(image_yscale)) * 0.5 + 20);
+		depth = -(y + (sprite_get_height(sprite_index) * abs(image_yscale)) * 0.5 + tamanho_sobreposicao_bancada);
 	}else{
 		depth = -y;
 	}
@@ -18,16 +18,16 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	        {
 	           if (seguindo && path_index == -1)
 			    {
+					show_debug_message("npc chegou na parada ")
 			        speed = 0;
 			        hspeed = 0;
 			        vspeed = 0;
 			        seguindo = false;
 			        estado = ESTADO_NPC.ESPERANDO_PEDIDO;
-			        show_debug_message("aqui!!")
 			    }
 			    else if (!seguindo)
 			    {
-			        show_debug_message("entrou")
+			        show_debug_message("encontrando caminho")
 			        obj_path_controller.ir_para(id, p, false);
 			    }
 	        }

@@ -524,14 +524,24 @@ if (ehParavel && paradaPai == noone)
 }
 else
 {
-    for (var i = 0; i < array_length(subParadas); i++)
+    //for (var i = 0; i < array_length(subParadas); i++)
+    //{
+    //    var a = subParadas[i];
+
+    //    if (instance_exists(a) && instance_exists(a.npcAtual))
+    //    {
+    //        npc_para_barra = a.npcAtual;
+    //        break;
+    //    }
+    //}
+	
+	if (array_length(subParadas) > 0)
     {
-        var a = subParadas[i];
+        var a = subParadas[0];
 
         if (instance_exists(a) && instance_exists(a.npcAtual))
         {
             npc_para_barra = a.npcAtual;
-            break;
         }
     }
 }

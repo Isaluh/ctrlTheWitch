@@ -1,5 +1,7 @@
 event_inherited();
 
+tamanho_sobreposicao_bancada = 90
+
 sprite = spr_grimorio
 tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.GRIMORIO

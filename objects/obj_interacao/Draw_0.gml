@@ -2,7 +2,7 @@ if (!visivel) exit;
 
 draw_self();
 
-//var y_depth = (y + (sprite_get_height(sprite_index) * abs(image_yscale)) * 0.5 + 10);
+//var y_depth = (y + (sprite_get_height(sprite_index) * abs(image_yscale)) * 0.5 + tamanho_sobreposicao_bancada);
 
 //draw_set_color(c_yellow);
 //draw_circle(x, y, 4, false);
@@ -17,15 +17,14 @@ draw_self();
 //draw_text(x + 8, y_depth, "depth=" + string(y_depth)
 //);
 
-
 if (tipo_interacao == TIPO_INTERACAO.ITEM)
 {
 	
 	//VER AREA APROX
-	draw_set_color(c_fuchsia);
-	draw_set_alpha(0.4);
-	draw_circle(area_x, area_y, area_aprox, false);
-	draw_set_alpha(1);
+	//draw_set_color(c_fuchsia);
+	//draw_set_alpha(0.4);
+	//draw_circle(area_x, area_y, area_aprox, false);
+	//draw_set_alpha(1);
 	
     if (palavra.texto != "" && palavra.visivel)
     {

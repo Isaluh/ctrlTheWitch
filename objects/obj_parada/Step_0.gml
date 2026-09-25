@@ -21,7 +21,7 @@ if (ehAssento && paradaPai == noone && idMesaPai != noone) {
     }
 }
 
-if (npcAtual != noone) 
+if (npcAtual != noone && instance_exists(npcAtual)) 
 {
 	switch(npcAtual.estado){
 		case ESTADO_NPC.ESPERANDO_PEDIDO:
@@ -57,6 +57,24 @@ if (npcAtual != noone)
 		    }
 		    else if (ehAssento && paradaPai != noone && !paradaPai.palavra.visivel) 
 		    {
+				var mesa_pronta = true;
+
+			    // Verifica se TODOS os assentos da mesa possuem NPC
+			    for (var i = 0; i < array_length(paradaPai.subParadas); i++)
+			    {
+			        var assento = paradaPai.subParadas[i];
+
+			        if (!instance_exists(assento) || assento.npcAtual == noone)
+			        {
+			            mesa_pronta = false;
+			            break;
+			        }
+			    }
+
+			    // Se ainda falta algum NPC sentar, não faz nada
+			    if (!mesa_pronta)
+			        exit;
+				
 		        var palavra_base = scr_pegar_palavra();
 		        if (palavra_base != "")
 		        {

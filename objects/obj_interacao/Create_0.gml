@@ -3,6 +3,7 @@ area_x = x
 area_y = y
 completo = false
 em_fila = false
+tamanho_sobreposicao_bancada = 15
 
 function atualizar_visibilidade_itens()
 {
