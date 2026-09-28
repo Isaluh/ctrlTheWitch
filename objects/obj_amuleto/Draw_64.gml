@@ -1,9 +1,7 @@
 if (amuleto_aberto)
 {
     var cx = display_get_gui_width() / 2;
-    var cy = display_get_gui_height() / 2;
-
-    depth = -300;
+    var cy = display_get_gui_height() / 2; 
 
     draw_sprite_ext(
         spr_fundo_amuleto,
@@ -16,8 +14,6 @@ if (amuleto_aberto)
         c_white,
         1
     );
-	
-	depth = 0
 
     // =========================
     // CONFIGURAÇÃO
@@ -36,10 +32,10 @@ if (amuleto_aberto)
 	draw_set_alpha(0.25);
 
 	draw_rectangle(
-	    largura * 0.35,
-	    altura * 0.22,
-	    largura * 0.65,
-	    altura * 0.30,
+	    largura * 0.36,
+	    altura * 0.23,
+	    largura * 0.64,
+	    altura * 0.29,
 	    false
 	);
 
@@ -159,7 +155,7 @@ if (amuleto_aberto)
 	// =========================
 
 	// Mesma largura da UI do amuleto
-	var barra_largura = sprite_get_width(spr_fundo_amuleto) * 0.6;
+	var barra_largura = sprite_get_width(spr_fundo_amuleto) * 0.4;
 	var barra_altura = 18;
 
 	var perc = clamp(
@@ -168,14 +164,19 @@ if (amuleto_aberto)
 	    1
 	);
 
-	// Centralizada junto com a UI
+	// Centralizada horizontalmente
 	var bx_barra = cx - barra_largura * 0.5;
 
-	var altura_ui = sprite_get_height(spr_fundo_amuleto) * 0.57;
-	var by_barra = cy - altura_ui * 0.5 - 25;
+	// Coloca a barra no pé da sprite
+	var altura_sprite = sprite_get_height(spr_fundo_amuleto);
+	var by_barra = cy + altura_sprite * 0.5;
 
 
-	// Fundo
+
+	// =========================
+	// FUNDO
+	// =========================
+
 	draw_set_color(c_black);
 	draw_set_alpha(0.8);
 
@@ -187,11 +188,11 @@ if (amuleto_aberto)
 	    false
 	);
 
+
 	// =========================
 	// PREENCHIMENTO
 	// =========================
 
-	// Amarelo
 	draw_set_color(c_yellow);
 	draw_set_alpha(1);
 

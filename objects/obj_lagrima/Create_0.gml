@@ -1,5 +1,7 @@
 event_inherited();
 
+area_aprox = 95
+
 sprite = spr_lagrima
 tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.LAGRIMA_DE_FADA

@@ -152,7 +152,8 @@ if (estado == ESTADO_JOGO.INICIO_FASE
                 variable_struct_exists(item, "align") ? item.align : fa_center,
 				variable_struct_exists(item, "acao") ? item.acao : "",
                 match ? global.digitado : "",
-                bloqueada
+                bloqueada,
+				estado == ESTADO_JOGO.PAUSE ? 0.05 : 0.5
             );
         }
         else if (visivel)
@@ -439,7 +440,8 @@ if (estado == ESTADO_JOGO.COMPRA)
 					fa_center,
 					variable_struct_exists(item, "acao") ? item.acao : "",
 			        match ? global.digitado : "",
-			        bloqueada
+			        bloqueada,
+					0.05
 			    );
 			}
 			else if (visivel)

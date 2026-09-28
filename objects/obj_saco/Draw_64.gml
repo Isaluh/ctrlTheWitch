@@ -204,7 +204,8 @@ if (saco_aberto)
 	            fa_center,
 	            info.texto,
 	            global.digitado,
-	            bloqueada
+	            bloqueada,
+				0.05
 	        );
 	    }
 	}
@@ -231,7 +232,8 @@ if (saco_aberto)
                 fa_center,
                 variable_struct_exists(info, "acao") ? info.acao : "",
                 global.digitado,
-				info.texto == "Empacotar" && array_length(itens_selecionados) == 0
+				info.texto == "Empacotar" && array_length(itens_selecionados) == 0,
+				0.05
             );
         }
     }

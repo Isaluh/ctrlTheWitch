@@ -70,6 +70,6 @@ function scr_finalizar_fase()
 	
 	//tirar tudo do inventario, devolver player pro estado inicial
 	ds_list_clear(global.inventario);
-	obj_player.x = 703.453;
-	obj_player.y = 356;
+	obj_player.x = 717;
+	obj_player.y = 291;
 }

@@ -1,4 +1,4 @@
-function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhamento = fa_center, _acao = "", _digitado = "", _bloqueada = false){
+function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhamento = fa_center, _acao = "", _digitado = "", _bloqueada = false, _riscoLinha = 0.5){
 
 	var font = fnt_primaria;
     var color = c_white;
@@ -136,7 +136,7 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
 	
 	if (_bloqueada)
 	{
-	    var y_linha = _y + string_height(_text) * 0.5;
+	    var y_linha = _y + string_height(_text) * _riscoLinha;
 
 	    if (_acao == "")
 	    {
