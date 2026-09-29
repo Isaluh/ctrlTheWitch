@@ -141,13 +141,21 @@ function pegar_parada_livre(tipo_spawn, obj_npc)
 
     with (obj_parada)
     {
-        if (!disponivel) continue;
+		if (!disponivel) continue;
+		
+		if (objeto_npc_spawn == obj_entregador)
+        {
+            if (ehEntrega && disponivel)
+            {
+                array_push(livres, id);
+            }
 
+            continue;
+        }
+		
         if (tipo_spawn == "normal")
         {
-			if(objeto_npc_spawn == obj_entregador && ehEntrega){
-				array_push(livres, id);
-			}else if (variante == TIPO_PARADA.UNICA && !ehAssento && !ehEntrega && objeto_npc_spawn != obj_entregador){
+			if (variante == TIPO_PARADA.UNICA && !ehAssento && !ehEntrega && objeto_npc_spawn != obj_entregador){
                 array_push(livres, id);
 			}
             else if (variante == TIPO_PARADA.MESA && array_length(subParadas) == 1){

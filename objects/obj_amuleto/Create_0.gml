@@ -20,4 +20,4 @@ palavra = {
 atualizar_visibilidade_itens()
 
 amuleto_aberto = false
-selecioandos = []
+selecionados = []

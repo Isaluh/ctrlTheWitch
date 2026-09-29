@@ -68,7 +68,7 @@ function fazer_acao(){
 	
 	// INTENÇÕES
 	var colunas_x_intencoes = [0.3, 0.4];
-	var inicio_y = 0.36;
+	var inicio_y = 0.34;
 	var espacamento_y = 0.035;
 
 	var total_intencoes = ds_list_size(intencoes);
@@ -133,8 +133,6 @@ function fazer_acao(){
 
 function opcoes(alvo)
 {
-	
-	show_debug_message("minigame amuleto chegamos na opção: " + string(alvo))
 	
     var indice = -1;
 

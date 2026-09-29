@@ -4,9 +4,10 @@ info_menu = ds_list_create()
 ds_list_add(info_menu,
 	{texto: "Novo Jogo", variacao: TIPO_FONTE.ACAO, x: 0.9, y: 0.38, acao: "Novo"},
 	{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0, acao: "Continuar"},
-    {texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.34, y: 0.72, acao: "Fases"},
+	{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Fases"},
+	{texto: "Guia", variacao: TIPO_FONTE.ACAO, x: 0.345, y: 0.72, acao: "Guia"},
     {texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
-    {texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Créditos"},
+    {texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.19, y: 0.46, acao: "Créditos"},
 	{texto: "Sair", variacao: TIPO_FONTE.ACAO, x: 0.88, y: 0.78, acao: "Sair"}
 )
 

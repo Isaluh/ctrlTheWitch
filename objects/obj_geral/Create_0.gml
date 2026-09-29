@@ -110,7 +110,7 @@ global.pegar_palavra = scr_pegar_palavra;
 global.interacao_foco = noone;
 global.melhorias_tipos = []
 global.inventario = ds_list_create();
-global.paciencia_base = 100;
+global.paciencia_base = 150;
 global.minigame_atual = noone
 
 // tenta carregar save

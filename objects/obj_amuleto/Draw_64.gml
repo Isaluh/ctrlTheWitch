@@ -32,10 +32,10 @@ if (amuleto_aberto)
 	draw_set_alpha(0.25);
 
 	draw_rectangle(
-	    largura * 0.36,
-	    altura * 0.23,
-	    largura * 0.64,
-	    altura * 0.29,
+	    largura * 0.348,
+	    altura * 0.22,
+	    largura * 0.648,
+	    altura * 0.278,
 	    false
 	);
 
@@ -155,7 +155,7 @@ if (amuleto_aberto)
 	// =========================
 
 	// Mesma largura da UI do amuleto
-	var barra_largura = sprite_get_width(spr_fundo_amuleto) * 0.4;
+	var barra_largura = sprite_get_width(spr_fundo_amuleto) * 0.48;
 	var barra_altura = 18;
 
 	var perc = clamp(
@@ -169,7 +169,7 @@ if (amuleto_aberto)
 
 	// Coloca a barra no pé da sprite
 	var altura_sprite = sprite_get_height(spr_fundo_amuleto);
-	var by_barra = cy + altura_sprite * 0.5;
+	var by_barra = cy - barra_altura * 0.5 + 272;
 
 
 

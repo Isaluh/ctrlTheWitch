@@ -285,6 +285,9 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 									case MINIGAME_TIPO.AMULETO:
 										with(obj_amuleto){fazer_acao()}
 									break
+									case MINIGAME_TIPO.VARINHA:
+										with(obj_varinha){fazer_acao()}
+									break
 								}
 							}else if(alvo_atual.tempo.max != 0 && alvo_atual.minigame == noone){
 								

@@ -5,8 +5,8 @@ tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.VARINHA
 visivel = false
 tempo = {
-	max : 0,
-	correndo : 0
+	max : 12,
+	correndo : 12
 }
 valor = 24
 
@@ -18,3 +18,6 @@ palavra = {
 }
 
 atualizar_visibilidade_itens()
+
+varinha_aberto = false
+selecionados = []

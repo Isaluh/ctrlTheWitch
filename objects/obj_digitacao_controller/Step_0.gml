@@ -587,5 +587,8 @@ function minigame_selecionado(p){
 		case MINIGAME_TIPO.AMULETO:
 			with(obj_amuleto){opcoes(p)}
 		break
+		case MINIGAME_TIPO.VARINHA:
+			with(obj_varinha){opcoes(p)}
+		break
 	}
 }
