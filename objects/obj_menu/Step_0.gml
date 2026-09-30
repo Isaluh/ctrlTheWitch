@@ -60,6 +60,12 @@ function menu_ir_para(alvo){
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_AJUSTES
 					show_debug_message("exibir room de ajustes");
 				break
+				case "Guia":
+					global.digitado = "";
+					global.estado_atual_jogo = ESTADO_JOGO.MENU_GUIA;
+					room_goto(rm_guia);
+					show_debug_message("exibir guia");
+				break;
 				case "Créditos" :
 					show_debug_message("exibir room de creditos");
 				break
@@ -294,6 +300,222 @@ function menu_ir_para(alvo){
 			    }
 			}		
 		break
+		case ESTADO_JOGO.MENU_GUIA:
+
+    // =================================================
+    // PRÓXIMO -> SEGUNDA ABA
+    // =================================================
+    if (alvo == "Próximo")
+    {
+        guia_pagina = 2;
+        guia_submenu = 0;
+
+        guia_titulo_atual = "";
+        guia_conteudo_atual = "";
+
+        global.digitado = "";
+
+        break;
+    }
+
+
+    // =================================================
+    // ANTERIOR -> PRIMEIRA ABA
+    // =================================================
+    if (alvo == "Anterior")
+    {
+        guia_pagina = 1;
+        guia_submenu = 0;
+
+        guia_titulo_atual = "";
+        guia_conteudo_atual = "";
+
+        global.digitado = "";
+
+        break;
+    }
+
+
+    // =================================================
+    // VOLTAR
+    // =================================================
+    if (alvo == "Voltar")
+    {
+        // Está dentro de algum submenu da segunda aba
+        if (guia_pagina == 2 && guia_submenu != 0)
+        {
+            guia_submenu = 0;
+
+            guia_titulo_atual = "";
+            guia_conteudo_atual = "";
+
+            global.digitado = "";
+            global.alvo = noone;
+
+            ds_list_clear(global.palavras_validas);
+
+            break;
+        }
+
+        // Está na primeira aba -> volta ao menu principal
+        if (guia_pagina == 1)
+        {
+            global.digitado = "";
+            global.alvo = noone;
+
+            ds_list_clear(global.palavras_validas);
+
+            guia_titulo_atual = "";
+            guia_conteudo_atual = "";
+
+            guia_pagina = 1;
+            guia_submenu = 0;
+
+            global.estado_atual_jogo = ESTADO_JOGO.MENU;
+
+            room_goto(rm_menu);
+
+            break;
+        }
+    }
+
+
+    // =================================================
+// CATEGORIAS DA SEGUNDA ABA
+// =================================================
+
+if (guia_pagina == 2 && guia_submenu == 0)
+{
+    // Personagens
+    if (alvo == "Personagens")
+    {
+        guia_submenu = 1;
+
+        guia_titulo_atual = "";
+        guia_conteudo_atual = "";
+
+        global.digitado = "";
+
+        break;
+    }
+
+
+    // Personagens especiais
+    // Palavra digitada: "especias"
+    if (alvo == "especias")
+    {
+        guia_submenu = 2;
+
+        guia_titulo_atual = "";
+        guia_conteudo_atual = "";
+
+        global.digitado = "";
+
+        break;
+    }
+
+
+    // Itens comuns
+    if (alvo == "Itens")
+{
+    guia_submenu = 0;
+
+    guia_titulo_atual = "Itens";
+
+    guia_conteudo_atual =
+        "Cinzas de fênix\n\n" +
+        "Escamas de dragão\n\n" +
+        "Frasco de vidro\n\n" +
+        "Grimório\n\n" +
+        "Lágrima de fada\n\n" +
+        "Raiz de mandrágora\n\n" +
+        "Runas gravadas em pedra\n\n" +
+        "Vela ritualística";
+
+    global.digitado = "";
+
+    break;
+}
+
+
+    // Itens minigame
+    // Palavra digitada: "minigame"
+    if (alvo == "minigame")
+    {
+        guia_submenu = 4;
+
+        guia_titulo_atual = "";
+        guia_conteudo_atual = "";
+
+        global.digitado = "";
+
+        break;
+    }
+}
+
+
+    // =================================================
+    // DESCOBRIR QUAL LISTA ESTÁ ATIVA
+    // =================================================
+
+    var lista_guia_atual;
+
+    if (guia_pagina == 1)
+    {
+        lista_guia_atual = info_menu_guia_1;
+    }
+    else
+    {
+        switch (guia_submenu)
+        {
+            case 0:
+                lista_guia_atual = info_menu_guia_2;
+            break;
+
+            case 1:
+                lista_guia_atual = info_guia_personagens;
+            break;
+
+            case 2:
+                lista_guia_atual = info_guia_personagens_especiais;
+            break;
+
+            case 3:
+                lista_guia_atual = info_guia_itens;
+            break;
+
+            case 4:
+                lista_guia_atual = info_guia_itens_especiais;
+            break;
+        }
+    }
+
+
+    // =================================================
+    // OPÇÃO FINAL
+    // =================================================
+
+    for (var i = 0; i < ds_list_size(lista_guia_atual); i++)
+    {
+        var item = lista_guia_atual[| i];
+
+        if (variable_struct_exists(item, "conteudo") &&
+            variable_struct_exists(item, "acao"))
+        {
+            if (item.acao == alvo)
+            {
+                // A LISTA DA ESQUERDA NÃO MUDA
+                guia_titulo_atual = item.texto;
+                guia_conteudo_atual = item.conteudo;
+
+                global.digitado = "";
+
+                break;
+            }
+        }
+    }
+
+break;
 	}
 }
 
