@@ -21,3 +21,5 @@ atualizar_visibilidade_itens()
 
 varinha_aberto = false
 selecionados = []
+
+dados = noone

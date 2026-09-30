@@ -12,6 +12,68 @@ function fazer_acao(){
 	selecionados = [];
 	
 	//popular info minigame
+	dados = scr_minigame_varinha();
+    
+    var itens = dados[0];
+    var gabarito = dados[1];
+    
+    // posições
+    var x_inicio = 0.20;
+    var x_fim = 0.80;
+    
+    var espacamento = (x_fim - x_inicio) / 5;
+    
+    var y_linha_1 = 0.24;
+    var y_linha_2 = 0.38;
+    
+    
+    // =========================
+    // LINHA 1 - 6 ITENS
+    // =========================
+    
+    for (var i = 0; i < 6; i++) {
+        
+        var item = itens[| i];
+        
+        var x_item = x_inicio + (espacamento * i);
+        
+        ds_list_add(
+            global.info_minigame,
+            {
+                texto: item.texto,
+                desenho: item.sprite,
+                x: x_item,
+                y: y_linha_1,
+                variacao: TIPO_FONTE.ACAO,
+				acao: item.acao
+            }
+        );
+    }
+    
+    
+    // =========================
+    // LINHA 2 - 5 ITENS
+    // =========================
+    
+    // Começa deslocada meia posição para ficar intercalada
+    for (var i = 0; i < 5; i++) {
+        
+        var item = itens[| i + 6];
+        
+        var x_item = x_inicio + (espacamento * i) + (espacamento * 0.5);
+        
+        ds_list_add(
+            global.info_minigame,
+            {
+                texto: item.texto,
+                desenho: item.sprite,
+                x: x_item,
+                y: y_linha_2,
+                variacao: TIPO_FONTE.ACAO,
+				acao: item.acao
+            }
+        );
+    }
 }
 
 //ARRUMAR ISSO AQUI
