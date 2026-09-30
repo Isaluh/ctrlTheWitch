@@ -68,6 +68,50 @@ if (global.alvo == noone)
 				passar_por_lista(info_menu_ajustes, tentativa, lista_teste)
 	        }
         break;
+		case ESTADO_JOGO.MENU_GUIA:
+
+    with (obj_menu)
+    {
+        var lista_guia_atual;
+
+        if (guia_pagina == 1)
+        {
+            lista_guia_atual = info_menu_guia_1;
+        }
+        else
+        {
+            switch (guia_submenu)
+            {
+                case 0:
+                    lista_guia_atual = info_menu_guia_2;
+                break;
+
+                case 1:
+                    lista_guia_atual = info_guia_personagens;
+                break;
+
+                case 2:
+                    lista_guia_atual = info_guia_personagens_especiais;
+                break;
+
+                case 3:
+                    lista_guia_atual = info_guia_itens;
+                break;
+
+                case 4:
+                    lista_guia_atual = info_guia_itens_especiais;
+                break;
+            }
+        }
+
+        passar_por_lista(
+            lista_guia_atual,
+            tentativa,
+            lista_teste
+        );
+    }
+
+break;
 
         case ESTADO_JOGO.CUTSCENE:
             show_debug_message("CUTSCENE ativa");
@@ -305,7 +349,42 @@ switch (global.estado_atual_jogo) {
 	        }
 	    }
     break;
+case ESTADO_JOGO.MENU_GUIA:
+    p = global.alvo;
 
+    if (global.digitado == p)
+    {
+        with (obj_menu)
+        {
+            menu_ir_para(p);
+        }
+
+        global.digitado = "";
+        global.alvo = noone;
+        ds_list_clear(global.palavras_validas);
+        break;
+    }
+
+    idx = string_length(global.digitado) + 1;
+
+    if (string_char_at(p, idx) == tecla)
+    {
+        global.digitado += tecla;
+
+        // Completou a palavra
+        if (global.digitado == p)
+        {
+            with (obj_menu)
+            {
+                menu_ir_para(p);
+            }
+
+            global.digitado = "";
+            global.alvo = noone;
+            ds_list_clear(global.palavras_validas);
+        }
+    }
+break;
     case ESTADO_JOGO.CUTSCENE:
         show_debug_message("CUTSCENE ativa");
         break;

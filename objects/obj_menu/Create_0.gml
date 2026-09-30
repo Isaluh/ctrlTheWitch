@@ -40,6 +40,557 @@ ds_list_add(info_menu_fases,
     {texto: "", desenho: spr_enter, x: 0.5, y: 0.78, visivel: false, acao: "enter"},
     {texto: "Voltar", variacao: TIPO_FONTE.ACAO, x: 0.5, y: 0.83, acao: "Voltar"},
 )
+guia_pagina = 1;
+
+guia_titulo_atual = "";
+guia_conteudo_atual = "";
+
+info_menu_guia_1 = ds_list_create();
+
+ds_list_add(info_menu_guia_1,
+
+    // -------------------------------------------------
+    // TÍTULOS - PÁGINA ESQUERDA
+    // -------------------------------------------------
+
+	  {
+        texto: "JOGO",
+        variacao: TIPO_FONTE.TITULO,
+        x: 0.30,
+        y: 0.16,
+        align: fa_center,
+        color: c_black
+    },
+	
+    {
+        texto: "Como Ctrl The Witch funciona?",
+        variacao: TIPO_FONTE.SUBTITULO,
+        x: 0.14,
+        y: 0.28,
+        align: fa_left,
+        color: c_black,
+        acao: "funciona",
+
+        conteudo:
+        "Ctrl The Witch é um typing game, ou seja, todas as ações são realizadas digitando corretamente as palavras correspondentes à ação desejada.\n\n" +
+        
+        "No jogo, controlamos Lis, uma bruxinha comerciante de itens mágicos que atende diversos tipos de criaturas místicas. Cada cliente possui suas próprias particularidades, que podem afetar seu pagamento, paciência ou atendimento.\n\n" +
+        
+        "Pagamento: a mana é a moeda do jogo. Após ser atendido, o cliente vai até o balcão de pagamento, podendo pagar uma quantidade maior ou menor de mana de acordo com suas características.\n\n" +
+        
+        "Paciência: cada cliente possui um tempo de espera para ser atendido. Caso esse tempo se esgote, ele irá embora.\n\n" +
+        
+        "Atendimento: alguns clientes possuem modificações especiais nas palavras que precisam ser digitadas durante o atendimento."
+    },
+
+
+    {
+        texto: "Palavras",
+        variacao: TIPO_FONTE.SUBTITULO,
+        x: 0.14,
+        y: 0.36,
+        align: fa_left,
+        color: c_black,
+        acao: "Palavras",
+
+        conteudo:
+        "As palavras podem apresentar dois estados: contornada ou riscada.\n\n" +
+
+        "Contornada: indica que a palavra está disponível e pode receber interação do jogador.\n\n" +
+
+        "Riscada: indica que a palavra está bloqueada e, portanto, não pode receber interação naquele momento."
+    },
+
+
+    {
+        texto: "Estrela em itens ou personagens",
+        variacao: TIPO_FONTE.SUBTITULO,
+        x: 0.14,
+        y: 0.44,
+        align: fa_left,
+        color: c_black,
+        acao: "Estrela",
+
+        conteudo:
+        "Mostra que uma ação foi digitada e está programada, mas ainda não foi executada pelo jogador.\n\n" +
+
+        "O ícone permanece visível até que o personagem chegue ao local e conclua a interação."
+    },
+
+
+    {
+        texto: "Exclamação em itens",
+        variacao: TIPO_FONTE.SUBTITULO,
+        x: 0.14,
+        y: 0.52,
+        align: fa_left,
+        color: c_black,
+        acao: "Exclamação",
+
+        conteudo:
+        "Quando um item apresenta um ícone de exclamação, significa que seu tempo de preparo foi concluído e ele está pronto para ser coletado."
+    },
+
+
+    {
+        texto: "Teclas",
+        variacao: TIPO_FONTE.SUBTITULO,
+        x: 0.14,
+        y: 0.60,
+        align: fa_left,
+        color: c_black,
+        acao: "Teclas",
+
+        conteudo:
+        "Caps Lock:\n\n" +
+
+        "Indica o estado da tecla Caps Lock durante a digitação.\n\n\n" +
+
+        "Tab:\n\n" +
+
+        "Quando o jogador quiser descartar um item do inventário, basta pressionar a tecla Tab junto com o número correspondente ao slot em que o item está armazenado."
+    },
+
+
+    // -------------------------------------------------
+    // NAVEGAÇÃO
+    // -------------------------------------------------
+
+    {
+        texto: "Próximo",
+        variacao: TIPO_FONTE.ACAO,
+        x: 0.87,
+        y: 0.809,
+        acao: "Próximo"
+    },
+
+    {
+        texto: "Voltar",
+        variacao: TIPO_FONTE.ACAO,
+        x: 0.14,
+        y: 0.809,
+        acao: "Voltar"
+    }
+);
+// =====================================================
+// SEGUNDA ABA DO GUIA
+// =====================================================
+
+// 0 = categorias
+// 1 = personagens
+// 2 = personagens especiais
+// 3 = itens
+// 4 = itens especiais
+guia_submenu = 0;
+
+
+// =====================================================
+// MENU PRINCIPAL DA SEGUNDA ABA
+// =====================================================
+
+info_menu_guia_2 = ds_list_create();
+
+ds_list_add(info_menu_guia_2,
+
+    {
+        texto: "Interações",
+        variacao: TIPO_FONTE.TITULO,
+        x: 0.30,
+        y: 0.16,
+        align: fa_center,
+        color: c_black
+    },
+
+    {
+        texto: "Personagens",
+        x: 0.14,
+        y: 0.28,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+
+        // Digitar: Personagens
+        acao: "Personagens"
+    },
+
+    {
+        texto: "Personagens especiais",
+        x: 0.14,
+        y: 0.36,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+
+        // Digitar: especias
+        acao: "especias"
+    },
+
+    {
+        texto: "Itens",
+        x: 0.14,
+        y: 0.44,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+
+        // Digitar: Itens
+        acao: "Itens"
+    },
+
+    {
+        texto: "Itens minigame",
+        x: 0.14,
+        y: 0.52,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+
+        // Digitar: minigame
+        acao: "minigame"
+    },
+
+    {
+        texto: "Anterior",
+        x: 0.14,
+        y: 0.809,
+        variacao: TIPO_FONTE.ACAO,
+        acao: "Anterior"
+    }
+);
+
+
+// =====================================================
+// PERSONAGENS
+// =====================================================
+
+info_guia_personagens = ds_list_create();
+
+ds_list_add(info_guia_personagens,
+
+{
+        texto: "Personagens",
+        variacao: TIPO_FONTE.TITULO,
+        x: 0.30,
+        y: 0.16,
+        align: fa_center,
+        color: c_black
+    },
+    {
+        texto: "Aranha",
+        x: 0.14, y: 0.28,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Aranha",
+
+        conteudo:
+        "Pagamento: 105%\n\n" +
+        "Paciência: 80%\n\n" +
+        "Atendimento: Padrão"
+    },
+
+    {
+        texto: "Demônio",
+        x: 0.14, y: 0.33,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Demônio",
+
+        conteudo:
+        "Pagamento: 70%\n\n" +
+        "Paciência: 80%\n\n" +
+        "Atendimento: Só caracteres e símbolos. Ex: \"!@#$%\""
+    },
+
+    {
+        texto: "Elfa",
+        x: 0.14, y: 0.38,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Elfa",
+
+        conteudo:
+        "Pagamento: 100%\n\n" +
+        "Paciência: 100%\n\n" +
+        "Atendimento: Padrão"
+    },
+
+    {
+        texto: "Fada",
+        x: 0.14, y: 0.43,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Fada",
+
+        conteudo:
+        "Pagamento: 90%\n\n" +
+        "Paciência: 90%\n\n" +
+        "Atendimento: Tudo em maiúsculo"
+    },
+
+    {
+        texto: "Fantasma",
+        x: 0.14, y: 0.48,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Fantasma",
+
+        conteudo:
+        "Pagamento: 100%\n\n" +
+        "Paciência: 120%\n\n" +
+        "Atendimento: Palavras terminam com \"BOO\""
+    },
+
+
+    {
+        texto: "Frankenstein",
+        x: 0.14, y: 0.53,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Frankenstein",
+
+        conteudo:
+        "Pagamento: 80%\n\n" +
+        "Paciência: 100%\n\n" +
+        "Atendimento: Padrão"
+    },
+
+    {
+        texto: "Gato",
+        x: 0.14, y: 0.58,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Gato",
+
+        conteudo:
+        "Pagamento: 100%\n\n" +
+        "Paciência: 50%\n\n" +
+        "Atendimento: Padrão"
+    },
+
+    {
+        texto: "Lobisomem",
+        x: 0.14, y: 0.63,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Lobisomem",
+
+        conteudo:
+        "Pagamento: 100%\n\n" +
+        "Paciência: 100%\n\n" +
+        "Atendimento: \"au\" no meio da palavra"
+    },
+
+    {
+        texto: "Vampiro",
+        x: 0.14, y: 0.68,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Vampiro",
+
+        conteudo:
+        "Pagamento: 90%\n\n" +
+        "Paciência: 90%\n\n" +
+        "Atendimento: Palavras começam em maiúsculo"
+    },
+
+    {
+        texto: "Zombie",
+        x: 0.14, y: 0.73,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Zombie",
+
+        conteudo:
+        "Pagamento: 105%\n\n" +
+        "Paciência: 120%\n\n" +
+        "Atendimento: Grunhidos. Ex: \"grrr\""
+    },
+
+    {
+        texto: "Voltar",
+        x: 0.14,
+        y: 0.809,
+        variacao: TIPO_FONTE.ACAO,
+        acao: "Voltar"
+    }
+);
+
+
+// =====================================================
+// PERSONAGENS ESPECIAIS
+// =====================================================
+
+info_guia_personagens_especiais = ds_list_create();
+
+ds_list_add(info_guia_personagens_especiais,
+
+{
+        texto: "Personagens Especiais",
+        variacao: TIPO_FONTE.TITULO,
+        x: 0.30,
+        y: 0.16,
+        align: fa_center,
+        color: c_black
+    },
+
+    {
+        texto: "Humano Entregador",
+        x: 0.14,
+        y: 0.30,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+
+        // O jogador digita somente Entregador
+        acao: "Entregador",
+
+        conteudo:
+        "Pagamento: 100%\n\n" +
+        "Paciência: 100%\n\n" +
+        "Atendimento: Tem mecânica diferente de outros clientes"
+    },
+
+    {
+        texto: "Morcego",
+        x: 0.14,
+        y: 0.42,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Morcego",
+
+        conteudo:
+        "Personagem inimigo, ele serve para atrapalhar o progresso do jogador. " +
+        "Quando aparece ele rouba um item do inventário ou mana do jogador, " +
+        "seguindo essa ordem de prioridade para o roubo."
+    },
+
+    {
+        texto: "Voltar",
+        x: 0.14,
+        y: 0.809,
+        variacao: TIPO_FONTE.ACAO,
+        acao: "Voltar"
+    }
+);
+
+
+// =====================================================
+// ITENS COMUNS
+// =====================================================
+
+info_guia_itens = ds_list_create();
+
+ds_list_add(info_guia_itens,
+
+{
+        texto: "Itens",
+        variacao: TIPO_FONTE.TITULO,
+        x: 0.30,
+        y: 0.16,
+        align: fa_center,
+        color: c_black
+    },
+
+    {
+        texto: "Voltar",
+        x: 0.14,
+        y: 0.809,
+        variacao: TIPO_FONTE.ACAO,
+        acao: "Voltar"
+    }
+);
+
+
+// =====================================================
+// ITENS ESPECIAIS
+// =====================================================
+
+info_guia_itens_especiais = ds_list_create();
+
+ds_list_add(info_guia_itens_especiais,
+
+{
+        texto: "Itens com Minigame",
+        variacao: TIPO_FONTE.TITULO,
+        x: 0.30,
+        y: 0.16,
+        align: fa_center,
+        color: c_black
+    },
+
+    {
+        texto: "Amuleto",
+        x: 0.14, y: 0.28,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Amuleto",
+        conteudo: ""
+    },
+
+    {
+        texto: "Feitiço",
+        x: 0.14, y: 0.38,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Feitiço",
+        conteudo: ""
+    },
+
+    {
+        texto: "Pacote",
+        x: 0.14, y: 0.48,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Pacote",
+        conteudo: ""
+    },
+
+    {
+        texto: "Poção",
+        x: 0.14, y: 0.58,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Poção",
+        conteudo: ""
+    },
+
+    {
+        texto: "Varinha",
+        x: 0.14, y: 0.68,
+        align: fa_left,
+        color: c_black,
+        variacao: TIPO_FONTE.SUBTITULO,
+        acao: "Varinha",
+
+        conteudo:
+        "Item que possui uma mecânica de minigame. Para completá-lo, " +
+        "o jogador deve escolher e digitar corretamente o nome de 3 itens " +
+        "exibidos no display antes que o tempo acabe."
+    },
+
+    {
+        texto: "Voltar",
+        x: 0.14,
+        y: 0.809,
+        variacao: TIPO_FONTE.ACAO,
+        acao: "Voltar"
+    }
+);
 
 info_menu_ajustes = ds_list_create()
 fonte_usar = global.fonte

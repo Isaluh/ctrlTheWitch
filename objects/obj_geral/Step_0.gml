@@ -2,6 +2,7 @@ var em_menu = (
     global.estado_atual_jogo == ESTADO_JOGO.MENU
     || global.estado_atual_jogo == ESTADO_JOGO.MENU_FASES
     || global.estado_atual_jogo == ESTADO_JOGO.MENU_AJUSTES
+    || global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA
     || global.estado_atual_jogo == ESTADO_JOGO.PAUSE
 );
 

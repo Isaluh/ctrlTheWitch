@@ -32,7 +32,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -95,6 +95,7 @@
     {"id":{"name":"rm_ajustes","path":"rooms/rm_ajustes/rm_ajustes.yy",},},
     {"id":{"name":"rm_fase","path":"rooms/rm_fase/rm_fase.yy",},},
     {"id":{"name":"rm_fases","path":"rooms/rm_fases/rm_fases.yy",},},
+    {"id":{"name":"rm_guia","path":"rooms/rm_guia/rm_guia.yy",},},
     {"id":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"id":{"name":"scr_criar_fase","path":"scripts/scr_criar_fase/scr_criar_fase.yy",},},
     {"id":{"name":"scr_dados_fases","path":"scripts/scr_dados_fases/scr_dados_fases.yy",},},
@@ -162,6 +163,7 @@
     {"id":{"name":"spr_fundo_varinha","path":"sprites/spr_fundo_varinha/spr_fundo_varinha.yy",},},
     {"id":{"name":"spr_gato","path":"sprites/spr_gato/spr_gato.yy",},},
     {"id":{"name":"spr_grimorio","path":"sprites/spr_grimorio/spr_grimorio.yy",},},
+    {"id":{"name":"spr_guia","path":"sprites/spr_guia/spr_guia.yy",},},
     {"id":{"name":"spr_interacao","path":"sprites/spr_interacao/spr_interacao.yy",},},
     {"id":{"name":"spr_inventario","path":"sprites/spr_inventario/spr_inventario.yy",},},
     {"id":{"name":"spr_lagrima","path":"sprites/spr_lagrima/spr_lagrima.yy",},},
@@ -201,6 +203,7 @@
     {"roomId":{"name":"rm_fase","path":"rooms/rm_fase/rm_fase.yy",},},
     {"roomId":{"name":"rm_ajustes","path":"rooms/rm_ajustes/rm_ajustes.yy",},},
     {"roomId":{"name":"rm_fases","path":"rooms/rm_fases/rm_fases.yy",},},
+    {"roomId":{"name":"rm_guia","path":"rooms/rm_guia/rm_guia.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

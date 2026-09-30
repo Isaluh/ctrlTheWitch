@@ -39,6 +39,44 @@ if(global.estado_atual_jogo == ESTADO_JOGO.MENU_AJUSTES){
 	lista = info_menu_ajustes
 }
 
+if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA)
+{
+    if (guia_pagina == 1)
+    {
+        lista = info_menu_guia_1;
+    }
+    else
+    {
+        switch (guia_submenu)
+        {
+            // Menu principal da segunda aba
+            case 0:
+                lista = info_menu_guia_2;
+            break;
+
+            // Personagens
+            case 1:
+                lista = info_guia_personagens;
+            break;
+
+            // Personagens especiais
+            case 2:
+                lista = info_guia_personagens_especiais;
+            break;
+
+            // Itens
+            case 3:
+                lista = info_guia_itens;
+            break;
+
+            // Itens especiais
+            case 4:
+                lista = info_guia_itens_especiais;
+            break;
+        }
+    }
+}
+
 var w = display_get_gui_width();
 var h = display_get_gui_height();
 
@@ -98,3 +136,56 @@ for (var i = 0; i < ds_list_size(lista); i++)
 		}
 		draw_set_alpha(1);
     }
+	// =====================================================
+// CONTEÚDO DO GUIA - PÁGINA DIREITA
+// =====================================================
+
+if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA)
+{
+    if (guia_titulo_atual != "")
+    {
+        // =============================================
+        // TÍTULO
+        // =============================================
+
+        scr_gerar_fonte(
+            guia_titulo_atual,
+            w * 0.55,
+            h * 0.20,
+            TIPO_FONTE.SUBTITULO,
+            c_black,
+            fa_left
+        );
+
+
+        // =============================================
+        // CONTEÚDO
+        // =============================================
+
+        if (guia_conteudo_atual != "")
+        {
+            draw_set_font(global.fonte);
+
+            draw_set_color(c_black);
+            draw_set_alpha(1);
+
+            draw_set_halign(fa_left);
+            draw_set_valign(fa_top);
+
+            draw_text_ext(
+                w * 0.55,
+                h * 0.28,
+                guia_conteudo_atual,
+                24,
+                w * 0.33
+            );
+        }
+
+
+        // Restaurar
+        draw_set_halign(fa_left);
+        draw_set_valign(fa_top);
+        draw_set_alpha(1);
+        draw_set_color(c_white);
+    }
+}
