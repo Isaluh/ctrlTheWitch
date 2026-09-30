@@ -64,7 +64,7 @@ ds_list_add(info_menu_guia_1,
 	
     {
         texto: "Como Ctrl The Witch funciona?",
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         x: 0.14,
         y: 0.28,
         align: fa_left,
@@ -86,7 +86,7 @@ ds_list_add(info_menu_guia_1,
 
     {
         texto: "Palavras",
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         x: 0.14,
         y: 0.36,
         align: fa_left,
@@ -104,7 +104,7 @@ ds_list_add(info_menu_guia_1,
 
     {
         texto: "Estrela em itens ou personagens",
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         x: 0.14,
         y: 0.44,
         align: fa_left,
@@ -120,7 +120,7 @@ ds_list_add(info_menu_guia_1,
 
     {
         texto: "Exclamação em itens",
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         x: 0.14,
         y: 0.52,
         align: fa_left,
@@ -134,7 +134,7 @@ ds_list_add(info_menu_guia_1,
 
     {
         texto: "Teclas",
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         x: 0.14,
         y: 0.60,
         align: fa_left,
@@ -161,6 +161,7 @@ ds_list_add(info_menu_guia_1,
         variacao: TIPO_FONTE.ACAO,
         x: 0.87,
         y: 0.809,
+		color: c_black,
         acao: "Próximo"
     },
 
@@ -169,6 +170,7 @@ ds_list_add(info_menu_guia_1,
         variacao: TIPO_FONTE.ACAO,
         x: 0.14,
         y: 0.809,
+		color: c_black,
         acao: "Voltar"
     }
 );
@@ -207,9 +209,7 @@ ds_list_add(info_menu_guia_2,
         y: 0.28,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
-
-        // Digitar: Personagens
+        variacao: TIPO_FONTE.ACAO,
         acao: "Personagens"
     },
 
@@ -219,10 +219,8 @@ ds_list_add(info_menu_guia_2,
         y: 0.36,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
-
-        // Digitar: especias
-        acao: "especias"
+        variacao: TIPO_FONTE.ACAO,
+        acao: "especiais"
     },
 
     {
@@ -231,9 +229,7 @@ ds_list_add(info_menu_guia_2,
         y: 0.44,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
-
-        // Digitar: Itens
+        variacao: TIPO_FONTE.ACAO,
         acao: "Itens"
     },
 
@@ -243,9 +239,7 @@ ds_list_add(info_menu_guia_2,
         y: 0.52,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
-
-        // Digitar: minigame
+        variacao: TIPO_FONTE.ACAO,
         acao: "minigame"
     },
 
@@ -254,6 +248,7 @@ ds_list_add(info_menu_guia_2,
         x: 0.14,
         y: 0.809,
         variacao: TIPO_FONTE.ACAO,
+		color: c_black,
         acao: "Anterior"
     }
 );
@@ -280,7 +275,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.28,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Aranha",
 
         conteudo:
@@ -294,7 +289,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.33,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Demônio",
 
         conteudo:
@@ -308,7 +303,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.38,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Elfa",
 
         conteudo:
@@ -322,7 +317,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.43,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Fada",
 
         conteudo:
@@ -336,7 +331,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.48,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Fantasma",
 
         conteudo:
@@ -351,7 +346,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.53,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Frankenstein",
 
         conteudo:
@@ -365,7 +360,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.58,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Gato",
 
         conteudo:
@@ -379,7 +374,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.63,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Lobisomem",
 
         conteudo:
@@ -393,7 +388,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.68,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Vampiro",
 
         conteudo:
@@ -407,7 +402,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14, y: 0.73,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Zombie",
 
         conteudo:
@@ -421,6 +416,7 @@ ds_list_add(info_guia_personagens,
         x: 0.14,
         y: 0.809,
         variacao: TIPO_FONTE.ACAO,
+		color: c_black,
         acao: "Voltar"
     }
 );
@@ -449,15 +445,14 @@ ds_list_add(info_guia_personagens_especiais,
         y: 0.30,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
-
-        // O jogador digita somente Entregador
+        variacao: TIPO_FONTE.ACAO,
         acao: "Entregador",
 
         conteudo:
         "Pagamento: 100%\n\n" +
         "Paciência: 100%\n\n" +
-        "Atendimento: Tem mecânica diferente de outros clientes"
+        "Atendimento: Tem mecânica diferente de outros clientes." + 
+		"Ele só aceita itens empacotados, ou seja, ele só aceita o item: pacote."
     },
 
     {
@@ -466,7 +461,7 @@ ds_list_add(info_guia_personagens_especiais,
         y: 0.42,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Morcego",
 
         conteudo:
@@ -480,6 +475,7 @@ ds_list_add(info_guia_personagens_especiais,
         x: 0.14,
         y: 0.809,
         variacao: TIPO_FONTE.ACAO,
+		color: c_black,
         acao: "Voltar"
     }
 );
@@ -507,6 +503,7 @@ ds_list_add(info_guia_itens,
         x: 0.14,
         y: 0.809,
         variacao: TIPO_FONTE.ACAO,
+		color: c_black,
         acao: "Voltar"
     }
 );
@@ -534,9 +531,11 @@ ds_list_add(info_guia_itens_especiais,
         x: 0.14, y: 0.28,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Amuleto",
-        conteudo: ""
+        conteudo: "Item com mecânica de minigame. O jogador deve descobrir " + 
+		"e digitar as palavras do gabarito: 2 intenções antes da linha e " + 
+		"1 domínio depois dela, antes que o tempo acabe."
     },
 
     {
@@ -544,7 +543,7 @@ ds_list_add(info_guia_itens_especiais,
         x: 0.14, y: 0.38,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Feitiço",
         conteudo: ""
     },
@@ -554,9 +553,13 @@ ds_list_add(info_guia_itens_especiais,
         x: 0.14, y: 0.48,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Pacote",
-        conteudo: ""
+        conteudo: "É o item exclusivo do entregador humano. " + 
+		"O pacote você pode escolher até 3 itens do inventário, " + 
+		"selecionando seus respectivos espaços." + 
+		"Depois é necessário esperar ele ficar pronto para poder entregar " +
+		"para o entregador."
     },
 
     {
@@ -564,7 +567,7 @@ ds_list_add(info_guia_itens_especiais,
         x: 0.14, y: 0.58,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Poção",
         conteudo: ""
     },
@@ -574,7 +577,7 @@ ds_list_add(info_guia_itens_especiais,
         x: 0.14, y: 0.68,
         align: fa_left,
         color: c_black,
-        variacao: TIPO_FONTE.SUBTITULO,
+        variacao: TIPO_FONTE.ACAO,
         acao: "Varinha",
 
         conteudo:
@@ -588,6 +591,7 @@ ds_list_add(info_guia_itens_especiais,
         x: 0.14,
         y: 0.809,
         variacao: TIPO_FONTE.ACAO,
+		color: c_black,
         acao: "Voltar"
     }
 );

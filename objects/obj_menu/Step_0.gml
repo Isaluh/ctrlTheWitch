@@ -402,7 +402,7 @@ if (guia_pagina == 2 && guia_submenu == 0)
 
     // Personagens especiais
     // Palavra digitada: "especias"
-    if (alvo == "especias")
+    if (alvo == "especiais")
     {
         guia_submenu = 2;
 
