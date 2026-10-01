@@ -24,97 +24,121 @@ if (varinha_aberto)
     // ITENS DA VARINHA
     var total_itens = ds_list_size(global.info_minigame);
 
-    for (var i = 0; i < total_itens; i++)
-    {
-        var info = global.info_minigame[| i];
+	for (var i = 0; i < total_itens; i++)
+	{
+	    var info = global.info_minigame[| i];
 
-        var pos_x = largura * info.x;
-        var pos_y = altura * info.y;
+	    var pos_x = largura * info.x;
+	    var pos_y = altura * info.y;
 
-        // SPRITE
-        var sprite = info.desenho;
+	    // ==========================================
+	    // VERIFICA SE JÁ FOI SELECIONADO
+	    // ==========================================
 
-        var escala_sprite = 0.1;
+	    var bloqueada = false;
 
-        var sprite_largura = sprite_get_width(sprite) * escala_sprite;
-        var sprite_altura = sprite_get_height(sprite) * escala_sprite;
-
-        var eh_gabarito = false;
-
-        for (var j = 0; j < ds_list_size(gabarito); j++)
-        {
-            var item_gabarito = gabarito[| j];
-
-            if (info.desenho == item_gabarito.sprite)
-            {
-                eh_gabarito = true;
-                break;
-            }
-        }
+	    for (var j = 0; j < array_length(selecionados); j++)
+	    {
+	        if (selecionados[j] == info.acao)
+	        {
+	            bloqueada = true;
+	            break;
+	        }
+	    }
 
 
-        // =========================
-        // QUADRADO DO GABARITO
-        // =========================
+	    // ==========================================
+	    // SPRITE
+	    // ==========================================
 
-        if (eh_gabarito)
-        {
-            draw_set_color(c_green);
-            draw_set_alpha(0.25);
+	    var sprite = info.desenho;
 
-            draw_rectangle(
-                pos_x - sprite_largura * 0.65,
-                pos_y - sprite_altura * 0.65,
-                pos_x + sprite_largura * 0.65,
-                pos_y + sprite_altura * 0.65,
-                false
-            );
+	    var escala_sprite = 0.1;
 
-            draw_set_alpha(1);
-            draw_set_color(c_white);
-        }
+	    var sprite_largura = sprite_get_width(sprite) * escala_sprite;
+	    var sprite_altura = sprite_get_height(sprite) * escala_sprite;
 
 
-        // =========================
-        // DESENHA SPRITE
-        // =========================
+	    // ==========================================
+	    // É GABARITO?
+	    // ==========================================
 
-        draw_sprite_ext(
-            sprite,
-            0,
-            pos_x,
-            pos_y,
-            escala_sprite,
-            escala_sprite,
-            0,
-            c_white,
-            1
-        );
+	    var eh_gabarito = false;
+
+	    for (var j = 0; j < ds_list_size(gabarito); j++)
+	    {
+	        var item_gabarito = gabarito[| j];
+
+	        if (info.desenho == item_gabarito.sprite)
+	        {
+	            eh_gabarito = true;
+	            break;
+	        }
+	    }
 
 
-        // =========================
-        // DESENHA TEXTO
-        // =========================
+	    // ==========================================
+	    // QUADRADO DO GABARITO
+	    // ==========================================
 
-        scr_gerar_fonte(
-            info.texto,
-            pos_x,
-            pos_y + sprite_altura * 0.75,
-            info.variacao,
-            c_white,
-            fa_center,
-            info.acao,
-            global.digitado,
-            false
-        );
-    }
+	    if (eh_gabarito)
+	    {
+	        draw_set_color(c_green);
+	        draw_set_alpha(0.5);
+
+	        draw_rectangle(
+	            pos_x - sprite_largura * 0.65,
+	            pos_y - sprite_altura * 0.65,
+	            pos_x + sprite_largura * 0.65,
+	            pos_y + sprite_altura * 0.65,
+	            false
+	        );
+
+	        draw_set_alpha(1);
+	        draw_set_color(c_white);
+	    }
+
+
+	    // ==========================================
+	    // DESENHA SPRITE
+	    // ==========================================
+
+	    draw_sprite_ext(
+	        sprite,
+	        0,
+	        pos_x,
+	        pos_y,
+	        escala_sprite,
+	        escala_sprite,
+	        0,
+	        c_white,
+	        1
+	    );
+
+
+	    // ==========================================
+	    // DESENHA TEXTO
+	    // ==========================================
+
+	    scr_gerar_fonte(
+	        info.texto,
+	        pos_x,
+	        pos_y + sprite_altura * 0.75,
+	        info.variacao,
+	        c_white,
+	        fa_center,
+	        info.acao,
+	        global.digitado,
+	        bloqueada
+	    );
+	}
 	
 	// =========================
 	// BARRA DE TEMPO
 	// =========================
 	// Mesma largura da UI do amuleto
-	var barra_largura = sprite_get_width(spr_fundo_amuleto) * 0.48;
-	var barra_altura = 18;
+	var barra_largura = sprite_get_width(spr_fundo_amuleto) * 0.5;
+	var barra_altura = 16;
 
 	var perc = clamp(
 	    tempo.correndo / tempo.max,
@@ -127,7 +151,7 @@ if (varinha_aberto)
 
 	// Coloca a barra no pé da sprite
 	var altura_sprite = sprite_get_height(spr_fundo_amuleto);
-	var by_barra = cy - barra_altura * 0.5 + 250;
+	var by_barra = cy - barra_altura * 0.5 + 267;
 
 	// =========================
 	// FUNDO

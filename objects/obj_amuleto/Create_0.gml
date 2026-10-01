@@ -5,8 +5,8 @@ tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.AMULETO
 visivel = false
 tempo = {
-	max : 12,
-	correndo : 12
+	max : 18,
+	correndo : 18
 }
 valor = 22
 

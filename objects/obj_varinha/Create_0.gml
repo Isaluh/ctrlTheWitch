@@ -23,3 +23,4 @@ varinha_aberto = false
 selecionados = []
 
 dados = noone
+gabarito = noone
