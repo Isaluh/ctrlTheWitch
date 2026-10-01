@@ -39,6 +39,11 @@ if(global.estado_atual_jogo == ESTADO_JOGO.MENU_AJUSTES){
 	lista = info_menu_ajustes
 }
 
+if (global.estado_atual_jogo == ESTADO_JOGO.MENU_CREDITOS)
+{
+    lista = info_menu_creditos;
+}
+
 if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA)
 {
     if (guia_pagina == 1)
@@ -188,4 +193,28 @@ if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA)
         draw_set_alpha(1);
         draw_set_color(c_white);
     }
+}
+// =====================================================
+// ENTER - CRÉDITOS
+// =====================================================
+
+if (global.estado_atual_jogo == ESTADO_JOGO.MENU_CREDITOS)
+{
+    var w = display_get_gui_width();
+    var h = display_get_gui_height();
+
+    // Fade suave entre 0.25 e 1
+    var alpha_enter = 0.625 + sin(current_time / 500) * 0.375;
+
+    draw_sprite_ext(
+        spr_enter,
+        0,
+        w * 0.93, 
+        h * 0.90,
+        0.08,
+        0.08,
+        0,
+        c_white,
+        alpha_enter
+    );
 }

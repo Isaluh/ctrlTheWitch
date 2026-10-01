@@ -66,9 +66,14 @@ function menu_ir_para(alvo){
 					room_goto(rm_guia);
 					show_debug_message("exibir guia");
 				break;
-				case "Créditos" :
+				case "Créditos":
+					global.digitado = "";
+					global.alvo = noone;
+					ds_list_clear(global.palavras_validas);
+					global.estado_atual_jogo = ESTADO_JOGO.MENU_CREDITOS;
+					room_goto(rm_creditos);
 					show_debug_message("exibir room de creditos");
-				break
+				break;
 				case "Sair" :
 					//salvar jogo
 					game_end();
@@ -401,7 +406,6 @@ if (guia_pagina == 2 && guia_submenu == 0)
 
 
     // Personagens especiais
-    // Palavra digitada: "especias"
     if (alvo == "especiais")
     {
         guia_submenu = 2;
@@ -439,7 +443,6 @@ if (guia_pagina == 2 && guia_submenu == 0)
 
 
     // Itens minigame
-    // Palavra digitada: "minigame"
     if (alvo == "minigame")
     {
         guia_submenu = 4;
@@ -453,10 +456,6 @@ if (guia_pagina == 2 && guia_submenu == 0)
     }
 }
 
-
-    // =================================================
-    // DESCOBRIR QUAL LISTA ESTÁ ATIVA
-    // =================================================
 
     var lista_guia_atual;
 
@@ -491,10 +490,6 @@ if (guia_pagina == 2 && guia_submenu == 0)
     }
 
 
-    // =================================================
-    // OPÇÃO FINAL
-    // =================================================
-
     for (var i = 0; i < ds_list_size(lista_guia_atual); i++)
     {
         var item = lista_guia_atual[| i];
@@ -504,7 +499,6 @@ if (guia_pagina == 2 && guia_submenu == 0)
         {
             if (item.acao == alvo)
             {
-                // A LISTA DA ESQUERDA NÃO MUDA
                 guia_titulo_atual = item.texto;
                 guia_conteudo_atual = item.conteudo;
 
@@ -513,6 +507,21 @@ if (guia_pagina == 2 && guia_submenu == 0)
                 break;
             }
         }
+    }
+
+break;
+case ESTADO_JOGO.MENU_CREDITOS:
+
+    if (alvo == "enter")
+    {
+        global.digitado = "";
+        global.alvo = noone;
+        ds_list_clear(global.palavras_validas);
+
+        acao_vinculada = noone;
+
+        global.estado_atual_jogo = ESTADO_JOGO.MENU;
+        room_goto(rm_menu);
     }
 
 break;

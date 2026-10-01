@@ -68,6 +68,16 @@ if (global.alvo == noone)
 				passar_por_lista(info_menu_ajustes, tentativa, lista_teste)
 	        }
         break;
+		case ESTADO_JOGO.MENU_CREDITOS:
+    with (obj_menu)
+    {
+        passar_por_lista(
+            info_menu_creditos,
+            tentativa,
+            lista_teste
+        );
+    }
+break
 		case ESTADO_JOGO.MENU_GUIA:
 
     with (obj_menu)
@@ -103,6 +113,7 @@ if (global.alvo == noone)
                 break;
             }
         }
+		
 
         passar_por_lista(
             lista_guia_atual,
@@ -349,6 +360,44 @@ switch (global.estado_atual_jogo) {
 	        }
 	    }
     break;
+	case ESTADO_JOGO.MENU_CREDITOS:
+
+    p = global.alvo;
+
+    if (global.digitado == p)
+    {
+        with (obj_menu)
+        {
+            menu_ir_para(p);
+        }
+
+        global.digitado = "";
+        global.alvo = noone;
+        ds_list_clear(global.palavras_validas);
+
+        break;
+    }
+
+    idx = string_length(global.digitado) + 1;
+
+    if (string_char_at(p, idx) == tecla)
+    {
+        global.digitado += tecla;
+
+        if (global.digitado == p)
+        {
+            with (obj_menu)
+            {
+                menu_ir_para(p);
+            }
+
+            global.digitado = "";
+            global.alvo = noone;
+            ds_list_clear(global.palavras_validas);
+        }
+    }
+
+break;
 case ESTADO_JOGO.MENU_GUIA:
     p = global.alvo;
 

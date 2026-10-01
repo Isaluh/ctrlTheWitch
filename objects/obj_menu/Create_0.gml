@@ -174,15 +174,7 @@ ds_list_add(info_menu_guia_1,
         acao: "Voltar"
     }
 );
-// =====================================================
-// SEGUNDA ABA DO GUIA
-// =====================================================
 
-// 0 = categorias
-// 1 = personagens
-// 2 = personagens especiais
-// 3 = itens
-// 4 = itens especiais
 guia_submenu = 0;
 
 
@@ -635,3 +627,93 @@ for (var j = 0; j < ds_list_size(info_menu_ajustes); j++) {
 		setaDireita = setas
 	}
 }
+// =====================================================
+// CRÉDITOS
+// =====================================================
+
+info_menu_creditos = ds_list_create();
+
+ds_list_add(info_menu_creditos,
+
+    {
+        texto: "CTRL THE WITCH",
+        x: 0.5,
+        y: 0.15,
+        align: fa_center,
+        variacao: TIPO_FONTE.TITULO
+    },
+
+    {
+        texto: "Trabalho de Conclusão de Curso",
+        x: 0.5,
+        y: 0.20,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "Desenvolvido em GameMaker",
+        x: 0.5,
+        y: 0.24,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "DESENVOLVIMENTO",
+        x: 0.5,
+        y: 0.35,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "Augusto Lobo",
+        x: 0.5,
+        y: 0.40,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "Heloisa Medeiros",
+        x: 0.5,
+        y: 0.44,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "ORIENTAÇÃO",
+        x: 0.5,
+        y: 0.55,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "Prof. Gustavo Vinhal",
+        x: 0.5,
+        y: 0.60,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "Prof. Gustavo Hilário",
+        x: 0.5,
+        y: 0.64,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+    {
+        texto: "SENAI Fatesg",
+        x: 0.5,
+        y: 0.75,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+
+
+);
