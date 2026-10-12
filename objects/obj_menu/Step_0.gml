@@ -64,9 +64,14 @@ function menu_ir_para(alvo){
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_GUIA;
 					room_goto(rm_guia);
 				break;
-				case "Créditos" :
+				case "Créditos":
+					global.digitado = "";
+					global.alvo = noone;
+					ds_list_clear(global.palavras_validas);
+					global.estado_atual_jogo = ESTADO_JOGO.MENU_CREDITOS;
+					room_goto(rm_creditos);
 					show_debug_message("exibir room de creditos");
-				break
+				break;
 				case "Sair" :
 					//salvar jogo
 					game_end();
@@ -339,6 +344,22 @@ function menu_ir_para(alvo){
 
 				}
 			}
+
+		break;
+		
+		case ESTADO_JOGO.MENU_CREDITOS:
+
+		    if (alvo == "enter")
+		    {
+		        global.digitado = "";
+		        global.alvo = noone;
+		        ds_list_clear(global.palavras_validas);
+
+		        acao_vinculada = noone;
+
+		        global.estado_atual_jogo = ESTADO_JOGO.MENU;
+		        room_goto(rm_menu);
+		    }
 
 		break;
 	}

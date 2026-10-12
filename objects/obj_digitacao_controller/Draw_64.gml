@@ -2,19 +2,23 @@ depth = -100
 var w = display_get_gui_width();
 var h = display_get_gui_height();
 
-var digitado_x = w * 0.5;
-var digitado_y = h * 0.90;
 
-draw_set_halign(fa_center);
+if (global.estado_atual_jogo != ESTADO_JOGO.MENU_CREDITOS)
+{
+    var digitado_x = w * 0.5;
+    var digitado_y = h * 0.90;
 
-draw_text_transformed(
-    digitado_x,
-    digitado_y,
-    "> " + global.digitado + "_",
-    1.5,
-    1.5,
-    0
-);
+    draw_set_halign(fa_center);
+
+    draw_text_transformed(
+        digitado_x,
+        digitado_y,
+        "> " + global.digitado + "_",
+        1.5,
+        1.5,
+        0
+    );
+}
 
 
 if (caps_ativo) {
