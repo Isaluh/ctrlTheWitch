@@ -61,10 +61,8 @@ function menu_ir_para(alvo){
 					show_debug_message("exibir room de ajustes");
 				break
 				case "Guia":
-					global.digitado = "";
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_GUIA;
 					room_goto(rm_guia);
-					show_debug_message("exibir guia");
 				break;
 				case "Créditos" :
 					show_debug_message("exibir room de creditos");
@@ -93,34 +91,6 @@ function menu_ir_para(alvo){
 
 			        // 👉 ENTER
 			        if (item.acao == "enter" && item.visivel) {
-						//global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-						//global.fase_atual = real(acao_vinculada) - 1;
-	
-						//with(obj_fase_controller){
-						//	fase = scr_descricao_inicio_fase(global.fase_atual)
-						//	ds_list_clear(info_inicio_fase)
-						//	ds_list_add(info_inicio_fase,
-						//		{texto: fase.titulo, x: 0.5, y: 0.35, variacao: TIPO_FONTE.TITULO},
-						//		{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
-						//		{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
-						//	    {texto: fase.descricao, x: 0.5, y: 0.55, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
-						//	    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
-						//	    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
-						//	)
-						//}
-						
-						//room_goto(rm_fase)
-						//scr_iniciar_fase(global.fase_atual)
-						//show_debug_message(global.fase_atual)
-						//var fase_inicio = scr_load_game(global.fase_atual)
-						//global.estado_fase.mana_pego = fase_inicio.mana_pego
-						//show_debug_message("INICIANDO FASE: " + string(acao_vinculada));
-						
-						//with (obj_interacao)
-						//{
-						//    atualizar_visibilidade_itens();
-						//}
-						
 						global.compra = true
 						room_goto(rm_fase)
 						global.fase_atual = real(acao_vinculada) - 1
@@ -301,221 +271,76 @@ function menu_ir_para(alvo){
 			}		
 		break
 		case ESTADO_JOGO.MENU_GUIA:
+			switch(alvo){
+				case "Menu":
+					global.estado_atual_jogo = ESTADO_JOGO.MENU
+					room_goto(rm_menu)
+				break
+				case "Voltar":
+					popular_guia(menu_guia)
+					ds_list_clear(info_menu_guia_conteudo)
+				break
+				case "Personagens":
+					popular_guia(menu_guia_personagens)
+					ds_list_clear(info_menu_guia_conteudo)
+				break
+				case "Itens":
+					popular_guia(menu_guia_itens)
+					ds_list_clear(info_menu_guia_conteudo)
+				break
+			}
+			
+			// Se não for nenhuma das opções acima, procura pelo conteúdo da ação
+			if (alvo != "Menu" && alvo != "Voltar" && alvo != "Personagens" && alvo != "Itens") {
+		
+				ds_list_clear(info_menu_guia_conteudo)
+		
+				// 1. Procura o título correspondente à ação em menu_guia
+				var titulo = undefined;
+		
+				for (var i = 0; i < array_length(menu_guia); i++) {
+					var item = menu_guia[i];
+			
+					if (variable_struct_exists(item, "acao")) {
+						if (item.acao == alvo) {
+							titulo = item.texto;
+							break;
+						}
+					}
+				}
+		
+				// 2. Procura a ação dentro de menu_guia_conteudo
+				if (variable_struct_exists(menu_guia_conteudo, alvo)) {
+			
+					var categoria = variable_struct_get(menu_guia_conteudo, alvo);
+					
+					// 3. Adiciona o título
+					if (titulo != undefined) {
+						ds_list_add(info_menu_guia_conteudo, {
+							texto: titulo,
+							y: 0.14,
+							x: 0.72,
+							variacao: TIPO_FONTE.TITULO
+						});
+					}
+			
+					var campos = variable_struct_get_names(categoria);
 
-    // =================================================
-    // PRÓXIMO -> SEGUNDA ABA
-    // =================================================
-    if (alvo == "Próximo")
-    {
-        guia_pagina = 2;
-        guia_submenu = 0;
+					for (var i = 0; i < array_length(campos); i++)
+					{
+						var nome_campo = campos[i];
+						var valor = variable_struct_get(categoria, nome_campo);
 
-        guia_titulo_atual = "";
-        guia_conteudo_atual = "";
+						ds_list_add(info_menu_guia_conteudo, {
+						    campo: nome_campo,
+						    valor: valor
+						});
+					}
 
-        global.digitado = "";
+				}
+			}
 
-        break;
-    }
-
-
-    // =================================================
-    // ANTERIOR -> PRIMEIRA ABA
-    // =================================================
-    if (alvo == "Anterior")
-    {
-        guia_pagina = 1;
-        guia_submenu = 0;
-
-        guia_titulo_atual = "";
-        guia_conteudo_atual = "";
-
-        global.digitado = "";
-
-        break;
-    }
-
-
-    // =================================================
-    // VOLTAR
-    // =================================================
-    if (alvo == "Voltar")
-    {
-        // Está dentro de algum submenu da segunda aba
-        if (guia_pagina == 2 && guia_submenu != 0)
-        {
-            guia_submenu = 0;
-
-            guia_titulo_atual = "";
-            guia_conteudo_atual = "";
-
-            global.digitado = "";
-            global.alvo = noone;
-
-            ds_list_clear(global.palavras_validas);
-
-            break;
-        }
-
-        // Está na primeira aba -> volta ao menu principal
-        if (guia_pagina == 1)
-        {
-            global.digitado = "";
-            global.alvo = noone;
-
-            ds_list_clear(global.palavras_validas);
-
-            guia_titulo_atual = "";
-            guia_conteudo_atual = "";
-
-            guia_pagina = 1;
-            guia_submenu = 0;
-
-            global.estado_atual_jogo = ESTADO_JOGO.MENU;
-
-            room_goto(rm_menu);
-
-            break;
-        }
-    }
-
-
-    // =================================================
-// CATEGORIAS DA SEGUNDA ABA
-// =================================================
-
-if (guia_pagina == 2 && guia_submenu == 0)
-{
-    // Personagens
-    if (alvo == "Personagens")
-    {
-        guia_submenu = 1;
-
-        guia_titulo_atual = "";
-        guia_conteudo_atual = "";
-
-        global.digitado = "";
-
-        break;
-    }
-
-
-    // Personagens especiais
-    // Palavra digitada: "especias"
-    if (alvo == "especiais")
-    {
-        guia_submenu = 2;
-
-        guia_titulo_atual = "";
-        guia_conteudo_atual = "";
-
-        global.digitado = "";
-
-        break;
-    }
-
-
-    // Itens comuns
-    if (alvo == "Itens")
-{
-    guia_submenu = 0;
-
-    guia_titulo_atual = "Itens";
-
-    guia_conteudo_atual =
-        "Cinzas de fênix\n\n" +
-        "Escamas de dragão\n\n" +
-        "Frasco de vidro\n\n" +
-        "Grimório\n\n" +
-        "Lágrima de fada\n\n" +
-        "Raiz de mandrágora\n\n" +
-        "Runas gravadas em pedra\n\n" +
-        "Vela ritualística";
-
-    global.digitado = "";
-
-    break;
-}
-
-
-    // Itens minigame
-    // Palavra digitada: "minigame"
-    if (alvo == "minigame")
-    {
-        guia_submenu = 4;
-
-        guia_titulo_atual = "";
-        guia_conteudo_atual = "";
-
-        global.digitado = "";
-
-        break;
-    }
-}
-
-
-    // =================================================
-    // DESCOBRIR QUAL LISTA ESTÁ ATIVA
-    // =================================================
-
-    var lista_guia_atual;
-
-    if (guia_pagina == 1)
-    {
-        lista_guia_atual = info_menu_guia_1;
-    }
-    else
-    {
-        switch (guia_submenu)
-        {
-            case 0:
-                lista_guia_atual = info_menu_guia_2;
-            break;
-
-            case 1:
-                lista_guia_atual = info_guia_personagens;
-            break;
-
-            case 2:
-                lista_guia_atual = info_guia_personagens_especiais;
-            break;
-
-            case 3:
-                lista_guia_atual = info_guia_itens;
-            break;
-
-            case 4:
-                lista_guia_atual = info_guia_itens_especiais;
-            break;
-        }
-    }
-
-
-    // =================================================
-    // OPÇÃO FINAL
-    // =================================================
-
-    for (var i = 0; i < ds_list_size(lista_guia_atual); i++)
-    {
-        var item = lista_guia_atual[| i];
-
-        if (variable_struct_exists(item, "conteudo") &&
-            variable_struct_exists(item, "acao"))
-        {
-            if (item.acao == alvo)
-            {
-                // A LISTA DA ESQUERDA NÃO MUDA
-                guia_titulo_atual = item.texto;
-                guia_conteudo_atual = item.conteudo;
-
-                global.digitado = "";
-
-                break;
-            }
-        }
-    }
-
-break;
+		break;
 	}
 }
 
@@ -542,4 +367,39 @@ function menu_encontrar_por_acao(lista, acao)
     }
 
     return noone;
+}
+
+function popular_guia(lista){
+	ds_list_clear(info_menu_guia)
+	
+	var y_item = 0.14;
+	var incremento_y = 0.045;
+
+	for (var i = 0; i < array_length(lista); i++)
+	{
+	    var item = lista[i];
+
+	    var x_item = (item.variacao == TIPO_FONTE.TITULO)
+	        ? 0.30
+	        : 0.13;
+
+	    var align = (item.variacao == TIPO_FONTE.TITULO)
+	        ? fa_center
+	        : fa_left;
+			
+		x_item = variable_struct_exists(item, "x") ? item.x : x_item
+		y_item = variable_struct_exists(item, "y") ? item.y : y_item
+
+	    ds_list_add(info_menu_guia, {
+	        texto: item.texto,
+	        variacao: item.variacao,
+	        acao: variable_struct_exists(item, "acao") ? item.acao : "",
+	        x: x_item,
+	        y: y_item,
+	        align: align,
+			color: c_black
+	    });
+
+	    y_item += incremento_y;
+	}
 }

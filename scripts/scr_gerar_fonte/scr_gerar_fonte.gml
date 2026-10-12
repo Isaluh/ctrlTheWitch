@@ -24,8 +24,8 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
     {
         //fonte pequena + cinza
         font = (global.fonte == fnt_primaria) ? fnt_primaria_info : fnt_secundaria_info;
-        alinhamento = fa_right;
-        color = make_color_rgb(90,90,90);
+        alinhamento = _alinhamento;
+        color = _color;
     }
     else if (_variacao == TIPO_FONTE.ACAO)
     {

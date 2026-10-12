@@ -20,6 +20,7 @@ function scr_finalizar_fase()
 		
 		// marca fase como completa SOMENTE se ganhou pelo menos 1
 		show_debug_message("fase completa ein!!!!")
+		scr_tocar_sfx(snd_fim_fase_certo)
         estado.fase_completa = true;
 		
 		// salva progresso máximo liberado
@@ -28,6 +29,9 @@ function scr_finalizar_fase()
 	        global.fase_maxima = fase.id;
 	    }
     }
+	else{
+		scr_tocar_sfx(snd_fim_fase_erro)
+	}
     
 	var digitacao =
     instance_find(obj_digitacao_controller, 0);

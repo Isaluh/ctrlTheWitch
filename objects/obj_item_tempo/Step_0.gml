@@ -11,5 +11,6 @@ if (em_tempo)
         em_tempo = false;
         possivel_pegar = true;
 		palavra.bloqueada = false
+		scr_tocar_sfx(snd_item_completo)
     }
 }

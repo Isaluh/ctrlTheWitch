@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"morte_morcego",
+  "%Name":"snd_entrada_morcego",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.25,
+  "duration":1.03,
   "exportDir":"",
-  "name":"morte_morcego",
+  "name":"snd_entrada_morcego",
   "parent":{
     "name":"sounds",
     "path":"folders/sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"morte_morcego.wav",
+  "soundFile":"snd_entrada_morcego.wav",
   "volume":1.0,
 }

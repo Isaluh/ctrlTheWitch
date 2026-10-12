@@ -54,6 +54,6 @@ function matou(){
 	}else if(pegou_algo != noone && pegou_algo != spr_mana){
 		ds_list_add(global.inventario, pegou_algo);
 	}
-	scr_tocar_sfx(morte_morcego);
+	scr_tocar_sfx(snd_morte_morcego);
 	instance_destroy()
 }

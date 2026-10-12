@@ -25,7 +25,7 @@ if (ran < chance && tem_mana)
     if (!instance_exists(obj_morcego))
     {
         var npc = instance_create_layer(507, 769, "npcs", obj_morcego);
-		scr_tocar_sfx(entrada_morcego);
+		scr_tocar_sfx(snd_entrada_morcego);
 		
 		npc.visivel = true
 		npc.estado = ESTADO_NPC.INDO_PARADA

@@ -5,6 +5,7 @@ global.volume_musica = 50;
 global.volume_sfx = 80;
 
 audio_id = noone;
+musica_atual = noone;
 estado_audio = "esperando"; // "tocando", "fadeout"
 delay_reinicio = 30; // frames
 alarm[0] = delay_reinicio;

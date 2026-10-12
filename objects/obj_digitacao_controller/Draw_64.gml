@@ -34,6 +34,7 @@ if (caps_ativo) {
     );
 }
 
+
 //if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
 //{
 //    var draw_x = 0.06 * w;

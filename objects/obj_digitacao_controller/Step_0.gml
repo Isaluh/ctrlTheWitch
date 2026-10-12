@@ -27,9 +27,9 @@ if (keyboard_check_pressed(vk_backspace))
 
 if (tecla != " " && tecla != "\n")
 {
-	if (!audio_is_playing(click))
+	if (!audio_is_playing(snd_digitacao))
 	{	
-	    audio_play_sound(click, 1, false);
+	    audio_play_sound(snd_digitacao, 1, false);
 	}
 }
 
@@ -70,48 +70,12 @@ if (global.alvo == noone)
         break;
 		case ESTADO_JOGO.MENU_GUIA:
 
-    with (obj_menu)
-    {
-        var lista_guia_atual;
+		    with (obj_menu)
+		    {
+		        passar_por_lista(info_menu_guia, tentativa, lista_teste)
+		    }
 
-        if (guia_pagina == 1)
-        {
-            lista_guia_atual = info_menu_guia_1;
-        }
-        else
-        {
-            switch (guia_submenu)
-            {
-                case 0:
-                    lista_guia_atual = info_menu_guia_2;
-                break;
-
-                case 1:
-                    lista_guia_atual = info_guia_personagens;
-                break;
-
-                case 2:
-                    lista_guia_atual = info_guia_personagens_especiais;
-                break;
-
-                case 3:
-                    lista_guia_atual = info_guia_itens;
-                break;
-
-                case 4:
-                    lista_guia_atual = info_guia_itens_especiais;
-                break;
-            }
-        }
-
-        passar_por_lista(
-            lista_guia_atual,
-            tentativa,
-            lista_teste
-        );
-    }
-
-break;
+		break;
 
         case ESTADO_JOGO.CUTSCENE:
             show_debug_message("CUTSCENE ativa");
@@ -349,42 +313,42 @@ switch (global.estado_atual_jogo) {
 	        }
 	    }
     break;
-case ESTADO_JOGO.MENU_GUIA:
-    p = global.alvo;
+	case ESTADO_JOGO.MENU_GUIA:
+	    p = global.alvo;
 
-    if (global.digitado == p)
-    {
-        with (obj_menu)
-        {
-            menu_ir_para(p);
-        }
+	    if (global.digitado == p)
+	    {
+	        with (obj_menu)
+	        {
+	            menu_ir_para(p);
+	        }
 
-        global.digitado = "";
-        global.alvo = noone;
-        ds_list_clear(global.palavras_validas);
-        break;
-    }
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
 
-    idx = string_length(global.digitado) + 1;
+	    idx = string_length(global.digitado) + 1;
 
-    if (string_char_at(p, idx) == tecla)
-    {
-        global.digitado += tecla;
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
 
-        // Completou a palavra
-        if (global.digitado == p)
-        {
-            with (obj_menu)
-            {
-                menu_ir_para(p);
-            }
+	        // Completou a palavra
+	        if (global.digitado == p)
+	        {
+	            with (obj_menu)
+	            {
+	                menu_ir_para(p);
+	            }
 
-            global.digitado = "";
-            global.alvo = noone;
-            ds_list_clear(global.palavras_validas);
-        }
-    }
-break;
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
+	break;
     case ESTADO_JOGO.CUTSCENE:
         show_debug_message("CUTSCENE ativa");
         break;
@@ -470,6 +434,8 @@ break;
 				// encerra medição
 				stats.iniciou = false;
 				
+				scr_tocar_sfx(snd_digitacao_certa)
+				
 				show_debug_message("foi completo!")
 				global.alvo.completo = true
 				if(variable_struct_exists(global.alvo, "tipo_interacao") && global.alvo.tipo_interacao = TIPO_INTERACAO.ITEM){
@@ -492,6 +458,7 @@ break;
 		}
 		else
 		{
+			scr_tocar_sfx(snd_digitacao_errada)
 			show_debug_message("entrou na errada")
 		    if (!stats.iniciou)
 			{

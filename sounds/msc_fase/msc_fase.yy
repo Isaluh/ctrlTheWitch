@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"entrada_morcego",
+  "%Name":"msc_fase",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.03,
+  "duration":173.40082,
   "exportDir":"",
-  "name":"entrada_morcego",
+  "name":"msc_fase",
   "parent":{
     "name":"sounds",
     "path":"folders/sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"entrada_morcego.wav",
-  "volume":1.0,
+  "soundFile":"msc_fase.mp3",
+  "volume":0.8,
 }
