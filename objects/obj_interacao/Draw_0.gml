@@ -105,16 +105,66 @@ if (tipo_interacao == TIPO_INTERACAO.ITEM)
 
 if (tipo_interacao == TIPO_INTERACAO.NPC && balao.visivel)
 {
-    var escala = 0.3;
+    // =========================================
+    // CALCULAR LIMITES DA SPRITE DO NPC
+    // =========================================
+    var centro_x = x;
+    var topo_npc = y;
 
-    var largura_balao = (sprite_get_width(spr_balao_pedido) - 10) * escala;
-    var altura_balao  = sprite_get_height(spr_balao_pedido) * escala;
+    var spr_npc = sprite_index;
 
-    var offset_cabeca = 80;
+    var escala_x = abs(image_xscale);
+    var escala_y = abs(image_yscale);
 
-    var by = y - altura_balao - offset_cabeca;
-    var bx = x - largura_balao / 2;
+    var largura_npc =
+        sprite_get_width(spr_npc) * escala_x;
 
+    var altura_npc =
+        sprite_get_height(spr_npc) * escala_y;
+
+    var offset_x =
+        sprite_get_xoffset(spr_npc) * escala_x;
+
+    var offset_y =
+        sprite_get_yoffset(spr_npc) * escala_y;
+
+    // Limites da sprite na tela
+    var esquerda_npc = x - offset_x;
+    topo_npc = y - offset_y;
+
+    var direita_npc =
+        esquerda_npc + largura_npc;
+
+    // Centro horizontal real da sprite
+    centro_x =
+        esquerda_npc + largura_npc * 0.5;
+
+    // =========================================
+    // CONFIGURAÇÃO DO BALÃO
+    // =========================================
+    var escala_balao = 0.3;
+
+    var largura_balao =
+        (sprite_get_width(spr_balao_pedido) - 10)
+        * escala_balao;
+
+    var altura_balao =
+        sprite_get_height(spr_balao_pedido)
+        * escala_balao;
+
+    // Distância entre o NPC e o balão
+    var distancia_balao = 10;
+
+    // Posição calculada a partir da sprite
+    var bx =
+        centro_x - largura_balao * 0.5;
+
+    var by =
+        topo_npc - distancia_balao - altura_balao;
+
+    // =========================================
+    // DESENHAR BALÃO
+    // =========================================
     draw_sprite_stretched(
         spr_balao_pedido,
         0,
@@ -124,13 +174,17 @@ if (tipo_interacao == TIPO_INTERACAO.NPC && balao.visivel)
         altura_balao
     );
 
-    var escala_mana = 28 / sprite_get_height(spr_mana);
+    // =========================================
+    // DESENHAR MANA
+    // =========================================
+    var escala_mana =
+        28 / sprite_get_height(spr_mana);
 
     draw_sprite_ext(
         spr_mana,
         0,
-        bx + largura_balao / 2,
-        by + altura_balao / 2,
+        bx + largura_balao * 0.5,
+        by + altura_balao * 0.5,
         escala_mana,
         escala_mana,
         0,
@@ -138,46 +192,54 @@ if (tipo_interacao == TIPO_INTERACAO.NPC && balao.visivel)
         1
     );
 
-    // =============================
-    // ⏳ BARRA
-    // =============================
+    // =========================================
+    // BARRA DE PACIÊNCIA
+    // =========================================
     var barra_largura = 60;
-    var barra_altura  = 8;
+	var barra_altura = 8;
 
-    var offset_y_barra = by + altura_balao - 5;
+	var espacamento_barra = -5;
 
-    var perc = clamp(
-        tempo.correndo / tempo.max,
-        0,
-        1
-    );
+	// Centralizada com o balão
+	var bx_barra =
+	    centro_x - barra_largura * 0.5;
 
-    var bx_barra = x - barra_largura / 2;
-    var by_barra = offset_y_barra;
+	// Logo abaixo do balão
+	var by_barra =
+	    by + altura_balao + espacamento_barra;
 
-    // fundo
-    draw_set_color(c_black);
+	var perc = 0;
 
-    draw_rectangle(
-        bx_barra - 1,
-        by_barra - 1,
-        bx_barra + barra_largura + 1,
-        by_barra + barra_altura + 1,
-        false
-    );
+	if (tempo.max > 0)
+	{
+	    perc = clamp(
+	        tempo.correndo / tempo.max,
+	        0,
+	        1
+	    );
+	}
 
-    // preenchimento
-    draw_set_color(c_yellow);
+	// Fundo preto
+	draw_set_color(c_black);
 
-    draw_rectangle(
-        bx_barra,
-        by_barra,
-        bx_barra + barra_largura * perc,
-        by_barra + barra_altura,
-        false
-    );
+	draw_rectangle(
+	    bx_barra - 1,
+	    by_barra - 1,
+	    bx_barra + barra_largura + 1,
+	    by_barra + barra_altura + 1,
+	    false
+	);
 
-    draw_set_color(c_white);
+	// Preenchimento amarelo
+	draw_set_color(c_yellow);
+
+	draw_rectangle(
+	    bx_barra,
+	    by_barra,
+	    bx_barra + barra_largura * perc,
+	    by_barra + barra_altura,
+	    false
+	);
 }
 
 // =============================

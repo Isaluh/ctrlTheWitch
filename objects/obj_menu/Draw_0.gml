@@ -650,8 +650,8 @@ if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA
 
 if (global.estado_atual_jogo == ESTADO_JOGO.MENU_CREDITOS)
 {
-    var w = display_get_gui_width();
-    var h = display_get_gui_height();
+    w = display_get_gui_width();
+    h = display_get_gui_height();
 
     // Fade suave entre 0.25 e 1
     var alpha_enter = 0.625 + sin(current_time / 500) * 0.375;

@@ -69,15 +69,15 @@ if (global.alvo == noone)
 	        }
         break;
 		case ESTADO_JOGO.MENU_CREDITOS:
-    with (obj_menu)
-    {
-        passar_por_lista(
-            info_menu_creditos,
-            tentativa,
-            lista_teste
-        );
-    }
-break
+		    with (obj_menu)
+			    {
+			        passar_por_lista(
+			            info_menu_creditos,
+			            tentativa,
+			            lista_teste
+			        );
+			    }
+			break
 		case ESTADO_JOGO.MENU_GUIA:
 			with (obj_menu)
 			{
@@ -181,6 +181,7 @@ break
     // nenhuma palavra bate → ignora tecla
     if (ds_list_size(lista_teste) == 0)
     {
+		scr_tocar_sfx(snd_digitacao_errada)
         ds_list_destroy(lista_teste);
         exit;
     }
@@ -258,7 +259,11 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
-    break;
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
+		
+		break;
 	
 	case ESTADO_JOGO.MENU_FASES:
 		p = global.alvo;
@@ -289,7 +294,11 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
-    break;
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
+		
+		break;
 	
 	case ESTADO_JOGO.MENU_AJUSTES:
 		p = global.alvo;
@@ -320,7 +329,11 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
-    break;
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
+		
+		break;
 
 	case ESTADO_JOGO.MENU_CREDITOS:
 
@@ -358,8 +371,11 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
-
-	break;
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
+		
+		break;
 	
 	case ESTADO_JOGO.MENU_GUIA:
 	    p = global.alvo;
@@ -396,7 +412,12 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
-	break;
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
+		
+		break;
+	
     case ESTADO_JOGO.CUTSCENE:
         show_debug_message("CUTSCENE ativa");
         break;
@@ -429,6 +450,9 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
         break;
 
     case ESTADO_JOGO.FASE:
@@ -557,6 +581,9 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 		}
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
 	    
         break;
 
@@ -588,6 +615,9 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
         break;
 
     case ESTADO_JOGO.FIM_FASE:
@@ -618,6 +648,9 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
         break;
 
     case ESTADO_JOGO.COMPRA:
@@ -648,6 +681,9 @@ switch (global.estado_atual_jogo) {
 	            ds_list_clear(global.palavras_validas);
 	        }
 	    }
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
         break;
 	}
 	
@@ -684,5 +720,11 @@ function minigame_selecionado(p){
 		case MINIGAME_TIPO.VARINHA:
 			with(obj_varinha){opcoes(p)}
 		break
+		case MINIGAME_TIPO.FEITICO:
+			with(obj_feitico){opcoes(p)}
+		break
+		//case MINIGAME_TIPO.POCAO:
+		//	with(obj_pocao){opcoes(p)}
+		//break
 	}
 }

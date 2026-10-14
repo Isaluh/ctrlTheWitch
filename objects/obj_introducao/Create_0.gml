@@ -1,4 +1,3 @@
-
 if (!variable_global_exists("fonte"))
 {
     global.fonte = fnt_primaria;

@@ -168,6 +168,7 @@
     {"id":{"name":"spr_frankenstein","path":"sprites/spr_frankenstein/spr_frankenstein.yy",},},
     {"id":{"name":"spr_frasco","path":"sprites/spr_frasco/spr_frasco.yy",},},
     {"id":{"name":"spr_fundo_amuleto","path":"sprites/spr_fundo_amuleto/spr_fundo_amuleto.yy",},},
+    {"id":{"name":"spr_fundo_feitico","path":"sprites/spr_fundo_feitico/spr_fundo_feitico.yy",},},
     {"id":{"name":"spr_fundo_sem_bancadas","path":"sprites/spr_fundo_sem_bancadas/spr_fundo_sem_bancadas.yy",},},
     {"id":{"name":"spr_fundo_varinha","path":"sprites/spr_fundo_varinha/spr_fundo_varinha.yy",},},
     {"id":{"name":"spr_gato","path":"sprites/spr_gato/spr_gato.yy",},},

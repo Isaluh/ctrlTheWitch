@@ -91,15 +91,7 @@ menu_guia = [
 		x: 0.3,
 		y: 0.8,
         acao: "Menu"
-    },
-    //{
-    //    texto: "Voltar",
-    //    variacao: TIPO_FONTE.ACAO,
-    //    x: 0.14,
-    //    y: 0.809,
-	//	color: c_black,
-    //    acao: "Voltar"
-    //}
+    }
 ]
 
 menu_guia_personagens = [
