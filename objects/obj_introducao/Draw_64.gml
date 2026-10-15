@@ -9,15 +9,32 @@ var h = display_get_gui_height();
 for (var i = 0; i < ds_list_size(info_introducao); i++)
 {
     var item = info_introducao[| i];
-
-    scr_gerar_fonte(
-        item.texto,
-        item.x * w,
-        item.y * h,
-        item.variacao,
-        c_white,
-        item.align
-    );
+	
+	if (variable_struct_exists(item, "desenho"))
+    {
+		if (item.desenho == "spr_logo"){
+			draw_sprite_ext(
+				spr_logo,
+				0,
+				item.x * w,
+				item.y * h,
+				0.2,
+				0.2,
+				0,
+				c_white,
+				1
+			);
+		}
+	}else{
+		scr_gerar_fonte(
+	        item.texto,
+	        item.x * w,
+	        item.y * h,
+	        item.variacao,
+	        c_white,
+	        item.align
+	    );
+	}
 }
 
 
