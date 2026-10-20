@@ -54,3 +54,29 @@ ds_list_add(info_introducao,
     }
 
 );
+
+
+tempo_intro = 0;
+intervalo_letra = 0.07;
+espera_final = 3.0;
+quantidade_letras = 0;
+
+for (var i = 0; i < ds_list_size(info_introducao); i++)
+{
+    var item = info_introducao[| i];
+
+    if (variable_struct_exists(item, "texto"))
+    {
+        quantidade_letras += string_length(item.texto);
+    }
+}
+
+tempo_fim_escrita = max(
+    0,
+    (quantidade_letras - 1) * intervalo_letra
+);
+
+tempo_total_intro = tempo_fim_escrita + espera_final;
+
+letras_som_processadas = 0;
+som_final_tocado = false;

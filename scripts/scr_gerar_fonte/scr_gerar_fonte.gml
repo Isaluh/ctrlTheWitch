@@ -181,3 +181,64 @@ function scr_gerar_fonte(_text, _x, _y, _variacao, _color = c_white, _alinhament
 	    }
 	}
 }
+
+function scr_gerar_fonte_typing(_text, _x, _y, _variacao, _color = c_white, _alinhamento = fa_center, _letras_visiveis = 0)
+{
+    var font = fnt_primaria;
+    var spacing = (global.fonte == fnt_primaria) ? 2 : 0;
+
+    if (_variacao == TIPO_FONTE.TITULO)
+    {
+        font = (global.fonte == fnt_primaria) ? fnt_primaria_titulo : fnt_secundaria_titulo;
+        _text = string_upper(_text);
+    }
+    else if (_variacao == TIPO_FONTE.SUBTITULO)
+    {
+        font = (global.fonte == fnt_primaria) ? fnt_primaria : fnt_secundaria;
+    }
+    else if (_variacao == TIPO_FONTE.INFORMACAO)
+    {
+        font = (global.fonte == fnt_primaria) ? fnt_primaria_info : fnt_secundaria_info;
+    }
+    else if (_variacao == TIPO_FONTE.ACAO)
+    {
+        font = (global.fonte == fnt_primaria) ? fnt_primaria : fnt_secundaria;
+    }
+
+    draw_set_font(font);
+    draw_set_color(_color);
+
+    var total = string_length(_text);
+    var largura_total = 0;
+
+    // Calcula a largura do TEXTO COMPLETO
+    for (var i = 1; i <= total; i++)
+    {
+        largura_total += string_width(string_char_at(_text, i));
+
+        if (i < total)
+            largura_total += spacing;
+    }
+
+    // Define a posição inicial com base no texto completo
+    var x_atual = _x;
+
+    if (_alinhamento == fa_center)
+        x_atual -= largura_total * 0.5;
+    else if (_alinhamento == fa_right)
+        x_atual -= largura_total;
+
+    // Desenha apenas as letras já reveladas
+    var limite = clamp(_letras_visiveis, 0, total);
+
+    for (var i = 1; i <= limite; i++)
+    {
+        var letra = string_char_at(_text, i);
+        var largura = string_width(letra);
+
+        draw_text(x_atual, _y, letra);
+
+        // Avança pela posição que a letra ocuparia no texto final
+        x_atual += largura + spacing;
+    }
+}

@@ -68,7 +68,7 @@ for (var i = 0; i < ds_list_size(lista); i++)
 	draw_set_alpha(bloqueada ? 0.7 : 1);
 		
 	if(variable_struct_exists(item, "desenho") && visivel){
-		escala = 0.07
+		var escala = 0.07
 		//if(string_pos("seta", sprite_get_name(item.desenho)) > 0) escala = 0.07;
 		draw_sprite_ext(item.desenho, 0, draw_x, draw_y, escala, escala, 0, c_white, 1);
 	}
