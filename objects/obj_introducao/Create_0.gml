@@ -8,11 +8,9 @@ info_introducao = ds_list_create();
 ds_list_add(info_introducao,
 
     {
-        texto: "CTRL THE WITCH",
+        desenho: "spr_logo",
         x: 0.5,
-        y: 0.25,
-        align: fa_center,
-        variacao: TIPO_FONTE.TITULO
+        y: 0.22,
     },
 
     {
