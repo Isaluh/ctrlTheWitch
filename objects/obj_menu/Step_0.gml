@@ -34,7 +34,7 @@ function menu_ir_para(alvo){
 					ds_list_clear(info_menu)
 					ds_list_add(info_menu,
 						{texto: "Novo Jogo", variacao: TIPO_FONTE.ACAO, x: 0.9, y: 0.38, acao: "Novo"},
-						{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0, acao: "Continuar"},
+						{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0 || global.fase_maxima == 11, acao: "Continuar"},
 						{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.34, y: 0.72, acao: "Fases"},
 						{texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
 						{texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Créditos"},
@@ -105,6 +105,7 @@ function menu_ir_para(alvo){
 
 			        // 👉 FASE
 			        acao_vinculada = item.acao;
+					if(item.acao == "Bônus") acao_vinculada = 11
 					show_debug_message("vinculou fase? " + string(acao_vinculada))
 
 			        // mostrar botão enter
@@ -348,7 +349,6 @@ function menu_ir_para(alvo){
 		break;
 		
 		case ESTADO_JOGO.MENU_CREDITOS:
-
 		    if (alvo == "enter")
 		    {
 		        global.digitado = "";

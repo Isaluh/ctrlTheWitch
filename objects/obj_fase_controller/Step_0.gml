@@ -29,7 +29,7 @@ function fase_ir_para(alvo){
 		//LIMPAR NPC E TAL
 	} else if (alvo == "Continuar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
-    } else if (alvo == "Próximo") {
+    } else if (alvo == "Próximo") { 
 		global.estado_atual_jogo = ESTADO_JOGO.COMPRA
 		
 		ds_list_clear(info_compra_fase);
@@ -44,6 +44,21 @@ function fase_ir_para(alvo){
 				palavra.visivel = false
 			}
 		}
+    }
+	else if (alvo == "Créditos") { 
+		global.digitado = "";
+		global.alvo = noone;
+		ds_list_clear(global.palavras_validas);
+		global.estado_atual_jogo = ESTADO_JOGO.MENU_CREDITOS;
+		room_goto(rm_creditos);
+    }
+	else if (alvo == "FIM") { 
+		//TELA DE OBRIGADO POR JOGAR (ADICIONAR)
+		global.digitado = "";
+		global.alvo = noone;
+		ds_list_clear(global.palavras_validas);
+		global.estado_atual_jogo = ESTADO_JOGO.MENU;
+		room_goto(rm_menu);
     }
 }
 
@@ -103,37 +118,32 @@ function acao_melhoria(alvo){
 			show_debug_message(global.slots)
 			break;
 		case "Pronto":
-			show_debug_message("em pronto")
-			if(global.fase_atual+1 == 11){
-				//finalizar jogo + creditos
-				show_debug_message("finalizar jogo")
+			global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+			if(global.compra){
+				global.compra = false
 			}else{
-				global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-				if(global.compra){
-					global.compra = false
-				}else{
-					if(global.fase_maxima > global.fase_atual){
-						global.fase_atual += 1
-					}
+				if(global.fase_maxima > global.fase_atual){
+					global.fase_atual += 1
 				}
-				
-				fase = scr_descricao_inicio_fase(global.fase_atual)
-				ds_list_clear(info_inicio_fase)
-				ds_list_add(info_inicio_fase,
-					{texto: fase.titulo, x: 0.5, y: 0.35, color: c_black, variacao: TIPO_FONTE.TITULO},
-					{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
-					{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
-				    {texto: fase.descricao, x: 0.5, y: 0.55, color: c_black, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
-				    {texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
-				    {texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
-				)
-				scr_iniciar_fase(global.fase_atual)
-				with (obj_interacao)
-				{
-				    atualizar_visibilidade_itens();
-				}
-				room_restart();
 			}
+				
+			fase = scr_descricao_inicio_fase(global.fase_atual)
+			ds_list_clear(info_inicio_fase)
+			ds_list_add(info_inicio_fase,
+				{texto: fase.titulo, x: 0.5, y: 0.35, color: c_black, variacao: TIPO_FONTE.TITULO},
+				{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+				{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
+				{texto: fase.descricao, x: 0.5, y: 0.55, color: c_black, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+				{texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+				{texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
+			)
+			scr_iniciar_fase(global.fase_atual)
+			with (obj_interacao)
+			{
+				atualizar_visibilidade_itens();
+			}
+			room_restart();
+			
 			break;
 			
 	}
@@ -217,6 +227,8 @@ function scr_montar_info_fim_fase()
 
         {texto: "Menu", x: 0.515, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
 	    {texto: "Ir novamente", x: 0.615, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
-	    {texto: "Próximo", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, acao: "Próximo"}
+	    {texto: "Próximo", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, visivel: global.fase_atual < 9, acao: "Próximo"},
+		{texto: "Créditos", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, visivel: global.fase_atual == 9, acao: "Créditos"},
+		{texto: "FIM", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, visivel: global.fase_atual == 10, acao: "FIM"}
     );
 }

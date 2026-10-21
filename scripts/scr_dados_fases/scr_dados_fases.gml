@@ -84,17 +84,19 @@ function scr_dados_fases()
     }
 
     // ===== FASE BÔNUS =====
-    global.fase_bonus = scr_criar_fase(11, {
-		tempo           : 170,
-		mana_objetivo   : 999,
-		
-		npc_total : 50,
-		npc_spawn_duplo_chance : 44,
-		
-		itens_tipos     : global.fases[9].itens_tipos,
-		itens_extras_tipos     : global.fases[9].itens_extras_tipos,
-        npc_tipos       : global.fases[9].npc_tipos,
-    });
+	global.fase_bonus = scr_criar_fase(11, {
+	    tempo: 170,
+	    mana_objetivo: 999,
+
+	    npc_total: 50,
+	    npc_spawn_duplo_chance: 44,
+
+	    itens_tipos: global.fases[9].itens_tipos,
+	    itens_extras_tipos: global.fases[9].itens_extras_tipos,
+	    npc_tipos: global.fases[9].npc_tipos,
+	});
+
+	global.fases[10] = global.fase_bonus;
 }
 
 function juntar_arrays(_a, _b)

@@ -3,7 +3,7 @@ acao_vinculada = noone
 info_menu = ds_list_create()
 ds_list_add(info_menu,
 	{texto: "Novo Jogo", variacao: TIPO_FONTE.ACAO, x: 0.9, y: 0.38, acao: "Novo"},
-	{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0, acao: "Continuar"},
+	{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0 || global.fase_maxima == 11, acao: "Continuar"},
 	{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Fases"},
 	{texto: "Guia", variacao: TIPO_FONTE.ACAO, x: 0.345, y: 0.72, acao: "Guia"},
     {texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
@@ -615,18 +615,25 @@ info_menu_creditos = ds_list_create();
 
 ds_list_add(info_menu_creditos,
 
-    {
-        texto: "CTRL THE WITCH",
+	{
+        texto: "A fase Bônus foi liberada, procure-a em \"Fases\" para jogar!",
         x: 0.5,
-        y: 0.15,
+        y: 0.08,
         align: fa_center,
-        variacao: TIPO_FONTE.TITULO
+        variacao: TIPO_FONTE.SUBTITULO
+    },
+	
+    {
+		texto: "",
+		desenho: spr_logo,
+        x: 0.5,
+        y: 0.22,
     },
 
     {
         texto: "Trabalho de Conclusão de Curso",
         x: 0.5,
-        y: 0.20,
+        y: 0.32,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -634,7 +641,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "Desenvolvido em GameMaker",
         x: 0.5,
-        y: 0.24,
+        y: 0.36,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -642,7 +649,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "DESENVOLVIMENTO",
         x: 0.5,
-        y: 0.35,
+        y: 0.47,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -650,7 +657,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "Augusto Lobo",
         x: 0.5,
-        y: 0.40,
+        y: 0.52,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -658,7 +665,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "Heloisa Medeiros",
         x: 0.5,
-        y: 0.44,
+        y: 0.56,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -666,7 +673,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "ORIENTAÇÃO",
         x: 0.5,
-        y: 0.55,
+        y: 0.67,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -674,7 +681,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "Prof. Gustavo Vinhal",
         x: 0.5,
-        y: 0.60,
+        y: 0.72,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -682,7 +689,7 @@ ds_list_add(info_menu_creditos,
     {
         texto: "Prof. Gustavo Hilário",
         x: 0.5,
-        y: 0.64,
+        y: 0.76,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
@@ -690,10 +697,8 @@ ds_list_add(info_menu_creditos,
     {
         texto: "SENAI Fatesg",
         x: 0.5,
-        y: 0.75,
+        y: 0.87,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
     },
-
-
 );

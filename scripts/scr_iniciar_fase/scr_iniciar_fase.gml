@@ -1,5 +1,13 @@
 function scr_iniciar_fase(_idx)
 {
+	if (_idx < 0 || _idx >= array_length(global.fases))
+    {
+        show_debug_message(
+            "ERRO: índice de fase inválido: " + string(_idx)
+        );
+        return;
+    }
+	
     global.fase_atual = _idx;
 
     var fase = global.fases[_idx];

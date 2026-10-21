@@ -1,6 +1,18 @@
-if (!variable_global_exists("fonte"))
-{
-    global.fonte = fnt_primaria;
+
+if (file_exists("ajustes.sav")) {
+
+    ini_open("ajustes.sav");
+
+    var nome_fonte = ini_read_string("Config", "fonte", "fnt_primaria");
+
+    ini_close();
+	
+    // converter fonte
+    if (nome_fonte == "fnt_primaria") global.fonte = fnt_primaria;
+    if (nome_fonte == "fnt_secundaria") global.fonte = fnt_secundaria;
+}
+else{
+	global.fonte = fnt_primaria;
 }
 
 info_introducao = ds_list_create();

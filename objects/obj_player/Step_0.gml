@@ -377,4 +377,8 @@ function item_pegar_sucesso(){
 	if(ds_list_size(global.inventario) < global.slots){
 		ds_list_add(global.inventario, alvo_pro_sucesso);
 	}
+	
+	with(obj_interacao){
+		verificar_pedido_inventario()
+	}
 }
