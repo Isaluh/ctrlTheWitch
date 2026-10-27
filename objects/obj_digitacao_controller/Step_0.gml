@@ -723,8 +723,8 @@ function minigame_selecionado(p){
 		case MINIGAME_TIPO.FEITICO:
 			with(obj_feitico){opcoes(p)}
 		break
-		//case MINIGAME_TIPO.POCAO:
-		//	with(obj_pocao){opcoes(p)}
-		//break
+		case MINIGAME_TIPO.POCAO:
+			with(obj_pocao){opcoes(p)}
+		break
 	}
 }

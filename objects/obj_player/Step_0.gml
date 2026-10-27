@@ -291,9 +291,9 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 									case MINIGAME_TIPO.FEITICO:
 										with(obj_feitico){fazer_acao()}
 									break
-									//case MINIGAME_TIPO.POCAO
-									//	with(obj_pocao){fazer_acao()}
-									//break
+									case MINIGAME_TIPO.POCAO:
+										with(obj_pocao){fazer_acao()}
+									break
 								}
 							}else if(alvo_atual.tempo.max != 0 && alvo_atual.minigame == noone){
 								

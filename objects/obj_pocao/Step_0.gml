@@ -12,30 +12,35 @@ function fazer_acao(){
     // Gera os itens e o gabarito
     var listas = scr_minigame_pocao();
 
-    var itens = listas[0];
-    var gabarito = listas[1];
+    itens_pocao = listas[0];
+    gabarito_pocao = listas[1];
 
-    // Lista normal para manipular os itens no Draw
-    itens_pocao = [];
-
-    for (var i = 0; i < ds_list_size(itens); i++) {
-        array_push(itens_pocao, {
-            sprite: itens[| i],
-            indice: i,
-            selecionado: false
-        });
-    }
-
-    // Popula info_minigame com os itens do gabarito
-    for (var i = 0; i < ds_list_size(gabarito); i++) {
-        var sprite_item = gabarito[| i];
-
-        ds_list_add(global.info_minigame, {
-            sprite: sprite_item,
-            indice: i
-        });
-    }
+	ds_list_add(global.info_minigame, {
+		desenho: spr_seta,
+	    texto: "",
+	    x: 0.2,
+	    y: 0.2,
+	    variacao: TIPO_FONTE.ACAO,
+		acao: ""
+	});
 	
+	ds_list_add(global.info_minigame, {
+		desenho: spr_seta_con,
+	    texto: "",
+	    x: 0.4,
+	    y: 0.4,
+	    variacao: TIPO_FONTE.ACAO,
+		acao: ""
+	});
+	
+	ds_list_add(global.info_minigame, {
+		desenho: spr_enter,
+	    texto: "",
+	    x: 0.5,
+	    y: 0.5        ,
+	    variacao: TIPO_FONTE.ACAO,
+		acao: ""
+	});
 }
 
 //function opcoes(alvo)
