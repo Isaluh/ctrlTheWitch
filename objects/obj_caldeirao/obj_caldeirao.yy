@@ -1,15 +1,20 @@
 {
   "$GMObject":"",
   "%Name":"obj_caldeirao",
-  "eventList":[],
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
   "name":"obj_caldeirao",
   "overriddenProperties":[],
   "parent":{
-    "name":"objects",
-    "path":"folders/objects.yy",
+    "name":"itens",
+    "path":"folders/objects/itens.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_item_tempo",
+    "path":"objects/obj_item_tempo/obj_item_tempo.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

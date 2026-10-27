@@ -34,5 +34,6 @@ function atualizar_visibilidade_itens_extra()
 		palavra.texto = scr_pegar_palavra();
 		palavra.visivel = visivel;
 		palavra.bloqueada = false
+		if(variante == TIPO_EXTRA_ITEM.CALDEIRAO) palavra.bloqueada = true
     }
 }

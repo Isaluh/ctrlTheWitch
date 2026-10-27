@@ -36,7 +36,8 @@ enum TIPO_ITEM {
 }
 
 enum TIPO_EXTRA_ITEM{
-	SACO
+	SACO,
+	CALDEIRAO
 }
 
 

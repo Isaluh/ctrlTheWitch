@@ -49,6 +49,8 @@ function scr_itens_extras(_tipo)
     {
         case TIPO_EXTRA_ITEM.SACO:
             return { tipo: _tipo, sprite: spr_saco, valor: 1 };
+		case TIPO_EXTRA_ITEM.CALDEIRAO:
+            return { tipo: _tipo, sprite: spr_caldeirao, valor: 0 };
     }
 
     show_debug_message("Item inválido: " + string(_tipo));

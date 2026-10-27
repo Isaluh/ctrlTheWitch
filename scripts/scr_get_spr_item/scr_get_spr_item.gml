@@ -24,6 +24,7 @@ function scr_get_spr_item_extra(_tipo)
     switch (_tipo)
     {
 		case TIPO_EXTRA_ITEM.SACO:               return spr_saco;
+		case TIPO_EXTRA_ITEM.CALDEIRAO:          return spr_caldeirao;
     }
 
     return -1;

@@ -61,6 +61,7 @@ function scr_dados_fases()
 			
 			case 7:
 				novos_itens = [TIPO_ITEM.POCAO]
+				novos_itens_extras = [TIPO_EXTRA_ITEM.CALDEIRAO]
 				novos_npcs = [TIPO_NPC.VAMPIRO]
             break;
 
