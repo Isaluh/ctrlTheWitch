@@ -20,4 +20,5 @@ palavra = {
 atualizar_visibilidade_itens()
 
 pocao_aberta = false
+inst_alvo = noone
 selecionados = []

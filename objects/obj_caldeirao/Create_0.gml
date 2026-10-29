@@ -1,6 +1,7 @@
 event_inherited();
 
 tamanho_sobreposicao_bancada = 0
+area_aprox = 78
 
 sprite = spr_caldeirao
 tipo_interacao = TIPO_INTERACAO.ITEM
@@ -19,5 +20,7 @@ palavra = {
 	visivel : false,
 	bloqueada : true
 }
+
+inst_alvo = noone
 
 atualizar_visibilidade_itens_extra()

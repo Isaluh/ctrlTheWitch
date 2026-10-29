@@ -280,6 +280,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 						//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
 						if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){
 							if(alvo_atual.minigame != noone){
+								show_debug_message(alvo_atual)
 								alvo_pro_sucesso = alvo_atual
 								switch(alvo_atual.minigame){
 									case MINIGAME_TIPO.AMULETO:
@@ -292,7 +293,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 										with(obj_feitico){fazer_acao()}
 									break
 									case MINIGAME_TIPO.POCAO:
-										with(obj_pocao){fazer_acao()}
+										with(obj_pocao){fazer_acao(alvo_atual)}
 									break
 								}
 							}else if(alvo_atual.tempo.max != 0 && alvo_atual.minigame == noone){
@@ -308,6 +309,17 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 											obj_saco.possivel_pegar = false
 										}else{
 											obj_saco.fazer_acao()
+										}
+									break
+									case TIPO_EXTRA_ITEM.CALDEIRAO:
+										if(obj_caldeirao.possivel_pegar){
+											// comportamento normal (item → inventário)
+											if(ds_list_size(global.inventario) < global.slots){
+												ds_list_add(global.inventario, obj_caldeirao.inst_alvo);
+											}
+											
+											obj_caldeirao.inst_alvo = noone
+											obj_caldeirao.possivel_pegar = false
 										}
 									break
 								}
