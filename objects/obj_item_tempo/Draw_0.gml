@@ -42,6 +42,6 @@ if (em_tempo)
 if (possivel_pegar) {
     var _aviso_x = x + sprite_width / 2 - 8;
     var _aviso_y = y + sprite_height / 2 - 12;
-
+	
     draw_sprite_ext(spr_aviso, 0, _aviso_x, _aviso_y, 0.06, 0.06, 0, c_white, 1);
 }

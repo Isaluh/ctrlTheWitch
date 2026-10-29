@@ -7,10 +7,10 @@ sprite = spr_caldeirao
 tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_EXTRA_ITEM.CALDEIRAO
 visivel = false
-//aumentar em 10% a velocidade se comprar melhoria
+//aumentar em 5% a velocidade se comprar melhoria
 tempo = {
-	max : 8,
-	correndo : 8
+	max : 5,
+	correndo : 5
 }
 valor = 0
 

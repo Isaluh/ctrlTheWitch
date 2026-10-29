@@ -9,6 +9,7 @@ function fazer_acao(alvo){
 	
 	// limpa ações anteriores
     ds_list_clear(global.info_minigame);
+	selecionados = []
 
     // Gera os itens e o gabarito
     var listas = scr_minigame_pocao();
@@ -128,8 +129,8 @@ if (pocao_aberta)
 						
 						obj_caldeirao.em_tempo = true
 						obj_caldeirao.inst_alvo = inst_alvo
-
-                        //obj_player.item_pegar_sucesso();
+						
+						selecionados = []
                     }
                 }
                 else

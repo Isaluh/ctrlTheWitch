@@ -33,7 +33,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -149,6 +149,7 @@
     {"id":{"name":"spr_carvalho","path":"sprites/spr_carvalho/spr_carvalho.yy",},},
     {"id":{"name":"spr_caveira","path":"sprites/spr_caveira/spr_caveira.yy",},},
     {"id":{"name":"spr_cerejeira","path":"sprites/spr_cerejeira/spr_cerejeira.yy",},},
+    {"id":{"name":"spr_certo","path":"sprites/spr_certo/spr_certo.yy",},},
     {"id":{"name":"spr_chifre","path":"sprites/spr_chifre/spr_chifre.yy",},},
     {"id":{"name":"spr_cinzas","path":"sprites/spr_cinzas/spr_cinzas.yy",},},
     {"id":{"name":"spr_colisao","path":"sprites/spr_colisao/spr_colisao.yy",},},

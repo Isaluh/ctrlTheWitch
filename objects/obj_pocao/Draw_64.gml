@@ -85,6 +85,35 @@ if (pocao_aberta)
 	        c_white,
 	        1
 	    );
+
+	    // Procura se este item do gabarito já foi confirmado
+	    var selecionado = false;
+
+	    for (var j = 0; j < total_itens; j++)
+	    {
+	        if (itens_pocao_confirmados[j]
+	        && itens_pocao[| j] == sprite_item)
+	        {
+	            selecionado = true;
+	            break;
+	        }
+	    }
+
+	    // Desenha o símbolo de correto sobre o item
+	    if (selecionado)
+	    {
+	        draw_sprite_ext(
+	            spr_certo,
+	            0,
+	            px,
+	            py,
+	            0.2,
+	            0.2,
+	            0,
+	            c_white,
+	            1
+	        );
+	    }
 	}
 
     // =========================
