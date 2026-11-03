@@ -1,4 +1,4 @@
-if (saco_aberto)
+if (saco_aberto && global.saco_ativo == id)
 {
     var cx = display_get_gui_width() / 2;
     var cy = display_get_gui_height() / 2;

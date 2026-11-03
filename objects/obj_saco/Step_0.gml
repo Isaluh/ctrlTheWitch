@@ -1,11 +1,49 @@
 event_inherited();
 
+if (!melhoria_verificada)
+{
+    if (variable_instance_exists(id, "variante_melhoria"))
+    {
+        if (variante_melhoria == "SACO2")
+        {
+			show_debug_message("temos 1")
+			
+            if (verificar_melhoria(TIPO_MELHORIAS.PACOTE))
+            {
+				
+				show_debug_message("TEM SIM A MELHORIA")
+				
+                if (global.fase_atual >= 3)
+                {
+					tamanho_sobreposicao_bancada = 160
+					
+                    visivel = true;
+                    palavra.texto = scr_pegar_palavra();
+                    palavra.visivel = true;
+                    palavra.bloqueada = false;
+                }
+				else{
+					visivel = false;
+					scr_devolver_palavra(palavra.texto)
+                    palavra.visivel = false;
+                    palavra.bloqueada = true;
+				}
+            }else{
+				
+				visivel = false;
+				scr_devolver_palavra(palavra.texto)
+                palavra.visivel = false;
+                palavra.bloqueada = true;
+			}
+
+            melhoria_verificada = true;
+        }
+    }
+}
+
 function fazer_acao(){
-	
-	if(possivel_pegar) {
-		possivel_pegar = false
-		exit
-	}
+
+	global.saco_ativo = id;
 	
 	saco_aberto = true
 	global.estado_atual_jogo = ESTADO_JOGO.MINIGAME
@@ -110,6 +148,7 @@ function opcoes(alvo){
         return;
 
         case "Sair":
+			global.saco_ativo = noone;
             itens_selecionados = [];
             saco_aberto = false;
             global.estado_atual_jogo = ESTADO_JOGO.FASE;

@@ -37,3 +37,8 @@ function atualizar_visibilidade_itens_extra()
 		if(variante == TIPO_EXTRA_ITEM.CALDEIRAO) palavra.bloqueada = true
     }
 }
+
+function verificar_melhoria(_tipo)
+{
+    return array_contains(global.melhorias_tipos, _tipo);
+}

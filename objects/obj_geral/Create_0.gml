@@ -113,6 +113,9 @@ global.melhorias_tipos = []
 global.inventario = ds_list_create();
 global.paciencia_base = 200;
 global.minigame_atual = noone
+global.saco_ativo = noone;
+global.info_minigame = ds_list_create()
+global.gorjeta = false
 
 // tenta carregar save
 if (file_exists("ajustes.sav")) {
@@ -143,6 +146,19 @@ if (file_exists("fases.sav"))
 
     global.mana_compra = ini_read_real("Geral", "mana_compra", 0);
     global.slots       = ini_read_real("Geral", "slots", 2);
+	
+	// Carrega melhorias compradas
+	var melhorias_salvas = ini_read_string("Geral", "melhorias", "");
+
+	if (melhorias_salvas != "")
+	{
+	    var lista = string_split(melhorias_salvas, "|");
+
+	    for (var i = 0; i < array_length(lista); i++)
+	    {
+	        array_push(global.melhorias_tipos, real(lista[i]));
+	    }
+	}
 
     ini_close();
 

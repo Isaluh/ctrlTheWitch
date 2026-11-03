@@ -24,3 +24,10 @@ palavra = {
 inst_alvo = noone
 
 atualizar_visibilidade_itens_extra()
+
+
+if (verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO))
+{
+    tempo.max *= 0.95;
+    tempo.correndo = tempo.max;
+}

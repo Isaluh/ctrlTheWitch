@@ -457,6 +457,33 @@ switch (global.estado_atual_jogo) {
 
     case ESTADO_JOGO.FASE:
         p = global.alvo.palavra.texto;
+		
+		//TESTAR
+		if (global.digitado == p)
+	    {
+	        scr_tocar_sfx(snd_digitacao_certa)
+				
+			show_debug_message("foi completo!")
+			global.alvo.completo = true
+			if(variable_struct_exists(global.alvo, "tipo_interacao") && global.alvo.tipo_interacao = TIPO_INTERACAO.ITEM){
+				scr_devolver_palavra(global.alvo.palavra.texto);
+				global.alvo.palavra.texto = scr_pegar_palavra();
+			}else{
+				global.alvo.palavra.bloqueada = true
+			}
+			show_debug_message("alvo: " + string(global.alvo))
+			if(variable_struct_exists(global.alvo, "sprite") && global.alvo.sprite == spr_morcego){
+				with(obj_morcego){
+					matou()
+				}
+			}
+			global.estado_fase.palavras_completadas += 1;
+			global.digitado = ""
+			global.alvo = noone;
+		    ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+		
 		idx = string_length(global.digitado) + 1;
 
 		if (string_char_at(p, idx) == tecla)
@@ -685,7 +712,7 @@ switch (global.estado_atual_jogo) {
 			scr_tocar_sfx(snd_digitacao_errada)
 		}
         break;
-	}
+}
 	
 	
 function passar_por_lista(lista, tentativa, lista_teste){
@@ -712,7 +739,13 @@ function passar_por_lista(lista, tentativa, lista_teste){
 function minigame_selecionado(p){
 	switch(global.minigame_atual){
 		case noone:
-			with(obj_saco){opcoes(p)}
+			if (instance_exists(global.saco_ativo))
+			{
+				with (global.saco_ativo)
+				{
+				    opcoes(p);
+				}
+			}
 		break
 		case MINIGAME_TIPO.AMULETO:
 			with(obj_amuleto){opcoes(p)}

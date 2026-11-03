@@ -17,10 +17,10 @@ palavra = {
 	bloqueada : true
 }
 
-atualizar_visibilidade_itens_extra()
-
 saco_aberto = false
 itens_selecionados = []
 itens_no_saco = [];
 
-global.info_minigame = ds_list_create()
+
+atualizar_visibilidade_itens_extra()
+melhoria_verificada = false;

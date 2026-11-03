@@ -4,8 +4,11 @@ if(global.compra){
 	ds_list_clear(info_compra_fase);
 	ds_list_add(info_compra_fase,
 		{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-		{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário", visivel: global.slots < 8},
-		{texto: "Caldeirão [ 5", desenho: "mana", x: 0.13, y: 0.45, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7},
+		{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário", bloqueada: global.slots >= 8},
+		{texto: "Pacote [ 5", desenho: "mana", x: 0.53, y: 0.18, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pacote", visivel: global.fase_atual >= 3, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE)},
+		{texto: "Caldeirão [ 6", desenho: "mana", x: 0.13, y: 0.46, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO)},
+		{texto: "Decoração [ 10", desenho: "mana", x: 0.5, y: 0.64, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Decoração", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO)},
+		{texto: "Gorjeta [ 15", desenho: "mana", x: 0.83, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
 		{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 	)
 	scr_melhorias();
@@ -36,8 +39,11 @@ function fase_ir_para(alvo){
 		ds_list_clear(info_compra_fase);
 			ds_list_add(info_compra_fase,
 			{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário", visivel: global.slots < 8},
-			{texto: "Caldeirão [ 5", desenho: "mana", x: 0.13, y: 0.45, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7},
+			{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário", bloqueada: global.slots >= 8},
+			{texto: "Pacote [ 5", desenho: "mana", x: 0.53, y: 0.18, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pacote", visivel: global.fase_atual >= 3, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE)},
+			{texto: "Caldeirão [ 6", desenho: "mana", x: 0.13, y: 0.46, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO)},
+			{texto: "Decoração [ 10", desenho: "mana", x: 0.5, y: 0.64, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Decoração", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO)},
+			{texto: "Gorjeta [ 15", desenho: "mana", x: 0.83, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
 			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 		scr_melhorias();
@@ -77,8 +83,11 @@ function add_melhoria(alvo){
 		ds_list_clear(info_compra_fase);
 		ds_list_add(info_compra_fase,
 			{texto: "", desenho: "obj_mana", x: 0.8, y: 0.05, color: c_white, variacao: TIPO_FONTE.ACAO},
-			{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário", visivel: global.slots < 8},
-			{texto: "Caldeirão [ 5", desenho: "mana", x: 0.13, y: 0.45, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7},
+			{texto: "Inventário [ 3", desenho: "mana", x: 0.08, y: 0.12, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Inventário", bloqueada: global.slots >= 8},
+			{texto: "Pacote [ 5", desenho: "mana", x: 0.53, y: 0.18, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pacote", visivel: global.fase_atual >= 3, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE)},
+			{texto: "Caldeirão [ 6", desenho: "mana", x: 0.13, y: 0.46, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO)},
+			{texto: "Decoração [ 10", desenho: "mana", x: 0.5, y: 0.64, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Decoração", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO)},
+			{texto: "Gorjeta [ 15", desenho: "mana", x: 0.83, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
 			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 	}
@@ -119,6 +128,130 @@ function acao_melhoria(alvo){
 			ini_write_real("Geral", "mana_compra", global.mana_compra);
 			ini_close();
 			show_debug_message(global.slots)
+			break;
+		case "Caldeirão":
+		
+		    if (!obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO))
+		    {
+		        // Registra melhoria
+		        array_push(global.melhorias_tipos, TIPO_MELHORIAS.CALDEIRAO);
+
+		        // Aplica imediatamente
+		        with (obj_caldeirao)
+		        {
+		            tempo.max *= 0.95;
+		            tempo.correndo = min(tempo.correndo, tempo.max);
+		        }
+
+		        // Salva melhorias
+		        var dados = "";
+
+		        for (var i = 0; i < array_length(global.melhorias_tipos); i++)
+		        {
+		            if (i > 0) dados += "|";
+
+		            dados += string(global.melhorias_tipos[i]);
+		        }
+
+		        ini_open("fases.sav");
+
+		        ini_write_string("Geral", "melhorias", dados);
+				ini_write_real("Geral", "mana_compra", global.mana_compra);
+
+		        ini_close();
+		    }
+			break;
+		case "Pacote":
+			show_debug_message("dentro de pacote")
+		    if (!obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE))
+		    {
+				show_debug_message("adicionando pacote")
+				
+		        // Registra melhoria
+		        array_push(global.melhorias_tipos, TIPO_MELHORIAS.PACOTE);
+
+		        // Aplica imediatamente
+		        with (obj_saco)
+		        {
+		            melhoria_verificada = false
+		        }
+
+		        // Salva melhorias
+		        var dados = "";
+
+		        for (var i = 0; i < array_length(global.melhorias_tipos); i++)
+		        {
+		            if (i > 0) dados += "|";
+
+		            dados += string(global.melhorias_tipos[i]);
+		        }
+
+		        ini_open("fases.sav");
+
+		        ini_write_string("Geral", "melhorias", dados);
+				ini_write_real("Geral", "mana_compra", global.mana_compra);
+
+		        ini_close();
+		    }
+			break;
+		case "Decoração":
+		    if (!obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO))
+		    {
+
+		        // Registra melhoria
+		        array_push(global.melhorias_tipos, TIPO_MELHORIAS.DECORACAO);
+
+		        // Aplica imediatamente
+		        with (obj_itens_decoracao)
+		        {
+		            visivel = true
+		        }
+
+		        // Salva melhorias
+		        var dados = "";
+
+		        for (var i = 0; i < array_length(global.melhorias_tipos); i++)
+		        {
+		            if (i > 0) dados += "|";
+
+		            dados += string(global.melhorias_tipos[i]);
+		        }
+
+		        ini_open("fases.sav");
+
+		        ini_write_string("Geral", "melhorias", dados);
+				ini_write_real("Geral", "mana_compra", global.mana_compra);
+
+		        ini_close();
+		    }
+			break;
+		case "Gorjeta":
+
+		    if (!obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA))
+		    {
+		        // Registra melhoria
+		        array_push(global.melhorias_tipos, TIPO_MELHORIAS.GORJETA);
+
+		        // Aplica imediatamente
+		        global.gorjeta = true
+
+		        // Salva melhorias
+		        var dados = "";
+
+		        for (var i = 0; i < array_length(global.melhorias_tipos); i++)
+		        {
+		            if (i > 0) dados += "|";
+
+		            dados += string(global.melhorias_tipos[i]);
+		        }
+
+		        ini_open("fases.sav");
+
+		        ini_write_string("Geral", "melhorias", dados);
+				ini_write_real("Geral", "mana_compra", global.mana_compra);
+
+		        ini_close();
+		    }
 			break;
 		case "Pronto":
 			global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE

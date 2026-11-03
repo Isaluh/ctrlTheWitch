@@ -259,12 +259,18 @@ if (estado == ESTADO_JOGO.COMPRA)
 		            sprite_w * 0.5 +
 		            espacamento;
 
-		        draw_set_color(c_white);
+		        if(bloqueada)
+					draw_set_color(make_color_rgb(150,150,150));
+				else
+					draw_set_color(color);
+				
 		        draw_text(
 		            fecha_x - 10,
 		            draw_y,
 		            "]"
 		        );
+				
+				draw_set_color(color);
 			}
 			else if (item.desenho == "obj_mana")
 			{	   

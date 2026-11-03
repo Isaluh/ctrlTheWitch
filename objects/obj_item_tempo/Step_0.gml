@@ -1,6 +1,6 @@
 event_inherited();
 
-if (em_tempo)
+if (em_tempo && global.estado_atual_jogo == ESTADO_JOGO.FASE)
 {
     tempo.correndo -= delta_time / 1000000;
 

@@ -2,6 +2,15 @@ if(global.estado_atual_jogo != ESTADO_JOGO.MENU && global.estado_atual_jogo != E
 	depth = -y;
 }
 
+if (tempo_gorjeta > 0)
+{
+    tempo_gorjeta--;
+}
+else
+{
+    sorteio = 0;
+}
+
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	
 	// Marca todos os alvos que estão na fila
@@ -253,6 +262,14 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 					                    if (instance_exists(npc))
 					                    {
 					                        var valor = npc.valor;
+											
+											if (global.gorjeta)
+											{
+												sorteio = choose(3, 5, 10, 15);
+												show_debug_message("SORTEADO: " + string(sorteio))
+												tempo_gorjeta = 30;
+												valor += sorteio;
+											}
 
 					                        // Soma no mana da fase
 					                        global.estado_fase.mana_pego += valor;
@@ -301,14 +318,46 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 								//itens extras
 								switch(alvo_atual.variante){
 									case TIPO_EXTRA_ITEM.SACO:
-										if(obj_saco.possivel_pegar){
-											// comportamento normal (item → inventário)
-											if(ds_list_size(global.inventario) < global.slots){
-												ds_list_add(global.inventario, alvo_atual);
-											}
-											obj_saco.possivel_pegar = false
-										}else{
-											obj_saco.fazer_acao()
+										var _saco = alvo_atual;
+
+										if (_saco.possivel_pegar)
+										{
+										    if (ds_list_size(global.inventario) < global.slots)
+										    {
+										        // Copia os itens do saco
+										        var _conteudo = array_create(
+										            array_length(_saco.itens_no_saco)
+										        );
+
+										        array_copy(
+										            _conteudo,
+										            0,
+										            _saco.itens_no_saco,
+										            0,
+										            array_length(_saco.itens_no_saco)
+										        );
+
+										        // Cria um pacote independente
+										        var _pacote = {
+												    object_index: obj_saco,
+												    sprite: _saco.sprite,
+												    variante: _saco.variante,
+												    tipo_interacao: _saco.tipo_interacao,
+												    valor: _saco.valor,
+												    itens_no_saco: _conteudo
+												};
+
+										        // Adiciona a cópia ao inventário
+										        ds_list_add(global.inventario, _pacote);
+
+										        // Limpa o saco da room para a próxima utilização
+										        _saco.itens_no_saco = [];
+										        _saco.possivel_pegar = false;
+										    }
+										}
+										else
+										{
+										    _saco.fazer_acao();
 										}
 									break
 									case TIPO_EXTRA_ITEM.CALDEIRAO:
@@ -331,25 +380,9 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 							}
 						}
 						
-						//// comportamento normal (item → inventário)
-						//if(ds_list_size(global.inventario) < global.slots){
-						//	ds_list_add(global.inventario, alvo_atual);
-						//}
 					}
 				
-					//scr_devolver_palavra(alvo_atual.palavra.texto);
-					//alvo_atual.palavra.texto = scr_pegar_palavra();
-					
-				
 				}
-			
-				//with(obj_interacao){
-				//	if(tipo_interacao == TIPO_INTERACAO.NPC && parada.pedido.visivel == true){
-				//		show_debug_message(string(sprite))
-				//		show_debug_message("indo pra interacao")
-				//		verificar_pedido_inventario()
-				//	}
-				//}
 
 	            // Remove da lista de alvos
 	            ds_list_delete(alvos_lista, 0);

@@ -24,9 +24,9 @@ if (amuleto_aberto)
 
 
     // =========================
-    // GABARITO
-    // =========================
-	
+	// GABARITO
+	// =========================
+
 	// Fundo verde translúcido
 	draw_set_color(c_green);
 	draw_set_alpha(0.25);
@@ -42,22 +42,53 @@ if (amuleto_aberto)
 	draw_set_alpha(1);
 	draw_set_color(c_white);
 
-    for (var i = 0; i < 3; i++)
-    {
-        var info = global.info_minigame[| i];
+	for (var i = 0; i < 3; i++)
+	{
+	    var info = global.info_minigame[| i];
 
-        scr_gerar_fonte(
-            info.texto,
-            largura * info.x,
-            altura * info.y,
-            info.variacao,
-            c_white,
-            fa_center,
-            "",
-            global.digitado,
-            false
-        );
-    }
+	    scr_gerar_fonte(
+	        info.texto,
+	        largura * info.x,
+	        altura * info.y,
+	        info.variacao,
+	        c_white,
+	        fa_center,
+	        "",
+	        global.digitado,
+	        false
+	    );
+
+	    // =========================
+		// SPR_CERTO
+		// =========================
+
+		var selecionado = false;
+
+		for (var j = 0; j < array_length(selecionados); j++)
+		{
+			// Compara com a palavra original do gabarito
+			if (selecionados[j] == gabarito[| i])
+			{
+			    selecionado = true;
+			    break;
+			}
+		}
+
+		if (selecionado)
+		{
+			draw_sprite_ext(
+			    spr_certo,
+			    0,
+			    largura * info.x,
+			    altura * info.y + 8,
+			    0.14,
+			    0.14,
+			    0,
+			    c_white,
+			    1
+			);
+		}
+	}
 
     // =========================
     // INTENÇÕES E DOMÍNIOS

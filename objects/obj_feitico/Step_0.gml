@@ -71,8 +71,8 @@ function opcoes(alvo)
 
     // SUCESSO: sequência completa e correta
     feitico_aberto = false;
-    global.estado_atual_jogo = ESTADO_JOGO.FASE;
     global.minigame_atual = noone;
+	global.estado_atual_jogo = ESTADO_JOGO.FASE;
 
     obj_player.item_pegar_sucesso();
 }
@@ -87,9 +87,9 @@ if (feitico_aberto)
 
         // Fecha o minigame
         feitico_aberto = false; 
-
-        global.estado_atual_jogo = ESTADO_JOGO.FASE;
+        
         global.minigame_atual = noone;
+		global.estado_atual_jogo = ESTADO_JOGO.FASE;
 
         // Opcional: limpa a seleção
         selecionados = [];

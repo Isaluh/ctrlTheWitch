@@ -1,5 +1,24 @@
 draw_self();
 
+if (sorteio > 0)
+{
+    var progresso = 1 - (tempo_gorjeta / 30);
+
+    draw_set_alpha(1 - progresso);
+    draw_set_color(c_lime);
+    draw_set_halign(fa_center);
+
+    draw_text(
+        x + 15,
+        y - sprite_get_height(sprite_index) - 10 - (progresso * 30),
+        "+" + string(sorteio)
+    );
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+    draw_set_halign(fa_left);
+}
+
 //var y_depth = y;
 
 //draw_set_color(c_yellow);
