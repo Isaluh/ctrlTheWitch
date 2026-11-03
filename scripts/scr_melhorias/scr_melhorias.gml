@@ -21,7 +21,7 @@ function scr_melhorias() {
 	
 	ds_list_add(global.melhorias, {
         nome: "Decoração",
-        descricao: "Aumenta em 10% a paciência de todos os clientes.",
+        descricao: "Aumenta em 15% a paciência de todos os clientes.",
         custo: 10
     });
 	

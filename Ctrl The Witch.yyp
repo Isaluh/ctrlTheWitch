@@ -34,7 +34,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -89,6 +89,7 @@
     {"id":{"name":"obj_parada_caixa","path":"objects/obj_parada_caixa/obj_parada_caixa.yy",},},
     {"id":{"name":"obj_parada","path":"objects/obj_parada/obj_parada.yy",},},
     {"id":{"name":"obj_path_controller","path":"objects/obj_path_controller/obj_path_controller.yy",},},
+    {"id":{"name":"obj_placaGor","path":"objects/obj_placaGor/obj_placaGor.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"obj_pocao","path":"objects/obj_pocao/obj_pocao.yy",},},
     {"id":{"name":"obj_raiz","path":"objects/obj_raiz/obj_raiz.yy",},},
@@ -207,6 +208,7 @@
     {"id":{"name":"spr_pedra_lua","path":"sprites/spr_pedra_lua/spr_pedra_lua.yy",},},
     {"id":{"name":"spr_pena","path":"sprites/spr_pena/spr_pena.yy",},},
     {"id":{"name":"spr_penas","path":"sprites/spr_penas/spr_penas.yy",},},
+    {"id":{"name":"spr_placaGor","path":"sprites/spr_placaGor/spr_placaGor.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
     {"id":{"name":"spr_pocao","path":"sprites/spr_pocao/spr_pocao.yy",},},
     {"id":{"name":"spr_quadro","path":"sprites/spr_quadro/spr_quadro.yy",},},

@@ -8,7 +8,7 @@ if(global.compra){
 		{texto: "Pacote [ 5", desenho: "mana", x: 0.53, y: 0.18, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pacote", visivel: global.fase_atual >= 3, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE)},
 		{texto: "Caldeirão [ 6", desenho: "mana", x: 0.13, y: 0.46, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO)},
 		{texto: "Decoração [ 10", desenho: "mana", x: 0.5, y: 0.64, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Decoração", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO)},
-		{texto: "Gorjeta [ 15", desenho: "mana", x: 0.83, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
+		{texto: "Gorjeta [ 15", desenho: "mana", x: 0.82, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
 		{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 	)
 	scr_melhorias();
@@ -43,7 +43,7 @@ function fase_ir_para(alvo){
 			{texto: "Pacote [ 5", desenho: "mana", x: 0.53, y: 0.18, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pacote", visivel: global.fase_atual >= 3, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE)},
 			{texto: "Caldeirão [ 6", desenho: "mana", x: 0.13, y: 0.46, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO)},
 			{texto: "Decoração [ 10", desenho: "mana", x: 0.5, y: 0.64, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Decoração", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO)},
-			{texto: "Gorjeta [ 15", desenho: "mana", x: 0.83, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
+			{texto: "Gorjeta [ 15", desenho: "mana", x: 0.82, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
 			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 		scr_melhorias();
@@ -87,7 +87,7 @@ function add_melhoria(alvo){
 			{texto: "Pacote [ 5", desenho: "mana", x: 0.53, y: 0.18, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pacote", visivel: global.fase_atual >= 3, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE)},
 			{texto: "Caldeirão [ 6", desenho: "mana", x: 0.13, y: 0.46, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Caldeirão", visivel: global.fase_atual >= 7, bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.CALDEIRAO)},
 			{texto: "Decoração [ 10", desenho: "mana", x: 0.5, y: 0.64, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Decoração", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.DECORACAO)},
-			{texto: "Gorjeta [ 15", desenho: "mana", x: 0.83, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
+			{texto: "Gorjeta [ 15", desenho: "mana", x: 0.82, y: 0.72, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Gorjeta", bloqueada: obj_interacao.verificar_melhoria(TIPO_MELHORIAS.GORJETA)},
 			{texto: "Pronto", x: 0.9, y: 0.04, color: c_white, variacao: TIPO_FONTE.ACAO, acao: "Pronto"},
 		)
 	}
@@ -233,7 +233,9 @@ function acao_melhoria(alvo){
 		        array_push(global.melhorias_tipos, TIPO_MELHORIAS.GORJETA);
 
 		        // Aplica imediatamente
-		        global.gorjeta = true
+				with(obj_placaGor){
+					visivel = true
+				}
 
 		        // Salva melhorias
 		        var dados = "";
