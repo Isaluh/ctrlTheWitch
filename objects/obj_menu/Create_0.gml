@@ -362,30 +362,44 @@ menu_guia_conteudo = {
 
     // -------------------------------------------------
 
-    Aranha: {
-        desenho: [{
-			sprite: spr_aranha,
-			scale: 0.12
-		}],
-        conteudo: [
-            spr_mana,
-            "Pagamento: 105%",
-            spr_paciencia,
-            "Paciência: 80%",
-            "Atendimento: Padrão"
-        ]
-    },
+	Aranha: {
+	    desenho: [{
+	        sprite: spr_aranha,
+	        scale: 0.12
+	    }],
+
+	    indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "105%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "80%"
+	        }
+	    ],
+
+	    conteudo: [
+	        "Atendimento: Padrão"
+	    ]
+	},
 
     "Demônio": {
         desenho: [{
 			sprite: spr_demonio,
 			scale: 0.25
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "70%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "80%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 70%",
-            spr_paciencia,
-            "Paciência: 80%",
             "Atendimento: Só caracteres e símbolos. Ex: \"!@#$%\""
         ]
     },
@@ -395,11 +409,17 @@ menu_guia_conteudo = {
 			sprite: spr_elfo,
 			scale: 0.19
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "100%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "100%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 100%",
-            spr_paciencia,
-            "Paciência: 100%",
             "Atendimento: Padrão"
         ]
     },
@@ -409,11 +429,17 @@ menu_guia_conteudo = {
 			sprite: spr_fada,
 			scale: 0.23
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "90%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "90%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 90%",
-            spr_paciencia,
-            "Paciência: 90%",
             "Atendimento: Tudo em maiúsculo"
         ]
     },
@@ -423,11 +449,17 @@ menu_guia_conteudo = {
 			sprite: spr_fantasma,
 			scale: 0.1
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "100%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "120%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 100%",
-            spr_paciencia,
-            "Paciência: 120%",
             "Atendimento: Palavras terminam com \"BOO\""
         ]
     },
@@ -437,11 +469,17 @@ menu_guia_conteudo = {
 			sprite: spr_frankenstein,
 			scale: 0.25
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "80%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "100%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 80%",
-            spr_paciencia,
-            "Paciência: 100%",
             "Atendimento: Padrão"
         ]
     },
@@ -451,25 +489,57 @@ menu_guia_conteudo = {
 			sprite: spr_gato,
 			scale: 0.1
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "100%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "60%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 100%",
-            spr_paciencia,
-            "Paciência: 50%",
             "Atendimento: Padrão"
+        ]
+    },
+	
+	Lobisomem: {
+        desenho: [{
+			sprite: spr_lobisomem,
+			scale: 0.19
+		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "100%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "100%"
+	        }
+	    ],
+        conteudo: [
+            "Atendimento: \"AUU\" no meio da palavra"
         ]
     },
 
     Vampiro: {
         desenho: [{
 			sprite: spr_vampiro,
-			scale: 0.25
+			scale: 0.21
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "90%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "90%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 90%",
-            spr_paciencia,
-            "Paciência: 90%",
             "Atendimento: Palavras começam em maiúsculo"
         ]
     },
@@ -479,11 +549,17 @@ menu_guia_conteudo = {
 			sprite: spr_zombie,
 			scale: 0.25
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "105%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "120%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 105%",
-            spr_paciencia,
-            "Paciência: 120%",
             "Atendimento: Grunhidos. Ex: \"grrr\""
         ]
     },
@@ -493,11 +569,17 @@ menu_guia_conteudo = {
 			sprite: spr_entregador,
 			scale: 0.18
 		}],
+		indicadores: [
+	        {
+	            sprite: spr_mana,
+	            texto: "100%"
+	        },
+	        {
+	            sprite: spr_paciencia,
+	            texto: "100%"
+	        }
+	    ],
         conteudo: [
-            spr_mana,
-            "Pagamento: 100%",
-            spr_paciencia,
-            "Paciência: 100%",
             "Atendimento: Tem mecânica diferente de outros clientes. Ele só aceita itens empacotados, ou seja, ele só aceita o item: pacote."
         ]
     },

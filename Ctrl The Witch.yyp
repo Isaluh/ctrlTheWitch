@@ -200,6 +200,7 @@
     {"id":{"name":"spr_menu","path":"sprites/spr_menu/spr_menu.yy",},},
     {"id":{"name":"spr_mesa","path":"sprites/spr_mesa/spr_mesa.yy",},},
     {"id":{"name":"spr_morcego","path":"sprites/spr_morcego/spr_morcego.yy",},},
+    {"id":{"name":"spr_obrigadoJogar","path":"sprites/spr_obrigadoJogar/spr_obrigadoJogar.yy",},},
     {"id":{"name":"spr_olhos","path":"sprites/spr_olhos/spr_olhos.yy",},},
     {"id":{"name":"spr_ovo","path":"sprites/spr_ovo/spr_ovo.yy",},},
     {"id":{"name":"spr_paciencia","path":"sprites/spr_paciencia/spr_paciencia.yy",},},

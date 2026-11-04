@@ -1,6 +1,10 @@
 mana_visual = 0;
 janela_melhoria = noone
 
+fim = false;
+tempo_fim = 0;
+duracao_fim = room_speed * 4; // 4 segundos
+
 fase = scr_descricao_inicio_fase(global.fase_atual)
 info_inicio_fase = ds_list_create()
 ds_list_add(info_inicio_fase,

@@ -469,3 +469,38 @@ if (estado == ESTADO_JOGO.COMPRA)
 		draw_set_halign(fa_left);
 	}
 }
+
+if (fim) {
+    var spr = spr_obrigadoJogar;
+
+    var largura_tela = display_get_gui_width();
+    var altura_tela = display_get_gui_height();
+
+    var largura_spr = sprite_get_width(spr);
+    var altura_spr = sprite_get_height(spr);
+
+    // Escala cover
+    var escala = max(
+        largura_tela / largura_spr,
+        altura_tela / altura_spr
+    );
+
+    var largura_final = largura_spr * escala;
+    var altura_final = altura_spr * escala;
+
+    // Centralizar
+    var x_ = (largura_tela - largura_final) / 2;
+    var y_ = (altura_tela - altura_final) / 2;
+
+    draw_sprite_ext(
+        spr,
+        0,
+        x_,
+        y_,
+        escala,
+        escala,
+        0,
+        c_white,
+        1
+    );
+}

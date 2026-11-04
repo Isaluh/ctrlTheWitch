@@ -113,36 +113,39 @@ for (var i = 0; i < ds_list_size(lista); i++)
 	draw_set_colour(c_white)
 }
 
+
 if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA
     && ds_list_size(info_menu_guia_conteudo) > 0)
 {
-    // =========================================================
-    // CONFIGURAÇÕES GERAIS
-    // =========================================================
+    // =====================================================
+    // CONFIGURAÇÕES
+    // =====================================================
 
-    var x_conteudo = 0.54;
-    var x_max = 0.80;
+    var x_conteudo = 0.53 * w;
+    var x_max = 0.8 * w;
 
-    var centro_x = ((x_conteudo + x_max) * 0.5) * w;
+    var largura_max = x_max - x_conteudo;
+    var centro_x = 0.71 * w;
 
-    var y_conteudo = 0.21;
+    // Cursor vertical em PIXELS
+    var y_ = 0.21 * h;
 
-    var largura_max = (x_max - x_conteudo) * w;
+    // Espaçamentos
+    var espacamento_desenho = 0.035 * h;
+    var espacamento_indicadores = 0.035 * h;
+    var espacamento_linha = 0.03 * h;
+    var espacamento_paragrafo = 0.02 * h;
 
-    var escala_padrao = 0.1;
-
-    var espacamento_sprite = 0.015 * w;
-    var espacamento_desenho = 0.025;
-
-    var espacamento_linha = 0.03;
-    var espacamento_paragrafo = 0.02;
+    var escala_indicador = 0.1;
 
 
-    // =========================================================
+    // =====================================================
     // 1. TÍTULO
-    // =========================================================
+    // =====================================================
 
-    for (var i = 0; i < ds_list_size(info_menu_guia_conteudo); i++)
+    for (var i = 0;
+         i < ds_list_size(info_menu_guia_conteudo);
+         i++)
     {
         var item = info_menu_guia_conteudo[| i];
 
@@ -160,484 +163,345 @@ if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA
     }
 
 
-    // =========================================================
-    // 2. DESENHO PRINCIPAL
-    // =========================================================
-    //
-    // TÍTULO
-    //    ↓
-    // SPRITE
-    //    ↓
-    // TEXTO
-    //
-    // =========================================================
+    // =====================================================
+    // 2. LOCALIZA OS DADOS
+    // =====================================================
 
-    for (var i = 0; i < ds_list_size(info_menu_guia_conteudo); i++)
+    var dados_desenho = undefined;
+    var dados_indicadores = undefined;
+    var dados_conteudo = [];
+
+    for (var i = 0;
+         i < ds_list_size(info_menu_guia_conteudo);
+         i++)
     {
         var item = info_menu_guia_conteudo[| i];
 
         if (!variable_struct_exists(item, "campo"))
             continue;
 
-        if (item.campo != "desenho")
-            continue;
-
-
-        var desenhos = item.valor;
-
-
-        for (var d = 0; d < array_length(desenhos); d++)
+        switch (item.campo)
         {
-            var desenho = desenhos[d];
+            case "desenho":
+                dados_desenho = item.valor;
+            break;
 
-            var escala = escala_padrao;
+            case "indicadores":
+                dados_indicadores = item.valor;
+            break;
 
-            if (variable_struct_exists(desenho, "scale"))
+            case "conteudo":
+                dados_conteudo = item.valor;
+            break;
+        }
+    }
+    
+    
+    
+    // =====================================================
+    // 3. DESENHO PRINCIPAL
+    // =====================================================
+
+    if (is_array(dados_desenho))
+    {
+        var sprites = [];
+        var escalas = [];
+
+        // Organiza as sprites
+        for (var i = 0; i < array_length(dados_desenho); i++)
+        {
+            var desenho = dados_desenho[i];
+
+            var sprite = desenho.sprite;
+            var escala = desenho.scale;
+
+            if (is_array(sprite))
             {
-                escala = desenho.scale;
-            }
-
-
-            var sprites = desenho.sprite;
-
-            // Sprite único
-            if (!is_array(sprites))
-            {
-                sprites = [sprites];
-            }
-
-
-            // =====================================================
-            // CALCULA TAMANHO TOTAL
-            // =====================================================
-
-            var largura_total = 0;
-            var altura_maxima = 0;
-
-
-            for (var s = 0; s < array_length(sprites); s++)
-            {
-                var sprite = sprites[s];
-
-                var largura =
-                    sprite_get_width(sprite) * escala;
-
-                var altura =
-                    sprite_get_height(sprite) * escala;
-
-
-                largura_total += largura;
-
-                if (altura > altura_maxima)
+                for (var s = 0; s < array_length(sprite); s++)
                 {
-                    altura_maxima = altura;
-                }
-
-
-                if (s < array_length(sprites) - 1)
-                {
-                    largura_total += espacamento_sprite;
+                    array_push(sprites, sprite[s]);
+                    array_push(escalas, escala);
                 }
             }
+            else
+            {
+                array_push(sprites, sprite);
+                array_push(escalas, escala);
+            }
+        }
 
+        // ---------------------------------------------
+        // Calcula as dimensões considerando o SCALE
+        // ---------------------------------------------
 
-            // =====================================================
-            // POSIÇÃO INICIAL
-            // =====================================================
+        var largura_total = 0;
+        var maior_altura = 0;
 
-            var x_atual =
-                centro_x - (largura_total * 0.5);
+        for (var i = 0; i < array_length(sprites); i++)
+        {
+            var sprite = sprites[i];
+            var escala = escalas[i];
+
+            var largura =
+                (sprite_get_bbox_right(sprite)
+                - sprite_get_bbox_left(sprite)) * escala;
+
+            var altura =
+                (sprite_get_bbox_bottom(sprite)
+                - sprite_get_bbox_top(sprite)) * escala;
+
+            largura_total += largura;
+
+            maior_altura = max(maior_altura, altura);
+        }
+
+        // Espaçamento horizontal
+        var espacamento = 0.02 * w;
+
+        largura_total +=
+            espacamento * max(0, array_length(sprites) - 1);
+
+        // Centraliza o conjunto
+        var x_atual = centro_x - largura_total * 0.5;
+
+        // Ponto inicial do topo das sprites
+        var y_inicio = y_;
+		if(is_array(dados_indicadores)) y_inicio = y_ + 0.08 * h;
+
+        // Identifica onde os pés terminam
+        var y_pes = y_inicio;
+
+        // ---------------------------------------------
+        // Desenha as sprites
+        // ---------------------------------------------
+
+        for (var i = 0; i < array_length(sprites); i++)
+        {
+            var sprite = sprites[i];
+            var escala = escalas[i];
+
+            var bbox_left_ = sprite_get_bbox_left(sprite);
+            var bbox_top_ = sprite_get_bbox_top(sprite);
+            var bbox_right_ = sprite_get_bbox_right(sprite);
+            var bbox_bottom_ = sprite_get_bbox_bottom(sprite);
+
+            var largura =
+                (bbox_right_ - bbox_left_) * escala;
+
+            var altura =
+                (bbox_bottom_ - bbox_top_) * escala;
+
+            // Considera a origem REAL da sprite
+            var origem_x = sprite_get_xoffset(sprite);
+            var origem_y = sprite_get_yoffset(sprite);
+
+            // Alinha o topo da sprite ao ponto inicial
+            var x_sprite =
+                x_atual - (bbox_left_ - origem_x) * escala;
 
             var y_sprite =
-                y_conteudo * h;
+                y_inicio - (bbox_top_ - origem_y) * escala;
 
+            draw_sprite_ext(
+                sprite,
+                0,
+                x_sprite,
+                y_sprite,
+                escala,
+                escala,
+                0,
+                c_white,
+                1
+            );
 
-            // =====================================================
-            // DESENHA SPRITES
-            // =====================================================
+            // Atualiza a posição dos pés
+            y_pes = max(y_pes, y_inicio + altura);
 
-            for (var s = 0; s < array_length(sprites); s++)
-            {
-                var sprite = sprites[s];
-
-                var largura =
-                    sprite_get_width(sprite) * escala;
-
-                var altura =
-                    sprite_get_height(sprite) * escala;
-
-
-                var x_sprite =
-                    x_atual + largura * 0.5;
-
-                var y_sprite_real =
-                    y_sprite + altura_maxima * 0.5;
-
-
-                draw_sprite_ext(
-                    sprite,
-                    0,
-                    x_sprite,
-                    y_sprite_real,
-                    escala,
-                    escala,
-                    0,
-                    c_white,
-                    1
-                );
-
-
-                x_atual += largura;
-
-
-                if (s < array_length(sprites) - 1)
-                {
-                    x_atual += espacamento_sprite;
-                }
-            }
-
-
-            // =====================================================
-            // DESCE PARA O TEXTO
-            // =====================================================
-
-            y_conteudo += altura_maxima / h;
-
-            y_conteudo += espacamento_desenho;
+            x_atual += largura + espacamento;
         }
+
+        // ---------------------------------------------
+        // Próximo elemento começa depois dos pés
+        // ---------------------------------------------
+
+        y_ = y_pes + espacamento_desenho;
     }
 
 
-    // =========================================================
-    // 3. CONTEÚDO
-    // =========================================================
+    // =====================================================
+    // 4. INDICADORES (MANA E PACIÊNCIA)
+    // =====================================================
 
-    for (var i = 0; i < ds_list_size(info_menu_guia_conteudo); i++)
+    if (is_array(dados_indicadores))
     {
-        var item = info_menu_guia_conteudo[| i];
+        var quantidade = array_length(dados_indicadores);
 
+        var espacamento_icones = 0.04 * w;
 
-        if (!variable_struct_exists(item, "campo"))
-            continue;
+        var escalas_indicadores = [];
+        var larguras_indicadores = [];
+        var alturas_indicadores = [];
 
+        var largura_total = 0;
+        var maior_altura = 0;
 
-        if (item.campo == "desenho")
-            continue;
+        // ---------------------------------------------
+        // Calcula as dimensões reais dos indicadores
+        // ---------------------------------------------
 
-
-        var valor = item.valor;
-
-
-        if (!is_array(valor))
-            continue;
-
-
-        // =====================================================
-        // VERIFICA SE EXISTEM SPRITES NO CONTEÚDO
-        // =====================================================
-
-        var tem_sprite_conteudo = false;
-
-        for (var j = 0; j < array_length(valor); j++)
+        for (var i = 0; i < quantidade; i++)
         {
-            if (is_real(valor[j]))
-            {
-                tem_sprite_conteudo = true;
-                break;
-            }
+            var sprite = dados_indicadores[i].sprite;
+
+            var escala = (sprite == spr_paciencia)
+                ? 0.7
+                : escala_indicador;
+
+            var largura =
+                sprite_get_width(sprite) * escala;
+
+            var altura =
+                sprite_get_height(sprite) * escala;
+
+            array_push(escalas_indicadores, escala);
+            array_push(larguras_indicadores, largura);
+            array_push(alturas_indicadores, altura);
+
+            largura_total += largura;
+
+            maior_altura = max(maior_altura, altura);
         }
 
+        // Espaçamento entre os indicadores
+        largura_total +=
+            espacamento_icones * max(0, quantidade - 1);
 
-        // =====================================================
-        // CONTEÚDO COM SPRITES
-        // =====================================================
+        // ---------------------------------------------
+        // Centraliza o conjunto na página
+        // ---------------------------------------------
 
-        if (tem_sprite_conteudo)
+        var x_atual = centro_x - largura_total * 0.5;
+
+        // ---------------------------------------------
+        // Desenha os indicadores
+        // ---------------------------------------------
+
+        for (var i = 0; i < quantidade; i++)
         {
-            // -------------------------------------------------
-            // Primeiro identificamos os pares:
-            //
-            // sprite
-            // texto
-            //
-            // -------------------------------------------------
+            var indicador = dados_indicadores[i];
 
-            var sprite_atual = -1;
+            var sprite = indicador.sprite;
+            var escala = escalas_indicadores[i];
 
-            var linhas_gerais = [];
+            var largura = larguras_indicadores[i];
+            var altura = alturas_indicadores[i];
+
+            var x_centro = x_atual + largura * 0.5;
+
+            // Considera a origem da sprite
+            var origem_x = sprite_get_xoffset(sprite);
+            var origem_y = sprite_get_yoffset(sprite);
+
+            draw_sprite_ext(
+                sprite,
+                0,
+                x_centro + (largura * 0.5 - origem_x * escala),
+                y_ + (maior_altura * 0.5 - altura * 0.5)
+                    + (altura * 0.5 - origem_y * escala),
+                escala,
+                escala,
+                0,
+                c_white,
+                1
+            );
+
+            // Porcentagem
+            scr_gerar_fonte(
+                indicador.texto,
+                x_centro,
+                y_ + maior_altura + 0.005 * h,
+                TIPO_FONTE.INFORMACAO,
+                c_black,
+                fa_center
+            );
+
+            x_atual += largura + espacamento_icones;
+        }
+
+        // Reserva espaço para os indicadores
+        y_ += maior_altura;
+        y_ += 0.03 * h;
+        y_ += espacamento_indicadores;
+    }
 
 
-            for (var j = 0; j < array_length(valor); j++)
+    // =====================================================
+    // 5. CONTEÚDO EM TEXTO
+    // =====================================================
+
+    if (is_array(dados_conteudo))
+    {
+        for (var i = 0;
+             i < array_length(dados_conteudo);
+             i++)
+        {
+            var texto = string(dados_conteudo[i]);
+
+            draw_set_font(global.fonte);
+
+            var palavras = string_split(texto, " ");
+
+            var linha = "";
+
+            for (var k = 0;
+                 k < array_length(palavras);
+                 k++)
             {
-                var elemento = valor[j];
+                var palavra = palavras[k];
 
+                var teste = (linha == "")
+                    ? palavra
+                    : linha + " " + palavra;
 
-                // =================================================
-                // É SPRITE
-                // =================================================
-
-                if (is_real(elemento))
+                if (string_width(teste) <= largura_max)
                 {
-                    sprite_atual = elemento;
+                    linha = teste;
                 }
-
-
-                // =================================================
-                // É TEXTO
-                // =================================================
-
                 else
                 {
-                    // ---------------------------------------------
-                    // Se existe um sprite antes desse texto,
-                    // ele forma um bloco sprite + texto
-                    // ---------------------------------------------
-
-                    if (sprite_atual != -1)
-                    {
-                        // Guardamos o par
-                        array_push(
-                            linhas_gerais,
-                            {
-                                sprite: sprite_atual,
-                                texto: elemento
-                            }
-                        );
-
-                        sprite_atual = -1;
-                    }
-                    else
-                    {
-                        // -----------------------------------------
-                        // Texto sem sprite:
-                        // é conteúdo geral
-                        // -----------------------------------------
-
-                        array_push(
-                            linhas_gerais,
-                            {
-                                sprite: -1,
-                                texto: elemento
-                            }
-                        );
-                    }
-                }
-            }
-
-
-            // =====================================================
-            // SE EXISTIREM DOIS BLOCOS SPRITE + TEXTO,
-            // COLOCA LADO A LADO
-            // =====================================================
-
-            var blocos = [];
-
-            for (var j = 0; j < array_length(linhas_gerais); j++)
-            {
-                var bloco = linhas_gerais[j];
-
-                if (bloco.sprite != -1)
-                {
-                    array_push(blocos, bloco);
-                }
-            }
-
-
-            // =====================================================
-            // DESENHA OS BLOCOS
-            // =====================================================
-
-            if (array_length(blocos) > 0)
-            {
-                var quantidade = array_length(blocos);
-
-                var largura_coluna =
-                    largura_max / quantidade;
-
-
-                for (var b = 0; b < quantidade; b++)
-                {
-                    var bloco = blocos[b];
-
-                    var x_coluna =
-                        x_conteudo * w
-                        + largura_coluna * b
-                        + largura_coluna * 0.5;
-
-
-                    // ---------------------------------------------
-                    // Sprite
-                    // ---------------------------------------------
-
-                    var escala = 0.1;
-
-                    var largura_sprite =
-                        sprite_get_width(bloco.sprite)
-                        * escala;
-
-                    var altura_sprite =
-                        sprite_get_height(bloco.sprite)
-                        * escala;
-
-
-                    draw_sprite_ext(
-                        bloco.sprite,
-                        0,
-                        x_coluna,
-                        y_conteudo * h
-                            + altura_sprite * 0.5,
-                        escala,
-                        escala,
-                        0,
-                        c_white,
-                        1
-                    );
-
-
-                    // ---------------------------------------------
-                    // Texto do sprite
-                    // ---------------------------------------------
-
-                    var texto_x =
-                        x_coluna
-                        - string_width(bloco.texto) * 0.5;
-
-
-                    scr_gerar_fonte(
-                        bloco.texto,
-                        texto_x,
-                        y_conteudo * h
-                            + altura_sprite
-                            + 0.01 * h,
-                        TIPO_FONTE.INFORMACAO,
-                        c_black,
-                        fa_center
-                    );
-                }
-
-
-                // ---------------------------------------------
-                // Desce depois da linha
-                // ---------------------------------------------
-
-                var maior_altura = 0;
-
-                for (var b = 0; b < array_length(blocos); b++)
-                {
-                    var altura =
-                        sprite_get_height(blocos[b].sprite)
-                        * 0.1;
-
-                    if (altura > maior_altura)
-                    {
-                        maior_altura = altura;
-                    }
-                }
-
-
-                y_conteudo +=
-                    maior_altura / h;
-
-                y_conteudo += 0.03;
-
-
-                // ---------------------------------------------
-                // Agora desenha os textos gerais
-                // ---------------------------------------------
-
-                for (var j = 0; j < array_length(linhas_gerais); j++)
-                {
-                    var bloco = linhas_gerais[j];
-
-                    if (bloco.sprite == -1)
+                    if (linha != "")
                     {
                         scr_gerar_fonte(
-                            bloco.texto,
-                            centro_x,
-                            y_conteudo * h,
+                            linha,
+                            x_conteudo,
+                            y_,
                             TIPO_FONTE.INFORMACAO,
                             c_black,
-                            fa_center
+                            fa_left
                         );
 
-                        y_conteudo += 0.03;
+                        y_ += espacamento_linha;
                     }
+
+                    linha = palavra;
                 }
             }
-        }
 
-
-        // =====================================================
-        // CONTEÚDO NORMAL
-        // =====================================================
-
-        else
-        {
-            for (var j = 0; j < array_length(valor); j++)
+            if (linha != "")
             {
-                var texto = string(valor[j]);
+                scr_gerar_fonte(
+                    linha,
+                    x_conteudo,
+                    y_,
+                    TIPO_FONTE.INFORMACAO,
+                    c_black,
+                    fa_left
+                );
 
-                draw_set_font(global.fonte);
-
-
-                var palavras =
-                    string_split(texto, " ");
-
-                var linha = "";
-
-
-                for (var k = 0; k < array_length(palavras); k++)
-                {
-                    var palavra = palavras[k];
-
-                    var teste =
-                        (linha == "")
-                        ? palavra
-                        : linha + " " + palavra;
-
-
-                    if (string_width(teste) <= largura_max)
-                    {
-                        linha = teste;
-                    }
-                    else
-                    {
-                        if (linha != "")
-                        {
-                            scr_gerar_fonte(
-                                linha,
-                                x_conteudo * w,
-                                y_conteudo * h,
-                                TIPO_FONTE.INFORMACAO,
-                                c_black,
-                                fa_left
-                            );
-
-                            y_conteudo += espacamento_linha;
-                        }
-
-                        linha = palavra;
-                    }
-                }
-
-
-                if (linha != "")
-                {
-                    scr_gerar_fonte(
-                        linha,
-                        x_conteudo * w,
-                        y_conteudo * h,
-                        TIPO_FONTE.INFORMACAO,
-                        c_black,
-                        fa_left
-                    );
-
-                    y_conteudo += espacamento_linha;
-                }
-
-
-                y_conteudo += espacamento_paragrafo;
+                y_ += espacamento_linha;
             }
+
+            y_ += espacamento_paragrafo;
         }
     }
 
@@ -645,6 +509,7 @@ if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA
     draw_set_colour(c_white);
     draw_set_alpha(1);
 }
+
 
 // =====================================================
 // ENTER - CRÉDITOS
