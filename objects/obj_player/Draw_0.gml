@@ -1,23 +1,31 @@
 draw_self();
 
-if (sorteio > 0)
+if (sorteio > 0 && tempo_gorjeta > 0)
 {
     var progresso = 1 - (tempo_gorjeta / 30);
 
-    draw_set_alpha(1 - progresso);
+    // Movimento para cima
+    var _altura = 100 + (progresso * 40);
+
+    // Começa visível e desaparece no final
+    var _alpha = 1 - power(progresso, 2);
+
+    draw_set_alpha(_alpha);
     draw_set_color(c_lime);
     draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
 
     draw_text(
-        x + 15,
-        y - sprite_get_height(sprite_index) - 10 - (progresso * 30),
+        x + 55,
+        y - _altura,
         "+" + string(sorteio)
     );
-
-    draw_set_alpha(1);
-    draw_set_color(c_white);
-    draw_set_halign(fa_left);
 }
+
+draw_set_alpha(1);
+draw_set_color(c_white);
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);
 
 //var y_depth = y;
 

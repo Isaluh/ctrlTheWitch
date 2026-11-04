@@ -34,7 +34,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -138,6 +138,7 @@
     {"id":{"name":"snd_entrada_morcego","path":"sounds/snd_entrada_morcego/snd_entrada_morcego.yy",},},
     {"id":{"name":"snd_fim_fase_certo","path":"sounds/snd_fim_fase_certo/snd_fim_fase_certo.yy",},},
     {"id":{"name":"snd_fim_fase_erro","path":"sounds/snd_fim_fase_erro/snd_fim_fase_erro.yy",},},
+    {"id":{"name":"snd_gorjeta","path":"sounds/snd_gorjeta/snd_gorjeta.yy",},},
     {"id":{"name":"snd_item_completo","path":"sounds/snd_item_completo/snd_item_completo.yy",},},
     {"id":{"name":"snd_morte_morcego","path":"sounds/snd_morte_morcego/snd_morte_morcego.yy",},},
     {"id":{"name":"spr_almofada","path":"sprites/spr_almofada/spr_almofada.yy",},},

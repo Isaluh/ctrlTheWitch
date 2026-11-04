@@ -2,13 +2,18 @@ if(global.estado_atual_jogo != ESTADO_JOGO.MENU && global.estado_atual_jogo != E
 	depth = -y;
 }
 
-if (tempo_gorjeta > 0)
+if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
 {
-    tempo_gorjeta--;
-}
-else
-{
-    sorteio = 0;
+    if (tempo_gorjeta > 0)
+    {
+        tempo_gorjeta--;
+
+        show_debug_message("TEMPO GORJETA: " + string(tempo_gorjeta));
+    }
+    else
+    {
+        sorteio = 0;
+    }
 }
 
 if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
@@ -265,10 +270,14 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 											
 											if (global.gorjeta)
 											{
-												sorteio = choose(3, 5, 10, 15);
-												show_debug_message("SORTEADO: " + string(sorteio))
-												tempo_gorjeta = 30;
-												valor += sorteio;
+												other.sorteio = choose(3, 5, 10, 15);
+												show_debug_message("SORTEADO: " + string(other.sorteio))
+												other.tempo_gorjeta = 30;
+												show_debug_message("TEMPO GORJETA: " + string(other.tempo_gorjeta))
+												show_debug_message("VALOR ANTES: " + string(valor))
+												valor += other.sorteio; 
+												show_debug_message("VALOR DEPOIS: " + string(valor))
+												scr_tocar_sfx(snd_gorjeta)
 											}
 
 					                        // Soma no mana da fase
