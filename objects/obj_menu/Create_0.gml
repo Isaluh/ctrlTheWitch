@@ -368,11 +368,11 @@ menu_guia_conteudo = {
 	compras: {
         conteudo: [
             "Ao longo do jogo, existem dois tipos de estágios: as fases de gameplay (1 a 10 e uma fase bônus) e o estágio de compras, disponibilizado após a conclusão de cada fase, ou ao selecionar continuar no menu. Nele, o jogador utiliza suas manas para adquirir melhorias:",
-			"Inventário: permite ampliar os espaços disponíveis de dois para até oito, com custo de 3 manas por espaço.",
+			"Inventário: permite ampliar os espaços disponíveis de dois para até oito, com custo de 2 manas por espaço.",
 			"Paciência: aumenta em 15% a paciência dos clientes, sendo representada por decorações nas mesas. Custo único de 10 manas.",
-			"Gorjeta: aumenta aleatoriamente o valor pago pelos clientes, sendo representada por uma placa próxima ao balcão de pagamento. Custo único de 15 manas.",
-			"Pacote: disponibiliza um segundo pacote, permitindo preparar dois simultaneamente. Custo único de 5 manas.",
-			"Poção: reduz em X% o tempo de preparo das poções. Custo único de 6 manas."
+			"Gorjeta: aumenta aleatoriamente o valor pago pelos clientes, sendo representada por uma placa próxima ao balcão de pagamento. Custo único de 6 manas.",
+			"Pacote: disponibiliza um segundo pacote, permitindo preparar dois simultaneamente. Custo único de 4 manas.",
+			"Poção: reduz em 10% o tempo de preparo das poções. Custo único de 6 manas."
         ]
     },
 
@@ -648,7 +648,7 @@ menu_guia_conteudo = {
 			scale: 0.2
 		}],
         conteudo: [
-            "Item com mecânica de minigame. O preparo começa com a seleção da poção em si. Após um tempo de preparo, o jogador deve realizar um minigame no qual precisa selecionar quatro ingredientes na ordem correta, conforme o gabarito apresentado. A seleção é feita pelas setas esquerda e direita, e a confirmação pelo Enter ou seta para baixo. Ao final, a poção pronta deve ser retirada do caldeirão. Possível aquisição de melhoria de preparo X% mais rápido."
+            "Item com mecânica de minigame. O preparo começa com a seleção da poção em si. Após um tempo de preparo, o jogador deve realizar um minigame no qual precisa selecionar quatro ingredientes na ordem correta, conforme o gabarito apresentado. A seleção é feita pelas setas esquerda e direita, e a confirmação pelo Enter ou seta para baixo. Ao final, a poção pronta deve ser retirada do caldeirão. Possível aquisição de melhoria de preparo 10% mais rápido."
         ]
     },
 

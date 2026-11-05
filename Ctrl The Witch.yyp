@@ -34,7 +34,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Ctrl The Witch",
   "resources":[
@@ -120,6 +120,7 @@
     {"id":{"name":"scr_iniciar_fase","path":"scripts/scr_iniciar_fase/scr_iniciar_fase.yy",},},
     {"id":{"name":"scr_init_npc","path":"scripts/scr_init_npc/scr_init_npc.yy",},},
     {"id":{"name":"scr_itens","path":"scripts/scr_itens/scr_itens.yy",},},
+    {"id":{"name":"scr_limpar_fase","path":"scripts/scr_limpar_fase/scr_limpar_fase.yy",},},
     {"id":{"name":"scr_load_game","path":"scripts/scr_load_game/scr_load_game.yy",},},
     {"id":{"name":"scr_load_geral","path":"scripts/scr_load_geral/scr_load_geral.yy",},},
     {"id":{"name":"scr_melhorias","path":"scripts/scr_melhorias/scr_melhorias.yy",},},

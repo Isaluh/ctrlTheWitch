@@ -27,7 +27,22 @@ function fase_ir_para(alvo){
         global.estado_atual_jogo = ESTADO_JOGO.FASE
 		scr_iniciar_fase(global.fase_atual)
     } else if (alvo == "novamente") {
+		scr_limpar_fase()
         global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
+		scr_iniciar_fase(global.fase_atual)
+			
+			global.estado_fase = scr_load_game(global.fase_atual);
+			fase = scr_descricao_inicio_fase(global.fase_atual)
+			ds_list_clear(info_inicio_fase)
+			ds_list_add(info_inicio_fase,
+				{texto: fase.titulo, x: 0.5, y: 0.35, color: c_black, variacao: TIPO_FONTE.TITULO},
+				{texto: "", desenho: "obj_mana", x: 0.5, y: 0.43},
+				{texto: "", desenho: "obj_mana_cortados", x: 0.5, y: 0.49},
+				{texto: fase.descricao, x: 0.5, y: 0.55, color: c_black, variacao: TIPO_FONTE.SUBTITULO, align: fa_center},
+				{texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+				{texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
+			)
+		room_restart()
 	} else if (alvo == "Continuar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
     } else if (alvo == "Próximo") { 
@@ -273,6 +288,8 @@ function acao_melhoria(alvo){
 				}
 			}
 			
+			scr_iniciar_fase(global.fase_atual)
+			
 			global.estado_fase = scr_load_game(global.fase_atual);
 			fase = scr_descricao_inicio_fase(global.fase_atual)
 			ds_list_clear(info_inicio_fase)
@@ -284,15 +301,13 @@ function acao_melhoria(alvo){
 				{texto: "Menu", x: 0.616, y: 0.765,  variacao: TIPO_FONTE.ACAO, acao: "Menu"},
 				{texto: "Iniciar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Iniciar"},
 			)
-			scr_iniciar_fase(global.fase_atual)
+			
 			with (obj_interacao)
 			{
 				atualizar_visibilidade_itens();
 			}
 			room_restart();
-			
 			break;
-			
 	}
 	
 }

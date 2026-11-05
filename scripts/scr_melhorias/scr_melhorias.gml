@@ -4,13 +4,13 @@ function scr_melhorias() {
     ds_list_add(global.melhorias, {
         nome: "Inventário",
         descricao: "Aumenta mais 1 slot no seu inventário.",
-        custo: 3
+        custo: 2
     });
 	
 	ds_list_add(global.melhorias, {
         nome: "Pacote",
         descricao: "Libera mais um pacote para empacotar entregas.",
-        custo: 5
+        custo: 4
     });
 
     ds_list_add(global.melhorias, {
@@ -28,6 +28,6 @@ function scr_melhorias() {
 	ds_list_add(global.melhorias, {
         nome: "Gorjeta",
         descricao: "Desbloqueia um bônus adicional no pagamento pelos clientes",
-        custo: 15
+        custo: 6
     });
 }

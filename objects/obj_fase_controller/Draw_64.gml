@@ -36,6 +36,16 @@ if (estado == ESTADO_JOGO.INICIO_FASE
     // ===============================
     // DESENHAR ELEMENTOS
     // ===============================
+	var objetivo = global.fases[global.fase_atual].mana_objetivo;
+	var mana = global.estado_fase.mana_pego;
+
+	if (mana == 0)
+	{
+		mana = mana_visual;
+	}
+
+	mana = clamp(mana, 0, objetivo);
+
     for (var i = 0; i < ds_list_size(lista_info); i++)
     {
         var item = lista_info[| i];
@@ -56,15 +66,8 @@ if (estado == ESTADO_JOGO.INICIO_FASE
         // ===============================
         if (variable_struct_exists(item, "desenho") && visivel)
         {
-			var objetivo = global.fases[global.fase_atual].mana_objetivo;
-			var mana;
             if (item.desenho == "obj_mana")
             {	   
-				if (global.estado_fase.mana_pego == 0)
-				    mana = clamp(mana_visual, 0, objetivo);
-				else
-				    mana = clamp(global.estado_fase.mana_pego, 0, objetivo);
-
 				// Ícone
 				var escala = 0.12;
 
@@ -88,48 +91,45 @@ if (estado == ESTADO_JOGO.INICIO_FASE
 					c_black
 	            );
             }
-			else if(item.desenho == "obj_mana_cortados"){
-				
-				// ===============================
-				// Metas de recompensa
-				// ===============================
-				var espacamento = 60;
+			else if(item.desenho == "obj_mana_cortados")
+			{
+			    var espacamento = 60;
 
-				var metas = [
-				    ceil(objetivo / 3),
-				    ceil(objetivo * 2 / 3),
-				    objetivo
-				];
+			    var metas = [
+			        ceil(objetivo / 3),
+			        ceil(objetivo * 2 / 3),
+			        objetivo
+			    ];
 
-				for (var o = 0; o < 3; o++)
-				{
-				    var xx = (draw_x + (o - 1) * espacamento) - 10;
-				    var atingiu = mana >= metas[o];
+			    for (var o = 0; o < 3; o++)
+			    {
+			        var xx = (draw_x + (o - 1) * espacamento) - 10;
+			        var atingiu = mana >= metas[o];
 
-				    draw_sprite_ext(
-				        spr_mana,
-				        0,
-				        xx,
-				        draw_y,
-				        0.11,
-				        0.11,
-				        0,
-				        c_white,
-				        1
-				    );
+			        draw_sprite_ext(
+			            spr_mana,
+			            0,
+			            xx,
+			            draw_y,
+			            0.11,
+			            0.11,
+			            0,
+			            c_white,
+			            1
+			        );
 
-				    scr_gerar_fonte(
-				        string(metas[o]),
-				        xx + 26,
-				        draw_y - 10,
-				        TIPO_FONTE.SUBTITULO,
-				        c_black,
-				        fa_center,
-						"",
-						"",
-						!atingiu
-				    );
-				}
+			        scr_gerar_fonte(
+			            string(metas[o]),
+			            xx + 26,
+			            draw_y - 10,
+			            TIPO_FONTE.SUBTITULO,
+			            c_black,
+			            fa_center,
+			            "",
+			            "",
+			            !atingiu
+			        );
+			    }
 			}
         }
 		

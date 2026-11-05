@@ -37,7 +37,7 @@ function scr_regras_npc(){
 	// GATO
 	// Escondido, espera menos, vai embora se acabar tempo
 	global.regras_npc[TIPO_NPC.GATO] = {
-	    tempo_mult : 0.5,
+	    tempo_mult : 0.7,
 	    dinheiro_mult : 1,
 
 	    modificar_palavra : function(palavra)
@@ -183,8 +183,8 @@ function scr_regras_npc(){
 	    dinheiro_mult : 1,
 
 	    modificar_palavra : function(palavra)
-	    {
-	        return string_copy(palavra, 1, 3);
+	    {	
+	        return string_copy(palavra, string_length(palavra) - 2, 3);
 	    }
 	};
 

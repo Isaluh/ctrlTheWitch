@@ -218,20 +218,54 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 
 	                    alvo_atual.parada.pedido.itens = p;
 
-	                    if (array_length(p) == 0)
-	                    {
-	                        show_debug_message("pedido completo");
-						
-	                        var caixa = instance_find(obj_parada_caixa, 0);
+						if (array_length(p) == 0)
+						{
+						    show_debug_message("pedido completo");
 
-							if (caixa != noone)
-							{
-								ds_list_add(caixa.npcs, alvo_atual);
-								alvo_atual.parada = caixa;
-							}
+						    // Se for mesa, os outros NPCs começam a sair
+						    if (alvo_atual.parada.ehAssento)
+						    {
+						        var mesa = alvo_atual.parada.paradaPai;
 
-							alvo_atual.estado = ESTADO_NPC.INDO_CAIXA;
-	                    }
+						        if (instance_exists(mesa))
+						        {
+						            for (var i = 0; i < array_length(mesa.subParadas); i++)
+						            {
+						                var assento = mesa.subParadas[i];
+
+						                if (!instance_exists(assento))
+						                    continue;
+
+						                var outro_npc = assento.npcAtual;
+
+						                if (outro_npc == noone || !instance_exists(outro_npc))
+						                    continue;
+
+						                // Não altera o NPC que acabou de receber o pedido
+						                if (outro_npc == alvo_atual)
+						                    continue;
+
+						                if (outro_npc.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
+						                {
+						                    outro_npc.estado = ESTADO_NPC.SAINDO;
+						                    outro_npc.tempo.correndo = 0;
+
+						                    show_debug_message("Outro NPC da mesa vai embora");
+						                }
+						            }
+						        }
+						    }
+
+						    var caixa = instance_find(obj_parada_caixa, 0);
+
+						    if (caixa != noone)
+						    {
+						        ds_list_add(caixa.npcs, alvo_atual);
+						        alvo_atual.parada = caixa;
+						    }
+
+						    alvo_atual.estado = ESTADO_NPC.INDO_CAIXA;
+						}
 						else{
 							if(alvo_atual.parada.ehAssento){
 								scr_devolver_palavra(alvo_atual.parada.paradaPai.palavra.original)

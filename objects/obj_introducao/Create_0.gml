@@ -65,7 +65,7 @@ ds_list_add(info_introducao,
     },
 	
 	{
-        texto: "Recomendamos ler primeiramente o \"Guia\" antes de inciar a jogatina.",
+        texto: "Recomendamos ler primeiramente o \"Guia\" antes de inciar a gameplay.",
         x: 0.5,
         y: 0.75,
         align: fa_center,
