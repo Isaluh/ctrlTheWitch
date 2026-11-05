@@ -75,6 +75,11 @@ menu_guia = [
         texto: "INTERAÇÕES",
         variacao: TIPO_FONTE.TITULO,
     },
+	{
+        texto: "Estágio de compras",
+        variacao: TIPO_FONTE.ACAO,
+        acao: "compras"
+    },
     {
         texto: "Personagens",
         variacao: TIPO_FONTE.ACAO,
@@ -359,6 +364,17 @@ menu_guia_conteudo = {
             "Quando o jogador quiser descartar um item do inventário, basta pressionar a tecla Tab junto com o número correspondente ao slot em que o item está armazenado."
         ]
     },
+	
+	compras: {
+        conteudo: [
+            "Ao longo do jogo, existem dois tipos de estágios: as fases de gameplay (1 a 10 e uma fase bônus) e o estágio de compras, disponibilizado após a conclusão de cada fase, ou ao selecionar continuar no menu. Nele, o jogador utiliza suas manas para adquirir melhorias:",
+			"Inventário: permite ampliar os espaços disponíveis de dois para até oito, com custo de 3 manas por espaço.",
+			"Paciência: aumenta em 15% a paciência dos clientes, sendo representada por decorações nas mesas. Custo único de 10 manas.",
+			"Gorjeta: aumenta aleatoriamente o valor pago pelos clientes, sendo representada por uma placa próxima ao balcão de pagamento. Custo único de 15 manas.",
+			"Pacote: disponibiliza um segundo pacote, permitindo preparar dois simultaneamente. Custo único de 5 manas.",
+			"Poção: reduz em X% o tempo de preparo das poções. Custo único de 6 manas."
+        ]
+    },
 
     // -------------------------------------------------
 
@@ -602,7 +618,7 @@ menu_guia_conteudo = {
 			scale: 0.2
 		}],
         conteudo: [
-            "Personagem inimigo, ele serve para atrapalhar o progresso do jogador. Quando aparece ele rouba um item do inventário ou mana do jogador, seguindo essa ordem de prioridade para o roubo."
+            "Item com mecânica de minigame. O jogador deve descobrir e digitar as palavras do gabarito: 2 intenções antes da linha e 1 domínio depois dela, antes que o tempo acabe."
         ]
     },
 
@@ -612,7 +628,7 @@ menu_guia_conteudo = {
 			scale: 0.2
 		}],
         conteudo: [
-            "."
+            "Item com mecânica de minigame. Para concluir deve-se apertar as teclas na ordem certa apresentada pelo padrão em tela. Existem quatro padrões possíveis."
         ]
     },
 
@@ -622,7 +638,7 @@ menu_guia_conteudo = {
 			scale: 0.2
 		}],
         conteudo: [
-            "O pacote você pode escolher até 3 itens do inventário, selecionando seus respectivos espaços. Depois é necessário esperar ele ficar pronto para poder entregar para o entregador."
+            "É o item exclusivo do entregador humano. O pacote você pode escolher até 3 itens do inventário, selecionando seus respectivos espaços. Depois é necessário esperar ele ficar pronto para poder entregar para o entregador. Possível aquisição de melhoria, no qual libera mais um pacote para preparo."
         ]
     },
 
@@ -632,7 +648,7 @@ menu_guia_conteudo = {
 			scale: 0.2
 		}],
         conteudo: [
-            "."
+            "Item com mecânica de minigame. O preparo começa com a seleção da poção em si. Após um tempo de preparo, o jogador deve realizar um minigame no qual precisa selecionar quatro ingredientes na ordem correta, conforme o gabarito apresentado. A seleção é feita pelas setas esquerda e direita, e a confirmação pelo Enter ou seta para baixo. Ao final, a poção pronta deve ser retirada do caldeirão. Possível aquisição de melhoria de preparo X% mais rápido."
         ]
     },
 
@@ -702,7 +718,8 @@ ds_list_add(info_menu_creditos,
         x: 0.5,
         y: 0.08,
         align: fa_center,
-        variacao: TIPO_FONTE.SUBTITULO
+        variacao: TIPO_FONTE.SUBTITULO,
+		visivel: global.fase_maxima >= 9
     },
 	
     {

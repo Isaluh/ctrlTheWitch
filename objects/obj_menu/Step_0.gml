@@ -99,8 +99,6 @@ function menu_ir_para(alvo){
 						global.compra = true
 						room_goto(rm_fase)
 						global.fase_atual = real(acao_vinculada) - 1
-						scr_iniciar_fase(global.fase_atual)
-						show_debug_message("exibir room de fase continuada de onde parou (save) no estado compra");
 					};
 
 			        // 👉 FASE
@@ -131,7 +129,6 @@ function menu_ir_para(alvo){
 						global.volume_musica = vol_msc 
 						global.volume_sfx = vol_sfx
 						
-						global.estado_atual_jogo = ESTADO_JOGO.MENU;
 						fase_desejada = noone
 			            room_goto(rm_menu);
 			            break;

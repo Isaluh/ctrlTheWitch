@@ -473,34 +473,50 @@ if (estado == ESTADO_JOGO.COMPRA)
 if (fim) {
     var spr = spr_obrigadoJogar;
 
+    // Dimensões da tela
     var largura_tela = display_get_gui_width();
     var altura_tela = display_get_gui_height();
 
+    // Dimensões da sprite
     var largura_spr = sprite_get_width(spr);
     var altura_spr = sprite_get_height(spr);
 
-    // Escala cover
+    // Escala para cobrir a tela inteira
     var escala = max(
         largura_tela / largura_spr,
         altura_tela / altura_spr
     );
 
-    var largura_final = largura_spr * escala;
-    var altura_final = altura_spr * escala;
+    // Centro da tela
+    var centro_x = largura_tela / 2;
+    var centro_y = altura_tela / 2;
 
-    // Centralizar
-    var x_ = (largura_tela - largura_final) / 2;
-    var y_ = (altura_tela - altura_final) / 2;
-
+    // Desenhar pelo centro da sprite
     draw_sprite_ext(
         spr,
         0,
-        x_,
-        y_,
+        centro_x,
+        centro_y,
         escala,
         escala,
         0,
         c_white,
         1
     );
+	
+	var alpha_enter = 0.625 + sin(current_time / 800) * 0.375;
+
+	draw_sprite_ext(
+	    spr_enter,
+	    0,
+	    largura_tela * 0.93,
+	    altura_tela * 0.90,
+	    0.08,
+	    0.08,
+	    0,
+	    c_white,
+	    alpha_enter
+	);
+
+	draw_set_alpha(1);
 }

@@ -3,7 +3,7 @@ janela_melhoria = noone
 
 fim = false;
 tempo_fim = 0;
-duracao_fim = room_speed * 4; // 4 segundos
+duracao_fim = room_speed * 5; // 5 segundos
 
 fase = scr_descricao_inicio_fase(global.fase_atual)
 info_inicio_fase = ds_list_create()
@@ -21,7 +21,7 @@ info_fim_fase = ds_list_create();
 info_pause_fase = ds_list_create();
 ds_list_add(info_pause_fase,
 	{texto: "Em manutenção mística...", x: 0.5, y: 0.5, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_center},
-    {texto: "Menu", x: 0.513, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Menu"},
+	{texto: "Menu", variacao: TIPO_FONTE.ACAO, x: 0.513, y: 0.765, acao: "Menu"},
     {texto: "Ir novamente", x: 0.615, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
     {texto: "Continuar", x: 0.717, y: 0.765, variacao: TIPO_FONTE.ACAO, acao: "Continuar"}
 );

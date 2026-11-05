@@ -33,6 +33,16 @@ if (tecla != " " && tecla != "\n")
 	}
 }
 
+function limpar_digitacao()
+{
+    global.digitado = "";
+    global.alvo = noone;
+
+    ds_list_clear(global.palavras_validas);
+
+    stats.iniciou = false;
+}
+
 // se nao tiver global.alvo procura as validas
 if (global.alvo == noone)
 {
@@ -141,7 +151,6 @@ if (global.alvo == noone)
 			        }
 			    }
 			}
-			
             break;
 
         case ESTADO_JOGO.MINIGAME:

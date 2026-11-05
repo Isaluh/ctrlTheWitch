@@ -44,6 +44,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE) {
 
 	        if (point_distance(x, y, 507, 769) < 10)
 	        {
+				obj_digitacao_controller.limpar_digitacao()
 	            instance_destroy();
 	        }
 

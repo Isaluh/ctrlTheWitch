@@ -122,7 +122,7 @@ if (global.estado_atual_jogo == ESTADO_JOGO.MENU_GUIA
     // =====================================================
 
     var x_conteudo = 0.53 * w;
-    var x_max = 0.8 * w;
+    var x_max = global.fonte == fnt_primaria ? 0.8 * w : 0.9 * w;
 
     var largura_max = x_max - x_conteudo;
     var centro_x = 0.71 * w;

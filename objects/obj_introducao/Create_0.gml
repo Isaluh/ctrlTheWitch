@@ -1,4 +1,3 @@
-
 if (file_exists("ajustes.sav")) {
 
     ini_open("ajustes.sav");
@@ -63,13 +62,21 @@ ds_list_add(info_introducao,
         y: 0.65,
         align: fa_center,
         variacao: TIPO_FONTE.SUBTITULO
+    },
+	
+	{
+        texto: "Recomendamos ler primeiramente o \"Guia\" antes de inciar a jogatina.",
+        x: 0.5,
+        y: 0.75,
+        align: fa_center,
+        variacao: TIPO_FONTE.SUBTITULO
     }
 
 );
 
 
 tempo_intro = 0;
-intervalo_letra = 0.07;
+intervalo_letra = 0.04;
 espera_final = 3.0;
 quantidade_letras = 0;
 

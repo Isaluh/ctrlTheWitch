@@ -23,14 +23,11 @@ function fase_ir_para(alvo){
 	if (alvo == "Menu") {
 		global.estado_atual_jogo = ESTADO_JOGO.MENU
 		room_goto(rm_menu)
-    } else if (alvo == "Iniciar") {
+    }else if (alvo == "Iniciar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
 		scr_iniciar_fase(global.fase_atual)
-		//scr_iniciar_fase(global.fase_atual)
     } else if (alvo == "novamente") {
         global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
-		scr_iniciar_fase(global.fase_atual)
-		//LIMPAR NPC E TAL
 	} else if (alvo == "Continuar") {
         global.estado_atual_jogo = ESTADO_JOGO.FASE
     } else if (alvo == "Próximo") { 
@@ -61,24 +58,22 @@ function fase_ir_para(alvo){
 		room_goto(rm_creditos);
     }
 	else if (alvo == "FIM") { 
-		//TELA DE OBRIGADO POR JOGAR (ADICIONAR)
 		fim = true;
 		tempo_fim = 0;
-	
-		global.digitado = "";
-		global.alvo = noone;
-		ds_list_clear(global.palavras_validas);
-		global.estado_atual_jogo = ESTADO_JOGO.MENU;
-		room_goto(rm_menu);
     }
 }
 
 if (fim) {
     tempo_fim++;
 
-    // Pular a espera com Enter
     if (keyboard_check_pressed(vk_enter) || tempo_fim >= duracao_fim) {
         fim = false;
+
+        global.digitado = "";
+        global.alvo = noone;
+        ds_list_clear(global.palavras_validas);
+
+        global.estado_atual_jogo = ESTADO_JOGO.MENU;
         room_goto(rm_menu);
     }
 }
@@ -277,7 +272,8 @@ function acao_melhoria(alvo){
 					global.fase_atual += 1
 				}
 			}
-				
+			
+			global.estado_fase = scr_load_game(global.fase_atual);
 			fase = scr_descricao_inicio_fase(global.fase_atual)
 			ds_list_clear(info_inicio_fase)
 			ds_list_add(info_inicio_fase,
@@ -380,7 +376,6 @@ function scr_montar_info_fim_fase()
 	    {texto: "Ir novamente", x: 0.615, y: 0.766, variacao: TIPO_FONTE.ACAO, acao: "novamente"},
 	    {texto: "Próximo", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, visivel: global.fase_atual < 9, acao: "Próximo"},
 		{texto: "Créditos", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, visivel: global.fase_atual == 9, acao: "Créditos"},
-		{texto: "FIM", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, visivel: global.fase_atual == 10, acao: "FIM"}
-		//bloqueada: !sucess,
+		{texto: "FIM", x: 0.717, y: 0.766, variacao: TIPO_FONTE.ACAO, bloqueada: !sucess, visivel: global.fase_atual == 10, acao: "FIM"}
     );
 }

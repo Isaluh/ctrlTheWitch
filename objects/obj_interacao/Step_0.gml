@@ -66,6 +66,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		    // Opcional: se acabar a paciência, NPC vai embora
 		    if (tempo.correndo <= 0)
 		    {
+				obj_digitacao_controller.limpar_digitacao()
 		        estado = ESTADO_NPC.SAINDO;
 		    }
 		
