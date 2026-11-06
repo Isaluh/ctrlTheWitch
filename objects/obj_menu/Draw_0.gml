@@ -96,8 +96,7 @@ for (var i = 0; i < ds_list_size(lista); i++)
 			match ? global.digitado : "",
 			bloqueada
 		);
-	}
-	else
+	} else if (visivel)
 	{
 		scr_gerar_fonte(
 			texto,

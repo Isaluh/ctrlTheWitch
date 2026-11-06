@@ -130,6 +130,7 @@ function menu_ir_para(alvo){
 						global.volume_sfx = vol_sfx
 						
 						fase_desejada = noone
+						global.estado_atual_jogo = ESTADO_JOGO.MENU
 			            room_goto(rm_menu);
 			            break;
 			        }
