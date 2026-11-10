@@ -102,6 +102,7 @@
     {"id":{"name":"obj_zombie","path":"objects/obj_zombie/obj_zombie.yy",},},
     {"id":{"name":"rm_ajustes","path":"rooms/rm_ajustes/rm_ajustes.yy",},},
     {"id":{"name":"rm_creditos","path":"rooms/rm_creditos/rm_creditos.yy",},},
+    {"id":{"name":"rm_estatisticas","path":"rooms/rm_estatisticas/rm_estatisticas.yy",},},
     {"id":{"name":"rm_fase","path":"rooms/rm_fase/rm_fase.yy",},},
     {"id":{"name":"rm_fases","path":"rooms/rm_fases/rm_fases.yy",},},
     {"id":{"name":"rm_guia","path":"rooms/rm_guia/rm_guia.yy",},},
@@ -214,6 +215,7 @@
     {"id":{"name":"spr_placaGor","path":"sprites/spr_placaGor/spr_placaGor.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
     {"id":{"name":"spr_pocao","path":"sprites/spr_pocao/spr_pocao.yy",},},
+    {"id":{"name":"spr_quadro_estatis","path":"sprites/spr_quadro_estatis/spr_quadro_estatis.yy",},},
     {"id":{"name":"spr_quadro","path":"sprites/spr_quadro/spr_quadro.yy",},},
     {"id":{"name":"spr_rabo","path":"sprites/spr_rabo/spr_rabo.yy",},},
     {"id":{"name":"spr_raiz","path":"sprites/spr_raiz/spr_raiz.yy",},},
@@ -241,6 +243,7 @@
     {"roomId":{"name":"rm_fases","path":"rooms/rm_fases/rm_fases.yy",},},
     {"roomId":{"name":"rm_guia","path":"rooms/rm_guia/rm_guia.yy",},},
     {"roomId":{"name":"rm_creditos","path":"rooms/rm_creditos/rm_creditos.yy",},},
+    {"roomId":{"name":"rm_estatisticas","path":"rooms/rm_estatisticas/rm_estatisticas.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

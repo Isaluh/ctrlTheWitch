@@ -95,10 +95,6 @@ if (global.alvo == noone)
 			}
 		break;
 
-        case ESTADO_JOGO.CUTSCENE:
-            show_debug_message("CUTSCENE ativa");
-            break;
-
         case ESTADO_JOGO.INICIO_FASE:
             with (obj_fase_controller)
 	        {
@@ -426,10 +422,6 @@ switch (global.estado_atual_jogo) {
 		}
 		
 		break;
-	
-    case ESTADO_JOGO.CUTSCENE:
-        show_debug_message("CUTSCENE ativa");
-        break;
 
     case ESTADO_JOGO.INICIO_FASE:
 		p = global.alvo;

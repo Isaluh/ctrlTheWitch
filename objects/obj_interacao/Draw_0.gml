@@ -145,7 +145,7 @@ if (tipo_interacao == TIPO_INTERACAO.NPC && balao.visivel)
     var escala_balao = 0.3;
 
     var largura_balao =
-        (sprite_get_width(spr_balao_pedido) - 10)
+        (sprite_get_width(spr_balao_pedido) - 70)
         * escala_balao;
 
     var altura_balao =

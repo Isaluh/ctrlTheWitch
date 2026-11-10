@@ -39,6 +39,10 @@ if(global.estado_atual_jogo == ESTADO_JOGO.MENU_AJUSTES){
 	lista = info_menu_ajustes
 }
 
+if(global.estado_atual_jogo == ESTADO_JOGO.MENU_ESTATISTICAS){
+	lista = info_menu_estatisticas
+}
+
 if (global.estado_atual_jogo == ESTADO_JOGO.MENU_CREDITOS)
 {
     lista = info_menu_creditos;

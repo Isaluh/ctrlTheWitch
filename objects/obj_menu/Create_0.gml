@@ -5,6 +5,7 @@ ds_list_add(info_menu,
 	{texto: "Novo Jogo", variacao: TIPO_FONTE.ACAO, x: 0.9, y: 0.38, acao: "Novo"},
 	{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0 || global.fase_maxima == 11, acao: "Continuar"},
 	{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Fases"},
+	{texto: "Estatísticas", variacao: TIPO_FONTE.ACAO, x: 0.465, y: 0.57, bloqueada: global.fase_maxima < 1, acao: "Estatísticas"},
 	{texto: "Guia", variacao: TIPO_FONTE.ACAO, x: 0.345, y: 0.72, acao: "Guia"},
     {texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
     {texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.19, y: 0.46, acao: "Créditos"},
@@ -396,7 +397,8 @@ menu_guia_conteudo = {
 	    ],
 
 	    conteudo: [
-	        "Atendimento: Padrão"
+	        "Atendimento: Padrão",
+			"Contexto: Uma mãe generosa, que recompensa bem um bom atendimento. Entretanto, por ter bastante filhos, não gosta de esperar muito tempo."
 	    ]
 	},
 
@@ -416,7 +418,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Só caracteres e símbolos. Ex: \"!@#$%\""
+            "Atendimento: Só caracteres e símbolos. Ex: \"!@#$%\"",
+			"Contexto: É um cliente maldoso que brinca até mesmo em negócios mágicos. Além de ter pressa e pouca tolerância para atrasos."
         ]
     },
 
@@ -436,7 +439,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Padrão"
+            "Atendimento: Padrão",
+			"Contexto: Acostumada a viver no seu tempo. Paga o valor justo e não se incomoda em esperar pelo pedido."
         ]
     },
 
@@ -456,7 +460,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Tudo em maiúsculo"
+            "Atendimento: Tudo em maiúsculo",
+			"Contexto: Barulhenta e exigente. Costuma pechinchar um pouco e prefere que tudo seja feito rapidamente."
         ]
     },
 
@@ -476,7 +481,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Palavras terminam com \"BOO\""
+            "Atendimento: Palavras terminam com \"BOO\"",
+			"Contexto: Por já não pertencer ao mundo dos vivos, não tem grandes preocupações com o tempo, mas é justo no pagamento."
         ]
     },
 
@@ -496,7 +502,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Padrão"
+            "Atendimento: Padrão",
+			"Contexto: Mente simplista, que não costuma gastar muito, mas também não tem pressa."
         ]
     },
 
@@ -516,7 +523,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Padrão"
+            "Atendimento: Padrão",
+			"Contexto: Mimado e impaciente, acostumado a conseguir tudo na hora que deseja. Mas não se importa de pagar o preço justo."
         ]
     },
 	
@@ -536,7 +544,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: \"AUU\" no meio da palavra"
+            "Atendimento: \"AUU\" no meio da palavra",
+			"Contexto: Cliente justo e tranquilo na maior parte do tempo, especialmente fora das noites de lua cheia."
         ]
     },
 
@@ -556,7 +565,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Palavras começam em maiúsculo"
+            "Atendimento: Palavras começam em maiúsculo",
+			"Contexto: Se acha melhor que os demais. Paga o quanto quer e espera ser atendido sem muita demora."
         ]
     },
 
@@ -576,7 +586,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Grunhidos. Ex: \"grrr\""
+            "Atendimento: Grunhidos. Ex: \"grrr\"",
+			"Contexto: Não pensa mais. Paga mais do que deveria e não tem noção de tempo."
         ]
     },
 
@@ -596,7 +607,8 @@ menu_guia_conteudo = {
 	        }
 	    ],
         conteudo: [
-            "Atendimento: Tem mecânica diferente de outros clientes. Ele só aceita itens empacotados, ou seja, ele só aceita o item: pacote."
+            "Atendimento: Tem mecânica diferente de outros clientes. Ele só aceita itens empacotados, ou seja, ele só aceita o item: pacote.",
+			"Contexto: Humano normal. Sente muito medo por estar em um ambiente cheio de criaturas perigosas, mas espera um tempo justo e faz o pagamento certo."
         ]
     },
 
@@ -665,7 +677,6 @@ menu_guia_conteudo = {
 
 info_menu_guia_conteudo = ds_list_create();
 
-
 info_menu_ajustes = ds_list_create()
 fonte_usar = global.fonte
 vol_geral = global.volume_geral
@@ -705,9 +716,26 @@ for (var j = 0; j < ds_list_size(info_menu_ajustes); j++) {
 		setaDireita = setas
 	}
 }
-// =====================================================
-// CRÉDITOS
-// =====================================================
+
+
+info_menu_estatisticas = ds_list_create()
+ds_list_add(info_menu_estatisticas,
+	{texto: "01", x: 0.235, y: 0.4, variacao: TIPO_FONTE.ACAO, acao: "01"},
+	{texto: "02", x: 0.338, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 1, acao: "02"},
+	{texto: "03", x: 0.444, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 2, acao: "03"},
+	{texto: "04", x: 0.55, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 3, acao: "04"},
+	{texto: "05", x: 0.653, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 4, acao: "05"},
+	{texto: "06", x: 0.755, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 5, acao: "06"},
+	
+	{texto: "07", x: 0.235, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 6, acao: "07"},
+	{texto: "08", x: 0.338, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 7, acao: "08"},
+	{texto: "09", x: 0.444, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 8, acao: "09"},
+	{texto: "10", x: 0.55, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 9, acao: "10"},
+	{texto: "Bônus", x: 0.653, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 10, acao: "Bônus"},
+    {texto: "X", x: 0.755, y: 0.609, bloqueada: true},
+
+    {texto: "Voltar", variacao: TIPO_FONTE.ACAO, x: 0.5, y: 0.83, acao: "Voltar"},
+)
 
 info_menu_creditos = ds_list_create();
 

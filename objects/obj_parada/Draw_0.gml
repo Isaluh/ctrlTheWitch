@@ -212,7 +212,7 @@ if (!ehAssento)
 				// -----------------------------------------------------
 
 				var largura_base =
-				    (sprite_get_width(spr_balao_pedido) - 30)
+				    (sprite_get_width(spr_balao_pedido) - 70)
 				    * escala_balao_base;
 
 				var altura_base =
@@ -374,7 +374,7 @@ if (!ehAssento)
 				// -----------------------------------------------------
 
 				var largura_base =
-				    (sprite_get_width(spr_balao_pedido) - 30)
+				    (sprite_get_width(spr_balao_pedido) - 70)
 				    * escala_balao_base;
 
 				var altura_base =

@@ -35,10 +35,12 @@ function menu_ir_para(alvo){
 					ds_list_add(info_menu,
 						{texto: "Novo Jogo", variacao: TIPO_FONTE.ACAO, x: 0.9, y: 0.38, acao: "Novo"},
 						{texto: "Continuar", variacao: TIPO_FONTE.ACAO, x: 0.733, y: 0.312, bloqueada: global.fase_maxima == noone || global.fase_maxima == 0 || global.fase_maxima == 11, acao: "Continuar"},
-						{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.34, y: 0.72, acao: "Fases"},
-						{texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
-						{texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Créditos"},
-						{texto: "Sair", variacao: TIPO_FONTE.ACAO, x: 0.88, y: 0.78, acao: "Sair"}
+						{texto: "Fases", variacao: TIPO_FONTE.ACAO, x: 0.58, y: 0.76, acao: "Fases"},
+						{texto: "Estatísticas", variacao: TIPO_FONTE.ACAO, x: 0.465, y: 0.57, bloqueada: global.fase_maxima < 1, acao: "Estatísticas"},
+						{texto: "Guia", variacao: TIPO_FONTE.ACAO, x: 0.345, y: 0.72, acao: "Guia"},
+					    {texto: "Ajustes", variacao: TIPO_FONTE.ACAO, x: 0.605, y: 0.52, acao: "Ajustes"},
+					    {texto: "Créditos", variacao: TIPO_FONTE.ACAO, x: 0.19, y: 0.46, acao: "Créditos"},
+						{texto: "Sair", variacao: TIPO_FONTE.ACAO, x: 0.88, y: 0.78, acao: "Sair"},
 					)
 
 				    show_debug_message("Progresso apagado.");
@@ -46,7 +48,8 @@ function menu_ir_para(alvo){
 				case "Continuar" :			
 					global.compra = true
 					room_goto(rm_fase)
-					global.fase_atual = global.fase_maxima
+					global.fase_atual = global.fase_maxima  
+					
 					scr_iniciar_fase(global.fase_atual)
 					show_debug_message("exibir room de fase continuada de onde parou (save) no estado compra");
 				break
@@ -54,6 +57,10 @@ function menu_ir_para(alvo){
 					show_debug_message("exibir room de fases");
 					room_goto(rm_fases)
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_FASES
+				break
+				case "Estatísticas" :
+					room_goto(rm_estatisticas)
+					global.estado_atual_jogo = ESTADO_JOGO.MENU_ESTATISTICAS
 				break
 				case "Ajustes" :
 					room_goto(rm_ajustes)
@@ -241,10 +248,13 @@ function menu_ir_para(alvo){
                         }
                     }
 
-		            // 🔊 aplicar na hora
-		            //audio_master_gain(global.volume_geral / 100);
-		            //audio_group_set_gain(audio_group_music, global.volume_musica / 100, 0);
-		            //audio_group_set_gain(audio_group_sfx, global.volume_sfx / 100, 0);
+		            if (obj_geral.audio_id != noone && audio_is_playing(obj_geral.audio_id))
+					{
+					    var vol_final = (global.volume_geral / 100)
+					                  * (global.volume_musica / 100);
+
+					    audio_sound_gain(obj_geral.audio_id, vol_final, 100);
+					}
 					
 					if (item.acao == "principal")
 					{
@@ -274,6 +284,14 @@ function menu_ir_para(alvo){
 			    }
 			}		
 		break
+		case ESTADO_JOGO.MENU_ESTATISTICAS:
+			// 👉 VOLTAR
+			if (alvo == "Voltar") {
+			    room_goto(rm_menu);
+			    global.estado_atual_jogo = ESTADO_JOGO.MENU;
+			    break;
+			}
+		break;
 		case ESTADO_JOGO.MENU_GUIA:
 			switch(alvo){
 				case "Menu":
