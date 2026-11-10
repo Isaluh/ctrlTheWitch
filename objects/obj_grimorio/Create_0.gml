@@ -1,6 +1,6 @@
 event_inherited();
 
-tamanho_sobreposicao_bancada = 90
+tamanho_sobreposicao_bancada = 120
 
 sprite = spr_grimorio
 tipo_interacao = TIPO_INTERACAO.ITEM

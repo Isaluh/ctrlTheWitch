@@ -1,3 +1,3 @@
 event_inherited();
 
-tamanho_sobreposicao_bancada = 80
+tamanho_sobreposicao_bancada = 61.4

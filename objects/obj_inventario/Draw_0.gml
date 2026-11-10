@@ -40,58 +40,63 @@ if (slot_index < ds_list_size(global.inventario))
         );
 
         // ITENS DENTRO DO SACO
-        var itens = item.itens_no_saco;
+		var itens = item.itens_no_saco;
 
-        var qtd_itens = array_length(itens);
+		var qtd_itens = array_length(itens);
 
-        if (qtd_itens > 0)
-        {
-            var item_scale = saco_scale * 0.9;
-            var espacamento = 1;
+		if (qtd_itens > 0)
+		{
+		    // Itens menores que o pacote
+		    var item_scale = saco_scale * 0.65;
 
-            //CALCULAR ALTURA TOTAL DA COLUNA
-            var altura_total = 0;
+		    var espacamento = 1;
 
-            for (var i = 0; i < qtd_itens; i++)
-            {
-                var item_spr = itens[i].sprite;
-                var item_h =
-                    sprite_get_height(item_spr) * item_scale;
-                altura_total += item_h;
-				
-                if (i > 0)
-                    altura_total += espacamento;
-            }
+		    // CALCULAR ALTURA TOTAL DA COLUNA
+		    var altura_total = 0;
 
-            //POSIÇÃO INICIAL
-            var pos_y =
-                cy - altura_total * 0.5;
+		    for (var i = 0; i < qtd_itens; i++)
+		    {
+		        var item_spr = itens[i].sprite;
 
-            //DESENHAR ITENS
-            for (var i = 0; i < qtd_itens; i++)
-            {
-                var item_spr = itens[i].sprite;
-                var item_h =
-                    sprite_get_height(item_spr) * item_scale;
+		        var item_h =
+		            sprite_get_height(item_spr) * item_scale;
 
-                draw_sprite_ext(
-                    item_spr,
-                    0,
-                    cx,
-                    pos_y + item_h * 0.5,
-                    item_scale,
-                    item_scale,
-                    0,
-                    c_white,
-                    0.85
-                );
+		        altura_total += item_h;
 
-                pos_y +=
-                    item_h +
-                    espacamento;
-            }
-        }
-    }
+		        if (i > 0)
+		        {
+		            altura_total += espacamento;
+		        }
+		    }
+
+		    // POSIÇÃO INICIAL
+		    var pos_y =
+		        cy - altura_total * 0.5;
+
+		    // DESENHAR ITENS NA FRENTE DO PACOTE
+		    for (var i = 0; i < qtd_itens; i++)
+		    {
+		        var item_spr = itens[i].sprite;
+
+		        var item_h =
+		            sprite_get_height(item_spr) * item_scale;
+
+		        draw_sprite_ext(
+		            item_spr,
+		            0,
+		            cx,
+		            pos_y + item_h * 0.5,
+		            item_scale,
+		            item_scale,
+		            0,
+		            c_white,
+		            1
+		        );
+
+		        pos_y += item_h + espacamento;
+		    }
+		}
+	}
 
     //ITEM NORMAL
     else

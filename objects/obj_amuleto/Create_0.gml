@@ -1,5 +1,7 @@
 event_inherited();
 
+tamanho_sobreposicao_bancada = 50
+
 sprite = spr_amuleto
 tipo_interacao = TIPO_INTERACAO.ITEM
 variante = TIPO_ITEM.AMULETO
