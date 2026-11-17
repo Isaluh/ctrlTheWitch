@@ -41,3 +41,15 @@ function scr_load_game(fasecarregar)
 
     return dadosFase;
 }
+
+function scr_load_estatisticas()
+{
+    var estatisticas = [];
+
+    for (var i = 0; i < array_length(global.fases); i++)
+    {
+        estatisticas[i] = scr_load_game(i);
+    }
+
+    return estatisticas;
+}

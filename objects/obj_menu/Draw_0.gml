@@ -72,11 +72,47 @@ for (var i = 0; i < ds_list_size(lista); i++)
 	draw_set_alpha(bloqueada ? 0.7 : 1);
 		
 	if(variable_struct_exists(item, "desenho") && visivel){
-		var escala = 0.07
-		if(item.desenho == spr_logo) escala = 0.13
 		
-		//if(string_pos("seta", sprite_get_name(item.desenho)) > 0) escala = 0.07;
-		draw_sprite_ext(item.desenho, 0, draw_x, draw_y, escala, escala, 0, c_white, 1);
+		//var objetivo = global.fases[global.fase_atual].mana_objetivo;
+		//var mana = global.estado_fase.mana_pego;
+
+		//if (mana == 0)
+		//{
+		//	mana = mana_visual;
+		//}
+
+		//mana = clamp(mana, 0, objetivo);
+	
+		if (global.estado_atual_jogo = ESTADO_JOGO.MENU_ESTATISTICAS && item.desenho == "obj_mana")
+        {	   
+
+			draw_sprite_ext(
+				spr_mana_obj,
+				0,
+				draw_x,
+				draw_y,
+				0.08,
+				0.1,
+				0,
+				c_white,
+				1
+			);
+				
+			scr_gerar_fonte(
+	            string("0") + "/" + string("0"),
+	            draw_x + 12,
+	            draw_y - 10,
+				TIPO_FONTE.SUBTITULO,
+				c_black
+	        );
+        }
+		else{
+			var escala = 0.07
+			if(item.desenho == spr_logo) escala = 0.13
+		
+			//if(string_pos("seta", sprite_get_name(item.desenho)) > 0) escala = 0.07;
+			draw_sprite_ext(item.desenho, 0, draw_x, draw_y, escala, escala, 0, c_white, 1);
+		}
 	}
 
     // ===============================

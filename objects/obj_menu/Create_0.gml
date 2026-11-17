@@ -720,19 +720,26 @@ for (var j = 0; j < ds_list_size(info_menu_ajustes); j++) {
 
 info_menu_estatisticas = ds_list_create()
 ds_list_add(info_menu_estatisticas,
-	{texto: "01", x: 0.235, y: 0.4, variacao: TIPO_FONTE.ACAO, acao: "01"},
-	{texto: "02", x: 0.338, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 1, acao: "02"},
-	{texto: "03", x: 0.444, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 2, acao: "03"},
-	{texto: "04", x: 0.55, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 3, acao: "04"},
-	{texto: "05", x: 0.653, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 4, acao: "05"},
-	{texto: "06", x: 0.755, y: 0.4, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 5, acao: "06"},
+	{texto: "Fase 01", x: 0.14, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black},
+	{texto: "", x: 0.14, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+	{texto: "WPM: ", x: 0.08, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	{texto: "Precisão: ", x: 0.08, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	{texto: "Palavras", x: 0.14, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+	{texto: "Completas:", x: 0.08, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	{texto: "Erradas", x: 0.08, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
 	
-	{texto: "07", x: 0.235, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 6, acao: "07"},
-	{texto: "08", x: 0.338, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 7, acao: "08"},
-	{texto: "09", x: 0.444, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 8, acao: "09"},
-	{texto: "10", x: 0.55, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 9, acao: "10"},
-	{texto: "Bônus", x: 0.653, y: 0.609, variacao: TIPO_FONTE.ACAO, bloqueada: global.fase_maxima == noone || global.fase_maxima < 10, acao: "Bônus"},
-    {texto: "X", x: 0.755, y: 0.609, bloqueada: true},
+	{texto: "Fase 02", x: 0.29, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 1},
+	{texto: "Fase 03", x: 0.43, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 2},
+	{texto: "Fase 04", x: 0.575, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 3},
+	{texto: "Fase 05", x: 0.72, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 4},
+	{texto: "Fase 06", x: 0.87, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 5},
+	
+	{texto: "Fase 07", x: 0.14, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 6},
+	{texto: "Fase 08", x: 0.29, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 7},
+	{texto: "Fase 09", x: 0.43, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 8},
+	{texto: "Fase 10", x: 0.575, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 9},
+	{texto: "Fase Bônus", x: 0.72, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 10},
+    {texto: "Resultado", x: 0.87, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black},
 
     {texto: "Voltar", variacao: TIPO_FONTE.ACAO, x: 0.5, y: 0.83, acao: "Voltar"},
 )

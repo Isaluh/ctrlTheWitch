@@ -94,6 +94,13 @@ if (global.alvo == noone)
 			    passar_por_lista(info_menu_guia, tentativa, lista_teste)
 			}
 		break;
+		
+		case ESTADO_JOGO.MENU_ESTATISTICAS:
+			with (obj_menu)
+			{
+			    passar_por_lista(info_menu_estatisticas, tentativa, lista_teste)
+			}
+		break;
 
         case ESTADO_JOGO.INICIO_FASE:
             with (obj_fase_controller)
@@ -422,7 +429,42 @@ switch (global.estado_atual_jogo) {
 		}
 		
 		break;
+		
+	case ESTADO_JOGO.MENU_ESTATISTICAS:
+		p = global.alvo;
 
+	    if (global.digitado == p)
+	    {
+	        with(obj_menu){menu_ir_para(p)}
+
+	        global.digitado = "";
+	        global.alvo = noone;
+	        ds_list_clear(global.palavras_validas);
+	        break;
+	    }
+
+	    idx = string_length(global.digitado) + 1;
+
+	    if (string_char_at(p, idx) == tecla)
+	    {
+	        global.digitado += tecla;
+
+	        // completou exatamente agora
+	        if (global.digitado == p)
+	        {
+	            with(obj_menu){menu_ir_para(p)}
+
+	            global.digitado = "";
+	            global.alvo = noone;
+	            ds_list_clear(global.palavras_validas);
+	        }
+	    }
+		else{
+			scr_tocar_sfx(snd_digitacao_errada)
+		}
+		
+		break;
+	
     case ESTADO_JOGO.INICIO_FASE:
 		p = global.alvo;
 
