@@ -59,6 +59,8 @@ function menu_ir_para(alvo){
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_FASES
 				break
 				case "Estatísticas" :
+					//verificar se esta tudo certo
+					ds_list_clear(info_menu_estatisticas)
 					room_goto(rm_estatisticas)
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_ESTATISTICAS
 				break
@@ -439,4 +441,332 @@ function popular_guia(lista){
 
 	    y_item += incremento_y;
 	}
+}
+
+if(global.estado_atual_jogo == ESTADO_JOGO.MENU_ESTATISTICAS && ds_list_size(info_menu_estatisticas) == 0){
+	popular_menu_estatisticas()
+}
+
+function popular_menu_estatisticas() {
+
+	info_menu_estatisticas = ds_list_create();
+
+	// Carrega estatísticas salvas das 11 fases
+	var _estatisticas = scr_load_estatisticas();
+
+	for (var i = 0; i < 11; i++) {
+
+		var _linha = i < 6 ? 0 : 1;
+		var _coluna = i < 6 ? i : i - 6;
+
+		var _x = [0.14, 0.29, 0.43, 0.575, 0.72, 0.87][_coluna];
+		var _y = _linha == 0 ? 0.14 : 0.49;
+
+		var _x_texto = _x - 0.06;
+		var _y_dados = _linha == 0 ? 0.24 : 0.64;
+		var _y_palavras = _linha == 0 ? 0.32 : 0.71;
+
+		var _nome = i == 10 ? "Fase Bônus" : "Fase " + string_format(i + 1, 2, 0);
+
+		var _bloqueada = global.fase_maxima == noone || i > global.fase_maxima;
+
+		// Dados carregados da fase
+		var _dados = _estatisticas[i];
+
+		var _completa = _dados.fase_completa;
+
+		// Objetivo e mana conseguida
+		var _mana_objetivo = global.fases[i].mana_objetivo;
+		var _mana_pego = _dados.mana_pego;
+
+		// Título da fase
+		ds_list_add(info_menu_estatisticas, {
+			texto: _nome,
+			x: _x,
+			y: _y,
+			variacao: TIPO_FONTE.TITULO,
+			color: c_black,
+			bloqueada: _bloqueada
+		});
+
+		// Informações da fase
+		if (!_bloqueada) {
+
+			if (_completa) {
+
+				ds_list_add(info_menu_estatisticas,
+
+					// Mana
+					{
+						texto: "",
+						x: _x,
+						y: _y + 0.07,
+						desenho: "obj_mana",
+						mana_pego: _mana_pego,
+						mana_objetivo: _mana_objetivo,
+						variacao: TIPO_FONTE.TITULO,
+						color: c_black
+					},
+
+					// WPM
+					{
+						texto: "WPM: " + string(_dados.wpm),
+						x: _x_texto,
+						y: _y_dados,
+						variacao: TIPO_FONTE.SUBTITULO,
+						color: c_black,
+						align: fa_left
+					},
+
+					// Precisão
+					{
+						texto: "Precisão: " + string(_dados.precisao) + "%",
+						x: _x_texto,
+						y: _y_dados + 0.035,
+						variacao: TIPO_FONTE.SUBTITULO,
+						color: c_black,
+						align: fa_left
+					},
+
+					// Palavras
+					{
+						texto: "Palavras",
+						x: _x,
+						y: _y_palavras,
+						variacao: TIPO_FONTE.TITULO,
+						color: c_black
+					},
+
+					// Completas
+					{
+						texto: "Completas: " + string(_dados.palavras_completadas),
+						x: _x_texto,
+						y: _y_palavras + 0.04,
+						variacao: TIPO_FONTE.SUBTITULO,
+						color: c_black,
+						align: fa_left
+					},
+
+					// Erradas
+					{
+						texto: "Erradas: " + string(_dados.palavras_erradas),
+						x: _x_texto,
+						y: _y_palavras + 0.075,
+						variacao: TIPO_FONTE.SUBTITULO,
+						color: c_black,
+						align: fa_left
+					}
+				);
+
+			} else {
+
+				ds_list_add(info_menu_estatisticas, {
+					texto: "Fase não completa",
+					x: _x,
+					y: _y + 0.13,
+					variacao: TIPO_FONTE.SUBTITULO,
+					color: c_black
+				});
+			}
+		} else {
+
+			ds_list_add(info_menu_estatisticas, {
+				texto: "Fase não completa",
+				x: _x,
+				y: _y + 0.13,
+				variacao: TIPO_FONTE.SUBTITULO,
+				color: c_black
+			});
+		}
+	}
+
+	// =========================================
+    // RESULTADO GERAL
+    // =========================================
+
+    var _resultado = scr_calcular_resultado_estatisticas(_estatisticas);
+
+    // Título
+    ds_list_add(info_menu_estatisticas, {
+        texto: "RESULTADO",
+        x: 0.87,
+        y: 0.49,
+        variacao: TIPO_FONTE.TITULO,
+        color: c_black
+    });
+
+    if (_resultado.disponivel)
+    {
+        var _wpm = _resultado.delta_wpm;
+        var _precisao = _resultado.delta_precisao;
+
+        var _sinal_wpm = _wpm > 0 ? "+" : "";
+        var _sinal_precisao = _precisao > 0 ? "+" : "";
+
+        ds_list_add(info_menu_estatisticas,
+
+            {
+                texto: _resultado.resultado,
+                x: 0.87,
+                y: 0.56,
+                variacao: TIPO_FONTE.SUBTITULO,
+                color: c_black
+            },
+
+            {
+                texto: "WPM: " + _sinal_wpm + string_format(_wpm, 1, 1),
+                x: 0.87,
+                y: 0.61,
+                variacao: TIPO_FONTE.SUBTITULO,
+                color: c_black
+            },
+
+            {
+                texto: "Precisão: " + _sinal_precisao + string_format(_precisao, 1, 1) + "pp",
+                x: 0.87,
+                y: 0.65,
+                variacao: TIPO_FONTE.SUBTITULO,
+                color: c_black
+            },
+
+            {
+                texto: "Fases: " + string(_resultado.fases),
+                x: 0.87,
+                y: 0.70,
+                variacao: TIPO_FONTE.SUBTITULO,
+                color: c_black
+            }
+        );
+    }
+    else
+    {
+        ds_list_add(info_menu_estatisticas, {
+            texto: "Conclua mais fases",
+            x: 0.87,
+            y: 0.61,
+            variacao: TIPO_FONTE.SUBTITULO,
+            color: c_black
+        });
+    }
+
+	// Voltar
+	ds_list_add(info_menu_estatisticas, {
+		texto: "Voltar",
+		variacao: TIPO_FONTE.ACAO,
+		x: 0.5,
+		y: 0.84,
+		acao: "Voltar"
+	});
+}
+
+
+function scr_calcular_resultado_estatisticas(_estatisticas)
+{
+    var _wpm_inicio = 0;
+    var _precisao_inicio = 0;
+
+    var _wpm_recente = 0;
+    var _precisao_recente = 0;
+
+    var _fases_completas = [];
+
+    // Somente as 10 fases normais.
+    // A fase bônus fica de fora.
+    for (var i = 0; i < 10; i++)
+    {
+        var _dados = _estatisticas[i];
+
+        if (_dados.fase_completa)
+        {
+            array_push(_fases_completas, {
+                wpm: _dados.wpm,
+                precisao: _dados.precisao
+            });
+        }
+    }
+
+    var _total = array_length(_fases_completas);
+
+    // Ainda não existe informação suficiente
+    if (_total < 2)
+    {
+        return {
+            disponivel: false,
+            fases: _total
+        };
+    }
+
+    // Divide as fases em dois grupos
+    var _divisao = floor(_total / 2);
+
+    var _wpm_antigo = 0;
+    var _precisao_antiga = 0;
+
+    var _wpm_novo = 0;
+    var _precisao_nova = 0;
+
+    // Grupo inicial
+    for (var i = 0; i < _divisao; i++)
+    {
+        _wpm_antigo += _fases_completas[i].wpm;
+        _precisao_antiga += _fases_completas[i].precisao;
+    }
+
+    // Grupo recente
+    for (var i = _divisao; i < _total; i++)
+    {
+        _wpm_novo += _fases_completas[i].wpm;
+        _precisao_nova += _fases_completas[i].precisao;
+    }
+
+    var _qtd_inicial = _divisao;
+    var _qtd_recente = _total - _divisao;
+
+    // Médias
+    _wpm_inicio = _wpm_antigo / _qtd_inicial;
+    _precisao_inicio = _precisao_antiga / _qtd_inicial;
+
+    _wpm_recente = _wpm_novo / _qtd_recente;
+    _precisao_recente = _precisao_nova / _qtd_recente;
+
+    // Diferenças
+    var _delta_wpm = _wpm_recente - _wpm_inicio;
+    var _delta_precisao = _precisao_recente - _precisao_inicio;
+
+    // Resultado geral
+    var _resultado = "Desempenho estável";
+
+    if (_delta_wpm > 0 && _delta_precisao >= 0)
+    {
+        _resultado = "Evolução positiva!";
+    }
+    else if (_delta_precisao > 0 && _delta_wpm >= 0)
+    {
+        _resultado = "Evolução positiva!";
+    }
+    else if (_delta_wpm < 0 && _delta_precisao < 0)
+    {
+        _resultado = "Continue tentando!";
+    }
+    else if (_delta_wpm != 0 || _delta_precisao != 0)
+    {
+        _resultado = "Evolução mista";
+    }
+
+    return {
+        disponivel: true,
+
+        fases: _total,
+
+        wpm_inicio: _wpm_inicio,
+        wpm_recente: _wpm_recente,
+
+        precisao_inicio: _precisao_inicio,
+        precisao_recente: _precisao_recente,
+
+        delta_wpm: _delta_wpm,
+        delta_precisao: _delta_precisao,
+
+        resultado: _resultado
+    };
 }

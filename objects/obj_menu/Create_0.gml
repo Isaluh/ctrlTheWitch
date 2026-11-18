@@ -719,30 +719,99 @@ for (var j = 0; j < ds_list_size(info_menu_ajustes); j++) {
 
 
 info_menu_estatisticas = ds_list_create()
-ds_list_add(info_menu_estatisticas,
-	{texto: "Fase 01", x: 0.14, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black},
-	{texto: "", x: 0.14, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
-	{texto: "WPM: ", x: 0.08, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
-	{texto: "Precisão: ", x: 0.08, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
-	{texto: "Palavras", x: 0.14, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
-	{texto: "Completas:", x: 0.08, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
-	{texto: "Erradas", x: 0.08, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//ds_list_add(info_menu_estatisticas,
+//	{texto: "Fase 01", x: 0.14, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "", x: 0.14, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.08, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.08, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.14, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.08, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.08, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
 	
-	{texto: "Fase 02", x: 0.29, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 1},
-	{texto: "Fase 03", x: 0.43, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 2},
-	{texto: "Fase 04", x: 0.575, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 3},
-	{texto: "Fase 05", x: 0.72, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 4},
-	{texto: "Fase 06", x: 0.87, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 5},
+//	{texto: "Fase 02", x: 0.29, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 1},
+//	{texto: "", x: 0.29, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.23, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.23, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.29, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.23, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.23, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
 	
-	{texto: "Fase 07", x: 0.14, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 6},
-	{texto: "Fase 08", x: 0.29, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 7},
-	{texto: "Fase 09", x: 0.43, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 8},
-	{texto: "Fase 10", x: 0.575, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 9},
-	{texto: "Fase Bônus", x: 0.72, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 10},
-    {texto: "Resultado", x: 0.87, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Fase 03", x: 0.43, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 2},
+//	{texto: "", x: 0.43, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.37, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.37, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.43, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.37, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.37, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 04", x: 0.575, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 3},
+//	{texto: "", x: 0.575, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.515, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.515, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.575, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.515, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.515, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 05", x: 0.72, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 4},
+//	{texto: "", x: 0.72, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.66, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.66, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.72, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.66, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.66, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 06", x: 0.87, y: 0.14, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 5},
+//	{texto: "", x: 0.87, y: 0.2, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.81, y: 0.25, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.81, y: 0.3, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.87, y: 0.35, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.81, y: 0.4, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.81, y: 0.45, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 07", x: 0.14, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 6},
+//	{texto: "", x: 0.14, y: 0.59, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.08, y: 0.64, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.08, y: 0.69, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.14, y: 0.74, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.08, y: 0.79, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.08, y: 0.84, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 08", x: 0.29, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 7},
+//	{texto: "", x: 0.29, y: 0.59, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.23, y: 0.64, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.23, y: 0.69, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.29, y: 0.74, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.23, y: 0.79, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.23, y: 0.84, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 09", x: 0.43, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 8},
+//	{texto: "", x: 0.43, y: 0.59, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.37, y: 0.64, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.37, y: 0.69, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.43, y: 0.74, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.37, y: 0.79, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.37, y: 0.84, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase 10", x: 0.575, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 9},
+//	{texto: "", x: 0.575, y: 0.59, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.515, y: 0.64, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.515, y: 0.69, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.575, y: 0.74, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.515, y: 0.79, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.515, y: 0.84, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Fase Bônus", x: 0.72, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black, bloqueada: global.fase_maxima == noone || global.fase_maxima < 10},
+//    {texto: "", x: 0.72, y: 0.59, desenho: "obj_mana", variacao: TIPO_FONTE.TITULO, color: c_black}, //mana
+//	{texto: "WPM: ", x: 0.66, y: 0.64, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Precisão: ", x: 0.66, y: 0.69, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Palavras", x: 0.72, y: 0.74, variacao: TIPO_FONTE.TITULO, color: c_black},
+//	{texto: "Completas:", x: 0.66, y: 0.79, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+//	{texto: "Erradas", x: 0.66, y: 0.84, variacao: TIPO_FONTE.SUBTITULO, color: c_black, align: fa_left},
+	
+//	{texto: "Resultado", x: 0.87, y: 0.49, variacao: TIPO_FONTE.TITULO, color: c_black},
 
-    {texto: "Voltar", variacao: TIPO_FONTE.ACAO, x: 0.5, y: 0.83, acao: "Voltar"},
-)
+//    {texto: "Voltar", variacao: TIPO_FONTE.ACAO, x: 0.5, y: 0.83, acao: "Voltar"},
+//)
 
 info_menu_creditos = ds_list_create();
 

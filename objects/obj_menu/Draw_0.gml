@@ -73,39 +73,31 @@ for (var i = 0; i < ds_list_size(lista); i++)
 		
 	if(variable_struct_exists(item, "desenho") && visivel){
 		
-		//var objetivo = global.fases[global.fase_atual].mana_objetivo;
-		//var mana = global.estado_fase.mana_pego;
+		if (global.estado_atual_jogo == ESTADO_JOGO.MENU_ESTATISTICAS && item.desenho == "obj_mana")
+		{
+		    draw_sprite_ext(
+		        spr_mana_obj,
+		        0,
+		        draw_x,
+		        draw_y,
+		        0.08,
+		        0.1,
+		        0,
+		        c_white,
+		        1
+		    );
 
-		//if (mana == 0)
-		//{
-		//	mana = mana_visual;
-		//}
+		    var _mana_pego = item.mana_pego;
+		    var _mana_objetivo = item.mana_objetivo;
 
-		//mana = clamp(mana, 0, objetivo);
-	
-		if (global.estado_atual_jogo = ESTADO_JOGO.MENU_ESTATISTICAS && item.desenho == "obj_mana")
-        {	   
-
-			draw_sprite_ext(
-				spr_mana_obj,
-				0,
-				draw_x,
-				draw_y,
-				0.08,
-				0.1,
-				0,
-				c_white,
-				1
-			);
-				
-			scr_gerar_fonte(
-	            string("0") + "/" + string("0"),
-	            draw_x + 12,
-	            draw_y - 10,
-				TIPO_FONTE.SUBTITULO,
-				c_black
-	        );
-        }
+		    scr_gerar_fonte(
+		        string(_mana_pego) + "/" + string(_mana_objetivo),
+		        draw_x + 12,
+		        draw_y - 10,
+		        TIPO_FONTE.SUBTITULO,
+		        c_black
+		    );
+		}
 		else{
 			var escala = 0.07
 			if(item.desenho == spr_logo) escala = 0.13
