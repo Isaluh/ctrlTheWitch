@@ -247,6 +247,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 
 						                if (outro_npc.estado == ESTADO_NPC.ESPERANDO_PEDIDO)
 						                {
+											outro_npc.parada = noone
 						                    outro_npc.estado = ESTADO_NPC.SAINDO;
 						                    outro_npc.tempo.correndo = 0;
 
