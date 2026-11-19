@@ -11,7 +11,7 @@ function ir_para(_inst, _alvo, _aproximado)
         start_x = clamp(start_x, 8, room_width - 8);
         start_y = clamp(start_y, 8, room_height - 8);
 
-        show_debug_message("AVISO: instância fora do room, posição corrigida para pathfinding");
+        //show_debug_message("AVISO: instância fora do room, posição corrigida para pathfinding");
     }
 
     // Destino
@@ -46,7 +46,7 @@ function ir_para(_inst, _alvo, _aproximado)
     if (reta_livre)
     {
 		
-		show_debug_message("INDO DE LINHA RETA")
+		//show_debug_message("INDO DE LINHA RETA")
         path_clear_points(path);
 
         path_add_point(path, start_x, start_y, 100);
@@ -67,7 +67,7 @@ function ir_para(_inst, _alvo, _aproximado)
 
 
     // 2. TEM COLISÃO -> USA O MP_GRID
-	show_debug_message("INDO DE COLISIONS")
+	//show_debug_message("INDO DE COLISIONS")
     mp_grid_clear_all(grid);
     mp_grid_add_instances(grid, obj_colisao, false);
 
@@ -113,9 +113,9 @@ function ir_para(_inst, _alvo, _aproximado)
     // 3. SE FALHOU, LIBERA MAIS AO REDOR E TENTA NOVAMENTE
     if (!ok)
     {
-        show_debug_message(
-            "PATH FAIL: aumentando área liberada"
-        );
+        //show_debug_message(
+        //    "PATH FAIL: aumentando área liberada"
+        //);
 
         for (var xx = -4; xx <= 4; xx++)
         {
@@ -152,11 +152,11 @@ function ir_para(_inst, _alvo, _aproximado)
     // 5. NÃO ENCONTROU CAMINHO
     if (!ok)
     {
-        show_debug_message(
-            "PATH FAIL DEFINITIVO: "
-            + object_get_name(_inst.object_index)
-            + " não encontrou caminho"
-        );
+        //show_debug_message(
+        //    "PATH FAIL DEFINITIVO: "
+        //    + object_get_name(_inst.object_index)
+        //    + " não encontrou caminho"
+        //);
 
         _inst.seguindo = false;
 

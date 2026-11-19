@@ -18,5 +18,5 @@ function scr_load_geral()
 
     ini_close();
 
-    show_debug_message("Load feito (INI)!");
+    //show_debug_message("Load feito (INI)!");
 }

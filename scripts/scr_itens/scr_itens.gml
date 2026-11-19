@@ -39,7 +39,7 @@ function scr_itens(_tipo)
             return { tipo: _tipo, sprite: spr_vela, valor: 7 };
     }
 
-    show_debug_message("Item inválido: " + string(_tipo));
+    //show_debug_message("Item inválido: " + string(_tipo));
     return undefined;
 }
 
@@ -53,6 +53,6 @@ function scr_itens_extras(_tipo)
             return { tipo: _tipo, sprite: spr_caldeirao, valor: 0 };
     }
 
-    show_debug_message("Item inválido: " + string(_tipo));
+    //show_debug_message("Item inválido: " + string(_tipo));
     return undefined;
 }

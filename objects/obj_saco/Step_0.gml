@@ -6,12 +6,12 @@ if (!melhoria_verificada)
     {
         if (variante_melhoria == "SACO2")
         {
-			show_debug_message("temos 1")
+			//show_debug_message("temos 1")
 			
             if (verificar_melhoria(TIPO_MELHORIAS.PACOTE))
             {
 				
-				show_debug_message("TEM SIM A MELHORIA")
+				//show_debug_message("TEM SIM A MELHORIA")
 				
                 if (global.fase_atual >= 3)
                 {
@@ -114,7 +114,7 @@ function fazer_acao(){
 
 function opcoes(alvo){
 	
-	show_debug_message("estou em opcoes com alvo em: " + string(alvo))
+	//show_debug_message("estou em opcoes com alvo em: " + string(alvo))
 	
 	switch(alvo){
 		case "Empacotar":
@@ -156,7 +156,7 @@ function opcoes(alvo){
 	}
 					
     var numero = real(alvo);
-	show_debug_message("numero slot selecionado: " + string(numero))
+	//show_debug_message("numero slot selecionado: " + string(numero))
 
     if (numero < 1 || numero > global.slots)
         return;
@@ -166,7 +166,7 @@ function opcoes(alvo){
 
     if (indice >= ds_list_size(global.inventario) || item.variante == TIPO_EXTRA_ITEM.SACO)
     {
-        show_debug_message("slot vazio ou item é um saco -> bloqueado");
+        //show_debug_message("slot vazio ou item é um saco -> bloqueado");
         return;
     }
 
@@ -187,30 +187,30 @@ function opcoes(alvo){
 
 	    if (array_length(itens_selecionados) >= limite_itens)
 	    {
-	        show_debug_message(
-	            "Limite de itens atingido: " +
-	            string(limite_itens)
-	        );
+	        //show_debug_message(
+	        //    "Limite de itens atingido: " +
+	        //    string(limite_itens)
+	        //);
 
 	        return;
 	    }
 
 	    array_push(itens_selecionados, numero);
 
-	    show_debug_message(
-	        "Tamanho selecionado: " +
-	        string(array_length(itens_selecionados)) +
-	        "/" +
-	        string(limite_itens)
-	    );
+	    //show_debug_message(
+	    //    "Tamanho selecionado: " +
+	    //    string(array_length(itens_selecionados)) +
+	    //    "/" +
+	    //    string(limite_itens)
+	    //);
 	}
 	else
 	{
 	    array_delete(itens_selecionados, pos, 1);
 
-	    show_debug_message(
-	        "Item removido. Tamanho selecionado: " +
-	        string(array_length(itens_selecionados))
-	    );
+	    //show_debug_message(
+	    //    "Item removido. Tamanho selecionado: " +
+	    //    string(array_length(itens_selecionados))
+	    //);
 	}
 }

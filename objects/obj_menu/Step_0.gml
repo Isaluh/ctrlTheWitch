@@ -1,19 +1,19 @@
 function menu_ir_para(alvo){
-	show_debug_message("dentro de menu ir para " + string(alvo))
+	//show_debug_message("dentro de menu ir para " + string(alvo))
 	switch(global.estado_atual_jogo){
 		case ESTADO_JOGO.MENU:
 			switch (alvo){
 				case "Novo" :
 					if(global.fase_maxima > 0){
 						apagar_progresso = true
-						show_debug_message("Deseja apagar e começar tudo dnv?")
+						//show_debug_message("Deseja apagar e começar tudo dnv?")
 					}
 					else{
 						apagar_progresso = false
 						global.estado_atual_jogo = ESTADO_JOGO.INICIO_FASE
 						room_goto(rm_fase)
 						scr_iniciar_fase(global.fase_atual)
-						show_debug_message("exibir room de fase (model de reiniciar o progresso)");
+						//show_debug_message("exibir room de fase (model de reiniciar o progresso)");
 					}
 				break
 				case "Cancelar" :
@@ -43,7 +43,7 @@ function menu_ir_para(alvo){
 						{texto: "Sair", variacao: TIPO_FONTE.ACAO, x: 0.88, y: 0.78, acao: "Sair"},
 					)
 
-				    show_debug_message("Progresso apagado.");
+				    //show_debug_message("Progresso apagado.");
 				break
 				case "Continuar" :			
 					global.compra = true
@@ -51,10 +51,10 @@ function menu_ir_para(alvo){
 					global.fase_atual = global.fase_maxima  
 					
 					scr_iniciar_fase(global.fase_atual)
-					show_debug_message("exibir room de fase continuada de onde parou (save) no estado compra");
+					//show_debug_message("exibir room de fase continuada de onde parou (save) no estado compra");
 				break
 				case "Fases" :
-					show_debug_message("exibir room de fases");
+					//show_debug_message("exibir room de fases");
 					room_goto(rm_fases)
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_FASES
 				break
@@ -67,7 +67,7 @@ function menu_ir_para(alvo){
 				case "Ajustes" :
 					room_goto(rm_ajustes)
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_AJUSTES
-					show_debug_message("exibir room de ajustes");
+					//show_debug_message("exibir room de ajustes");
 				break
 				case "Guia":
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_GUIA;
@@ -79,7 +79,7 @@ function menu_ir_para(alvo){
 					ds_list_clear(global.palavras_validas);
 					global.estado_atual_jogo = ESTADO_JOGO.MENU_CREDITOS;
 					room_goto(rm_creditos);
-					show_debug_message("exibir room de creditos");
+					//show_debug_message("exibir room de creditos");
 				break;
 				case "Sair" :
 					//salvar jogo
@@ -113,7 +113,7 @@ function menu_ir_para(alvo){
 			        // 👉 FASE
 			        acao_vinculada = item.acao;
 					if(item.acao == "Bônus") acao_vinculada = 11
-					show_debug_message("vinculou fase? " + string(acao_vinculada))
+					//show_debug_message("vinculou fase? " + string(acao_vinculada))
 
 			        // mostrar botão enter
 			        var enter = menu_encontrar_por_acao(info_menu_fases, "enter");
@@ -261,7 +261,7 @@ function menu_ir_para(alvo){
 					if (item.acao == "principal")
 					{
 						global.fonte = fnt_primaria;
-						show_debug_message(string(global.fonte));
+						//show_debug_message(string(global.fonte));
 
 						item.bloqueada = true;
 
@@ -273,7 +273,7 @@ function menu_ir_para(alvo){
 				    if (item.acao == "secundária")
 					{
 					    global.fonte = fnt_secundaria;
-					    show_debug_message(string(global.fonte));
+					    //show_debug_message(string(global.fonte));
 
 					    item.bloqueada = true;
 
@@ -580,7 +580,9 @@ function popular_menu_estatisticas() {
 		}
 	}
 
-	// =========================================
+	
+    
+    // =========================================
     // RESULTADO GERAL
     // =========================================
 
@@ -597,45 +599,62 @@ function popular_menu_estatisticas() {
 
     if (_resultado.disponivel)
     {
-        var _wpm = _resultado.delta_wpm;
-        var _precisao = _resultado.delta_precisao;
-
-        var _sinal_wpm = _wpm > 0 ? "+" : "";
-        var _sinal_precisao = _precisao > 0 ? "+" : "";
-
         ds_list_add(info_menu_estatisticas,
 
+            // Nota
             {
-                texto: _resultado.resultado,
+                texto: _resultado.nota,
                 x: 0.87,
-                y: 0.56,
+                y: 0.54,
+                variacao: TIPO_FONTE.TITULO,
+                color: c_black
+            },
+
+            // Descrição
+            {
+                texto: _resultado.descricao,
+                x: 0.87,
+                y: 0.58,
                 variacao: TIPO_FONTE.SUBTITULO,
                 color: c_black
             },
 
+            // Pontuação
             {
-                texto: "WPM: " + _sinal_wpm + string_format(_wpm, 1, 1),
+                texto: "Pontuação: " + string_format(_resultado.pontuacao, 1, 1),
                 x: 0.87,
-                y: 0.61,
+                y: 0.62,
                 variacao: TIPO_FONTE.SUBTITULO,
                 color: c_black
             },
 
+            // WPM
             {
-                texto: "Precisão: " + _sinal_precisao + string_format(_precisao, 1, 1) + "pp",
+                texto: "WPM: " + string_format(_resultado.wpm_medio, 1, 1),
                 x: 0.87,
-                y: 0.65,
+                y: 0.66,
                 variacao: TIPO_FONTE.SUBTITULO,
                 color: c_black
             },
 
+            // Precisão
             {
-                texto: "Fases: " + string(_resultado.fases),
+                texto: "Precisão: " + string_format(_resultado.precisao_media, 1, 1) + "%",
                 x: 0.87,
                 y: 0.70,
                 variacao: TIPO_FONTE.SUBTITULO,
                 color: c_black
+            },
+
+            // Palavras erradas
+            {
+                texto: "Erradas: " + string(_resultado.palavras_erradas),
+                x: 0.87,
+                y: 0.74,
+                variacao: TIPO_FONTE.SUBTITULO,
+                color: c_black
             }
+
         );
     }
     else
@@ -662,33 +681,37 @@ function popular_menu_estatisticas() {
 
 function scr_calcular_resultado_estatisticas(_estatisticas)
 {
-    var _wpm_inicio = 0;
-    var _precisao_inicio = 0;
-
-    var _wpm_recente = 0;
-    var _precisao_recente = 0;
-
     var _fases_completas = [];
 
-    // Somente as 10 fases normais.
-    // A fase bônus fica de fora.
-    for (var i = 0; i < 10; i++)
+    var _total_corretas = 0;
+    var _total_erradas = 0;
+
+    // COLETAR FASES
+    for (var i = 0; i < 11; i++)
     {
         var _dados = _estatisticas[i];
 
         if (_dados.fase_completa)
         {
-            array_push(_fases_completas, {
-                wpm: _dados.wpm,
-                precisao: _dados.precisao
-            });
+            var _peso = _dados.palavras_completadas;
+
+            if (_peso > 0)
+            {
+                array_push(_fases_completas, {
+                    wpm: _dados.wpm,
+                    precisao: _dados.precisao,
+                    peso: _peso
+                });
+
+                _total_corretas += _dados.palavras_completadas;
+                _total_erradas += _dados.palavras_erradas;
+            }
         }
     }
 
     var _total = array_length(_fases_completas);
 
-    // Ainda não existe informação suficiente
-    if (_total < 2)
+    if (_total < 1)
     {
         return {
             disponivel: false,
@@ -696,77 +719,178 @@ function scr_calcular_resultado_estatisticas(_estatisticas)
         };
     }
 
-    // Divide as fases em dois grupos
-    var _divisao = floor(_total / 2);
+    // MÉDIAS GERAIS PONDERADAS
+    var _soma_wpm = 0;
+    var _soma_precisao = 0;
+    var _soma_pesos = 0;
 
-    var _wpm_antigo = 0;
-    var _precisao_antiga = 0;
-
-    var _wpm_novo = 0;
-    var _precisao_nova = 0;
-
-    // Grupo inicial
-    for (var i = 0; i < _divisao; i++)
+    for (var i = 0; i < _total; i++)
     {
-        _wpm_antigo += _fases_completas[i].wpm;
-        _precisao_antiga += _fases_completas[i].precisao;
+        var _fase = _fases_completas[i];
+
+        _soma_wpm += _fase.wpm * _fase.peso;
+        _soma_precisao += _fase.precisao * _fase.peso;
+        _soma_pesos += _fase.peso;
     }
 
-    // Grupo recente
-    for (var i = _divisao; i < _total; i++)
+    var _wpm_medio = _soma_wpm / _soma_pesos;
+    var _precisao_media = _soma_precisao / _soma_pesos;
+
+    // NOTA GERAL
+    var _nota_wpm = clamp(
+        ((_wpm_medio - 20) / 130) * 100,
+        0,
+        100
+    );
+
+    var _nota_precisao = clamp(
+        _precisao_media,
+        0,
+        100
+    );
+
+    var _pontuacao =
+        (_nota_wpm * 0.50) +
+        (_nota_precisao * 0.50);
+
+    // CLASSIFICAÇÃO
+    var _nota = "F";
+    var _descricao = "Precisa melhorar!";
+
+    if (_pontuacao >= 97)
     {
-        _wpm_novo += _fases_completas[i].wpm;
-        _precisao_nova += _fases_completas[i].precisao;
+        _nota = "A+";
+        _descricao = "Extraordinário!";
+    }
+    else if (_pontuacao >= 90)
+    {
+        _nota = "A";
+        _descricao = "Excelente!";
+    }
+    else if (_pontuacao >= 80)
+    {
+        _nota = "B";
+        _descricao = "Muito bom!";
+    }
+    else if (_pontuacao >= 70)
+    {
+        _nota = "C";
+        _descricao = "Bom!";
+    }
+    else if (_pontuacao >= 60)
+    {
+        _nota = "D";
+        _descricao = "Regular!";
     }
 
-    var _qtd_inicial = _divisao;
-    var _qtd_recente = _total - _divisao;
-
-    // Médias
-    _wpm_inicio = _wpm_antigo / _qtd_inicial;
-    _precisao_inicio = _precisao_antiga / _qtd_inicial;
-
-    _wpm_recente = _wpm_novo / _qtd_recente;
-    _precisao_recente = _precisao_nova / _qtd_recente;
-
-    // Diferenças
-    var _delta_wpm = _wpm_recente - _wpm_inicio;
-    var _delta_precisao = _precisao_recente - _precisao_inicio;
-
-    // Resultado geral
+    // EVOLUÇÃO
     var _resultado = "Desempenho estável";
 
-    if (_delta_wpm > 0 && _delta_precisao >= 0)
+    if (_total >= 2)
     {
-        _resultado = "Evolução positiva!";
+        var _divisao = floor(_total / 2);
+
+        var _wpm_antigo = 0;
+        var _precisao_antiga = 0;
+        var _peso_antigo = 0;
+
+        var _wpm_novo = 0;
+        var _precisao_nova = 0;
+        var _peso_novo = 0;
+
+        // Grupo inicial
+        for (var i = 0; i < _divisao; i++)
+        {
+            var _fase = _fases_completas[i];
+
+            _wpm_antigo += _fase.wpm * _fase.peso;
+            _precisao_antiga += _fase.precisao * _fase.peso;
+            _peso_antigo += _fase.peso;
+        }
+
+        // Grupo recente
+        for (var i = _divisao; i < _total; i++)
+        {
+            var _fase = _fases_completas[i];
+
+            _wpm_novo += _fase.wpm * _fase.peso;
+            _precisao_nova += _fase.precisao * _fase.peso;
+            _peso_novo += _fase.peso;
+        }
+
+        var _wpm_inicio = _wpm_antigo / _peso_antigo;
+        var _precisao_inicio = _precisao_antiga / _peso_antigo;
+
+        var _wpm_recente = _wpm_novo / _peso_novo;
+        var _precisao_recente = _precisao_nova / _peso_novo;
+
+        var _delta_wpm = _wpm_recente - _wpm_inicio;
+        var _delta_precisao = _precisao_recente - _precisao_inicio;
+
+        // Margens de tolerância
+        var _wpm_margem = 2;
+        var _precisao_margem = 1;
+
+        var _wpm_subiu = _delta_wpm > _wpm_margem;
+        var _wpm_caiu = _delta_wpm < -_wpm_margem;
+
+        var _precisao_subiu = _delta_precisao > _precisao_margem;
+        var _precisao_caiu = _delta_precisao < -_precisao_margem;
+
+        if (_wpm_subiu && !_precisao_caiu)
+        {
+            _resultado = "Evoluindo!";
+        }
+        else if (_precisao_subiu && !_wpm_caiu)
+        {
+            _resultado = "Evoluindo!";
+        }
+        else if (_wpm_caiu && _precisao_caiu)
+        {
+            _resultado = "Desempenho em queda";
+        }
+        else if (_wpm_caiu || _precisao_caiu)
+        {
+            _resultado = "Desempenho misto";
+        }
+        else if (_wpm_subiu || _precisao_subiu)
+        {
+            _resultado = "Evoluindo!";
+        }
     }
-    else if (_delta_precisao > 0 && _delta_wpm >= 0)
+
+    // FRASE FINAL: NOTA + EVOLUÇÃO
+    if (_total >= 2)
     {
-        _resultado = "Evolução positiva!";
-    }
-    else if (_delta_wpm < 0 && _delta_precisao < 0)
-    {
-        _resultado = "Continue tentando!";
-    }
-    else if (_delta_wpm != 0 || _delta_precisao != 0)
-    {
-        _resultado = "Evolução mista";
+        if (_resultado == "Desempenho em queda")
+        {
+            _descricao = "Pode melhorar!";
+        }
+        else if (_resultado == "Desempenho misto")
+        {
+            _descricao = "Quase lá!";
+        }
+        else if (_resultado == "Evoluindo!")
+        {
+            _descricao = "Em evolução!";
+        }
     }
 
     return {
         disponivel: true,
-
         fases: _total,
 
-        wpm_inicio: _wpm_inicio,
-        wpm_recente: _wpm_recente,
+        nota: _nota,
+        descricao: _descricao,
+        pontuacao: _pontuacao,
 
-        precisao_inicio: _precisao_inicio,
-        precisao_recente: _precisao_recente,
+        wpm_medio: _wpm_medio,
+        precisao_media: _precisao_media,
 
-        delta_wpm: _delta_wpm,
-        delta_precisao: _delta_precisao,
+        palavras_corretas: _total_corretas,
+        palavras_erradas: _total_erradas,
 
         resultado: _resultado
     };
 }
+

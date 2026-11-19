@@ -37,7 +37,7 @@ function scr_load_game(fasecarregar)
 
     ini_close();
 
-    show_debug_message("Load feito (INI)!");
+    //show_debug_message("Load feito (INI)!");
 
     return dadosFase;
 }

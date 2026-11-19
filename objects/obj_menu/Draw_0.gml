@@ -80,7 +80,7 @@ for (var i = 0; i < ds_list_size(lista); i++)
 		        0,
 		        draw_x,
 		        draw_y,
-		        0.08,
+		        0.09,
 		        0.1,
 		        0,
 		        c_white,
@@ -92,7 +92,7 @@ for (var i = 0; i < ds_list_size(lista); i++)
 
 		    scr_gerar_fonte(
 		        string(_mana_pego) + "/" + string(_mana_objetivo),
-		        draw_x + 12,
+		        draw_x + 13,
 		        draw_y - 10,
 		        TIPO_FONTE.SUBTITULO,
 		        c_black

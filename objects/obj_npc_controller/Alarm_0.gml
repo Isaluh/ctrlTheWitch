@@ -48,7 +48,7 @@ if (progresso > 0.4 && npc_restantes > 1)
     var chance = lerp(5, fase.npc_spawn_duplo_chance, progresso);
     if (irandom(50) < chance){
 		spawn_duplo = true;
-		show_debug_message("SPAWN DUPLO")
+		//show_debug_message("SPAWN DUPLO")
 	}
         
 }
@@ -99,7 +99,7 @@ if (npc_restantes > 0)
 }
 else
 {
-    show_debug_message("Todos NPCs spawnados!");
+    //show_debug_message("Todos NPCs spawnados!");
 }
 
 // Retorna tipo aleatório de NPC da fase
@@ -237,9 +237,9 @@ function spawn_npc(tipo_spawn, obj_npc, mesa_alvo = undefined)
 
         if (parada == noone && obj_npc == obj_entregador)
         {
-            show_debug_message(
-                "Entregador sem parada. Trocando tipo."
-            );
+            //show_debug_message(
+            //    "Entregador sem parada. Trocando tipo."
+            //);
 
 
             var tipo_substituto =
@@ -270,9 +270,9 @@ function spawn_npc(tipo_spawn, obj_npc, mesa_alvo = undefined)
 
     if (parada == noone)
     {
-        show_debug_message(
-            "Não existe parada disponível."
-        );
+        //show_debug_message(
+        //    "Não existe parada disponível."
+        //);
 
         return;
     }
@@ -328,10 +328,10 @@ function spawn_npc(tipo_spawn, obj_npc, mesa_alvo = undefined)
     npc_vivos++;
 
 
-    show_debug_message(
-        "NPC spawnado: "
-        + string(obj_npc)
-        + " | Restam: "
-        + string(npc_restantes)
-    );
+    //show_debug_message(
+    //    "NPC spawnado: "
+    //    + string(obj_npc)
+    //    + " | Restam: "
+    //    + string(npc_restantes)
+    //);
 }

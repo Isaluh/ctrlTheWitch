@@ -2,9 +2,9 @@ function scr_iniciar_fase(_idx)
 {
 	if (_idx < 0 || _idx >= array_length(global.fases))
     {
-        show_debug_message(
-            "ERRO: índice de fase inválido: " + string(_idx)
-        );
+        //show_debug_message(
+        //    "ERRO: índice de fase inválido: " + string(_idx)
+        //);
         return;
     }
 	
@@ -40,5 +40,5 @@ function scr_iniciar_fase(_idx)
 	    digitacao.stats.precisao = 100;
 	}
 
-    show_debug_message("Iniciando fase " + string(fase.id));
+    //show_debug_message("Iniciando fase " + string(fase.id));
 }

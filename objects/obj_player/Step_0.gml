@@ -8,7 +8,7 @@ if (global.estado_atual_jogo == ESTADO_JOGO.FASE)
     {
         tempo_gorjeta--;
 
-        show_debug_message("TEMPO GORJETA: " + string(tempo_gorjeta));
+        //show_debug_message("TEMPO GORJETA: " + string(tempo_gorjeta));
     }
     else
     {
@@ -76,7 +76,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	            // Se for NPC → entrega itens
 				if (alvo_atual.object_index == obj_parada)
 				{
-					show_debug_message("sim entra na parada")
+					//show_debug_message("sim entra na parada")
 					if (alvo_atual.npcAtual == noone)
 					{
 						if (array_length(alvo_atual.subParadas) > 0)
@@ -220,7 +220,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 
 						if (array_length(p) == 0)
 						{
-						    show_debug_message("pedido completo");
+						    //show_debug_message("pedido completo");
 
 						    // Se for mesa, os outros NPCs começam a sair
 						    if (alvo_atual.parada.ehAssento)
@@ -250,7 +250,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 						                    outro_npc.estado = ESTADO_NPC.SAINDO;
 						                    outro_npc.tempo.correndo = 0;
 
-						                    show_debug_message("Outro NPC da mesa vai embora");
+						                    //show_debug_message("Outro NPC da mesa vai embora");
 						                }
 						            }
 						        }
@@ -279,7 +279,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 							}
 						}
 
-	                    show_debug_message("entregou itens pro NPC");
+	                    //show_debug_message("entregou itens pro NPC");
 	                }          
 	            }
 				else
@@ -305,12 +305,12 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 											if (global.gorjeta)
 											{
 												other.sorteio = choose(3, 5, 10, 15);
-												show_debug_message("SORTEADO: " + string(other.sorteio))
+												//show_debug_message("SORTEADO: " + string(other.sorteio))
 												other.tempo_gorjeta = 30;
-												show_debug_message("TEMPO GORJETA: " + string(other.tempo_gorjeta))
-												show_debug_message("VALOR ANTES: " + string(valor))
+												//show_debug_message("TEMPO GORJETA: " + string(other.tempo_gorjeta))
+												//show_debug_message("VALOR ANTES: " + string(valor))
 												valor += other.sorteio; 
-												show_debug_message("VALOR DEPOIS: " + string(valor))
+												//show_debug_message("VALOR DEPOIS: " + string(valor))
 												scr_tocar_sfx(snd_gorjeta)
 											}
 
@@ -318,7 +318,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 					                        global.estado_fase.mana_pego += valor;
 
 					                        // Debug
-					                        show_debug_message("NPC pagou: " + string(valor));
+					                        //show_debug_message("NPC pagou: " + string(valor));
 
 					                        // Zera valor
 					                        npc.valor = 0;
@@ -332,7 +332,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 					                // Limpa a lista da caixa
 					                ds_list_clear(npcs_chegos);
 					        }
-					   show_debug_message("Mana total: " + string(global.estado_fase.mana_pego));
+					   //show_debug_message("Mana total: " + string(global.estado_fase.mana_pego));
 					}
 					else{
 						
@@ -340,7 +340,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 						//abrir minigame -> se sucesso, adiciona ao inventario ou faz outra coisa
 						if(alvo_atual.tipo_interacao == TIPO_INTERACAO.ITEM){
 							if(alvo_atual.minigame != noone){
-								show_debug_message(alvo_atual)
+								//show_debug_message(alvo_atual)
 								alvo_pro_sucesso = alvo_atual
 								switch(alvo_atual.minigame){
 									case MINIGAME_TIPO.AMULETO:
@@ -436,7 +436,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 	    }
 	    else
 	    {
-			show_debug_message("saiu da lista")
+			//show_debug_message("saiu da lista")
 	        // Se o alvo não existir mais, remove da lista para evitar travar
 	        ds_list_delete(alvos_lista, 0);
 	    }
@@ -452,7 +452,7 @@ if(global.estado_atual_jogo == ESTADO_JOGO.FASE){
 // ===============================
 function adicionar_alvo(novo_alvo)
 {
-    show_debug_message("adicionando alvo: " + object_get_name(novo_alvo.object_index));
+    //show_debug_message("adicionando alvo: " + object_get_name(novo_alvo.object_index));
     ds_list_add(alvos_lista, novo_alvo);
 }
 

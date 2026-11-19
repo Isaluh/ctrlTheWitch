@@ -99,7 +99,7 @@ function add_melhoria(alvo){
 	}
 	else if(alvo == "Comprar"){
 		global.mana_compra = global.mana_compra - janela_melhoria.custo
-		show_debug_message(global.mana_compra)
+		//show_debug_message(global.mana_compra)
 		acao_melhoria(janela_melhoria.nome)
 		janela_melhoria = noone
 		
@@ -150,7 +150,7 @@ function acao_melhoria(alvo){
 			ini_write_real("Geral", "slots", global.slots);
 			ini_write_real("Geral", "mana_compra", global.mana_compra);
 			ini_close();
-			show_debug_message(global.slots)
+			//show_debug_message(global.slots)
 			break;
 		case "Caldeirão":
 		
@@ -185,10 +185,10 @@ function acao_melhoria(alvo){
 		    }
 			break;
 		case "Pacote":
-			show_debug_message("dentro de pacote")
+			//show_debug_message("dentro de pacote")
 		    if (!obj_interacao.verificar_melhoria(TIPO_MELHORIAS.PACOTE))
 		    {
-				show_debug_message("adicionando pacote")
+				//show_debug_message("adicionando pacote")
 				
 		        // Registra melhoria
 		        array_push(global.melhorias_tipos, TIPO_MELHORIAS.PACOTE);

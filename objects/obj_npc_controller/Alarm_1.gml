@@ -16,9 +16,9 @@ var chance = clamp(10 + (global.fase_atual - 3) * 8, 10, 80);
 var ran = irandom(30) //ver sobre a chance do morcego
 var tem_mana = global.estado_fase.mana_pego >= 10;
 
-show_debug_message("chance: " + string(chance))
-show_debug_message("num random: " + string(ran))
-show_debug_message("tem mana? " + string(tem_mana))
+//show_debug_message("chance: " + string(chance))
+//show_debug_message("num random: " + string(ran))
+//show_debug_message("tem mana? " + string(tem_mana))
 
 if (ran < chance && tem_mana)
 {

@@ -14,7 +14,15 @@ function scr_finalizar_fase()
     // Carrega o melhor resultado anterior dessa fase
     var dados_anteriores = scr_load_game(fase.id);
 
-    var mana_anterior = dados_anteriores.mana_ganha;
+    var mana_anterior = 0;
+
+	if (is_struct(dados_anteriores))
+	{
+		if (variable_struct_exists(dados_anteriores, "mana_ganha"))
+		{
+		    mana_anterior = dados_anteriores.mana_ganha;
+		}
+	}
 
     // Calcula somente a diferença
     var diferenca_mana = max(0, mana_ganha - mana_anterior);
@@ -73,11 +81,11 @@ function scr_finalizar_fase()
         max(1, digitacao.stats.total_teclas)) * 100
     );
 
-    show_debug_message("WPM FINAL: " + string(estado.wpm));
-    show_debug_message("PRECISAO: " + string(estado.precisao));
-    show_debug_message("Mana da tentativa: " + string(mana_ganha));
-    show_debug_message("Mana anterior: " + string(mana_anterior));
-    show_debug_message("Mana adicionada: " + string(diferenca_mana));
+    //show_debug_message("WPM FINAL: " + string(estado.wpm));
+    //show_debug_message("PRECISAO: " + string(estado.precisao));
+    //show_debug_message("Mana da tentativa: " + string(mana_ganha));
+    //show_debug_message("Mana anterior: " + string(mana_anterior));
+    //show_debug_message("Mana adicionada: " + string(diferenca_mana));
 
     scr_save_game(fase.id, estado);
     scr_montar_info_fim_fase();

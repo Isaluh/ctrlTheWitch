@@ -73,6 +73,11 @@ menu_guia = [
         acao: "Teclas"
     },
 	{
+        texto: "Desempenho",
+        variacao: TIPO_FONTE.ACAO,
+        acao: "Desempenho"
+    },
+	{
         texto: "INTERAÇÕES",
         variacao: TIPO_FONTE.TITULO,
     },
@@ -363,6 +368,12 @@ menu_guia_conteudo = {
             "Indica o estado da tecla Caps Lock durante a digitação.",
             "Tab:",
             "Quando o jogador quiser descartar um item do inventário, basta pressionar a tecla Tab junto com o número correspondente ao slot em que o item está armazenado."
+        ]
+    },
+	
+	Desempenho: {
+        conteudo: [
+            "Na aba de \"Estatísticas\", disponível no menu, é possível acompanhar o desempenho individual de cada fase, visualizando informações como velocidade de digitação (WPM), precisão, palavras completadas e erros cometidos. Ao final, é apresentado um resultado geral, calculado por meio de médias ponderadas pela quantidade de palavras completadas, considerando velocidade e precisão para definir uma classificação de desempenho."
         ]
     },
 	

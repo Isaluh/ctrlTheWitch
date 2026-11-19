@@ -18,7 +18,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 	        {
 	           if (seguindo && path_index == -1)
 			    {
-					show_debug_message("npc chegou na parada ")
+					//show_debug_message("npc chegou na parada ")
 			        speed = 0;
 			        hspeed = 0;
 			        vspeed = 0;
@@ -27,7 +27,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 			    }
 			    else if (!seguindo)
 			    {
-			        show_debug_message("encontrando caminho")
+			        //show_debug_message("encontrando caminho")
 			        obj_path_controller.ir_para(id, p, false);
 			    }
 	        }
@@ -52,12 +52,12 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 			        var item = par.pedido.itens[i];
 			        valor_total += item.valor;
 
-			        show_debug_message("Item: " + string(item.sprite) + " | valor: " + string(item.valor));
+			        //show_debug_message("Item: " + string(item.sprite) + " | valor: " + string(item.valor));
 			    }
 
 			    valor = valor_total;
 
-			    show_debug_message("Total: " + string(valor_total));
+			    //show_debug_message("Total: " + string(valor_total));
 			}
 			
 			var dec_por_frame = 0.1;
@@ -126,7 +126,7 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 
 		            estado = ESTADO_NPC.PAGANDO;
 
-		            show_debug_message("NPC chegou na caixa");
+		            //show_debug_message("NPC chegou na caixa");
 
 		            with (obj_parada_caixa)
 		            {
@@ -239,7 +239,7 @@ function verificar_pedido_inventario()
 		p = parada.paradaPai
 	}
 	
-	show_debug_message("verificando pedidos")
+	//show_debug_message("verificando pedidos")
     var desbloqueia = false;
 	var eh_entregador = (variante == TIPO_NPC.HUMANO_ENTREGADOR);
 

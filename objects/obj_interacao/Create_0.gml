@@ -7,7 +7,7 @@ tamanho_sobreposicao_bancada = 15
 
 function atualizar_visibilidade_itens()
 {
-	show_debug_message("vendo visibilidade de itens")
+	//show_debug_message("vendo visibilidade de itens")
     var fase = global.fases[global.fase_atual];
 
     visivel = array_contains(fase.itens_tipos, variante);
@@ -23,7 +23,7 @@ function atualizar_visibilidade_itens()
 
 function atualizar_visibilidade_itens_extra()
 {
-	show_debug_message("vendo visibilidade de itens extra")
+	//show_debug_message("vendo visibilidade de itens extra")
     var fase = global.fases[global.fase_atual];
 	
 	visivel = array_contains(fase.itens_extras_tipos, variante);

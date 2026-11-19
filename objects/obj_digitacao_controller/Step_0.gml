@@ -21,7 +21,7 @@ if (keyboard_check_pressed(vk_backspace))
     global.alvo = noone;
 	ds_list_clear(global.palavras_validas);
 	stats.iniciou = false;
-	show_debug_message("RESET"); 
+	//show_debug_message("RESET"); 
     exit;
 }
 
@@ -56,7 +56,7 @@ if (global.alvo == noone)
             with (obj_menu)
 	        {	
 				if(apagar_progresso == true){
-					show_debug_message("em apagar progresso aberto")
+					//show_debug_message("em apagar progresso aberto")
 					passar_por_lista(info_jogo_progresso, tentativa, lista_teste)
 				}
 				else{
@@ -116,7 +116,7 @@ if (global.alvo == noone)
 				if(tipo_interacao == TIPO_INTERACAO.ITEM){
 					if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
 			        {
-						show_debug_message("entrou interacao: " + string(palavra.texto))
+						//show_debug_message("entrou interacao: " + string(palavra.texto))
 						if (!completo && !palavra.bloqueada)
 				        {
 				            ds_list_add(lista_teste, id);
@@ -127,11 +127,11 @@ if (global.alvo == noone)
 			
             with (obj_parada)
 		    {
-				show_debug_message(palavra.texto)
-				show_debug_message(tentativa)
+				//show_debug_message(palavra.texto)
+				//show_debug_message(tentativa)
 		        if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
 		        {
-					show_debug_message("entrou parada: " + string(palavra.texto))
+					//show_debug_message("entrou parada: " + string(palavra.texto))
 					if (!completo && !palavra.bloqueada)
 			        {
 			            ds_list_add(lista_teste, id);
@@ -142,11 +142,11 @@ if (global.alvo == noone)
 			if(instance_exists(obj_morcego)) {
 				with (obj_morcego)
 			    {
-					show_debug_message(palavra.texto)
-					show_debug_message(tentativa)
+					//show_debug_message(palavra.texto)
+					//show_debug_message(tentativa)
 			        if (string_copy(palavra.texto, 1, string_length(tentativa)) == tentativa)
 			        {
-						show_debug_message("entrou parada: " + string(palavra.texto))
+						//show_debug_message("entrou parada: " + string(palavra.texto))
 						if (!completo && !palavra.bloqueada)
 				        {
 				            ds_list_add(lista_teste, id);
@@ -179,7 +179,7 @@ if (global.alvo == noone)
              with (obj_fase_controller)
 	        {
 				if(janela_melhoria == noone){
-					show_debug_message("em compra sem item")
+					//show_debug_message("em compra sem item")
 					passar_por_lista(info_compra_fase, tentativa, lista_teste)
 				}
 				else{
@@ -210,7 +210,7 @@ if (global.alvo == noone)
     if (ds_list_size(global.palavras_validas) == 1)
     {
 		
-		show_debug_message("SO UMA ATIVA")
+		//show_debug_message("SO UMA ATIVA")
 	    global.alvo = global.palavras_validas[|0];
 		
 		if(global.estado_atual_jogo == ESTADO_JOGO.MENU_FASES){
@@ -499,6 +499,15 @@ switch (global.estado_atual_jogo) {
         break;
 
     case ESTADO_JOGO.FASE:
+		if (global.alvo != noone && global.alvo.palavra.bloqueada)
+	    {
+	        global.digitado = "";
+		    global.alvo = noone;
+			ds_list_clear(global.palavras_validas);
+			stats.iniciou = false;
+		    exit;
+	    }
+	
         p = global.alvo.palavra.texto;
 		
 		//TESTAR
@@ -506,7 +515,7 @@ switch (global.estado_atual_jogo) {
 	    {
 	        scr_tocar_sfx(snd_digitacao_certa)
 				
-			show_debug_message("foi completo!")
+			//show_debug_message("foi completo!")
 			global.alvo.completo = true
 			if(variable_struct_exists(global.alvo, "tipo_interacao") && global.alvo.tipo_interacao = TIPO_INTERACAO.ITEM){
 				scr_devolver_palavra(global.alvo.palavra.texto);
@@ -514,7 +523,7 @@ switch (global.estado_atual_jogo) {
 			}else{
 				global.alvo.palavra.bloqueada = true
 			}
-			show_debug_message("alvo: " + string(global.alvo))
+			//show_debug_message("alvo: " + string(global.alvo))
 			if(variable_struct_exists(global.alvo, "sprite") && global.alvo.sprite == spr_morcego){
 				with(obj_morcego){
 					matou()
@@ -567,10 +576,10 @@ switch (global.estado_atual_jogo) {
 				        wpm_palavra
 				    );
 
-				    show_debug_message(
-				        "WPM palavra: "
-				        + string(round(wpm_palavra))
-				    );
+				    //show_debug_message(
+				    //    "WPM palavra: "
+				    //    + string(round(wpm_palavra))
+				    //);
 				}
 
 				// encerra medição
@@ -578,7 +587,7 @@ switch (global.estado_atual_jogo) {
 				
 				scr_tocar_sfx(snd_digitacao_certa)
 				
-				show_debug_message("foi completo!")
+				//show_debug_message("foi completo!")
 				global.alvo.completo = true
 				if(variable_struct_exists(global.alvo, "tipo_interacao") && global.alvo.tipo_interacao = TIPO_INTERACAO.ITEM){
 					scr_devolver_palavra(global.alvo.palavra.texto);
@@ -586,7 +595,7 @@ switch (global.estado_atual_jogo) {
 				}else{
 					global.alvo.palavra.bloqueada = true
 				}
-				show_debug_message("alvo: " + string(global.alvo))
+				//show_debug_message("alvo: " + string(global.alvo))
 				if(variable_struct_exists(global.alvo, "sprite") && global.alvo.sprite == spr_morcego){
 					with(obj_morcego){
 						matou()
@@ -601,7 +610,7 @@ switch (global.estado_atual_jogo) {
 		else
 		{
 			scr_tocar_sfx(snd_digitacao_errada)
-			show_debug_message("entrou na errada")
+			//show_debug_message("entrou na errada")
 		    if (!stats.iniciou)
 			{
 			    stats.iniciou = true;
@@ -771,7 +780,7 @@ function passar_por_lista(lista, tentativa, lista_teste){
 			if (string_copy(item.acao, 1, string_length(tentativa)) == tentativa)
 		    {
 				if(!variable_struct_exists(item, "bloqueada") || !item.bloqueada){
-					show_debug_message("achou o item: " + string(item.acao))
+					//show_debug_message("achou o item: " + string(item.acao))
 					ds_list_add(lista_teste, item.acao);
 				}
 		    }

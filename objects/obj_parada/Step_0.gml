@@ -15,8 +15,8 @@ if (ehAssento && paradaPai == noone && idMesaPai != noone) {
             
             // Adiciona este assento na lista de subParadas da mesa
             array_push(subParadas, other.id);
-			show_debug_message("Assento " + string(other.id) + " associado à mesa " + string(id));
-            show_debug_message("SubParadas da mesa " + string(id) + ": " + string(array_length(subParadas)));
+			//show_debug_message("Assento " + string(other.id) + " associado à mesa " + string(id));
+            //show_debug_message("SubParadas da mesa " + string(id) + ": " + string(array_length(subParadas)));
         }
     }
 }
@@ -107,7 +107,7 @@ if (npcAtual != noone && instance_exists(npcAtual))
 			}
 
 			if(p != noone){
-				show_debug_message("indo caixa")
+				//show_debug_message("indo caixa")
 				scr_devolver_palavra(p.palavra.original)
 				p.palavra.original = ""
 				p.palavra.texto = ""
@@ -132,7 +132,7 @@ if (npcAtual != noone && instance_exists(npcAtual))
 			}
 
 			if(p != noone){
-				show_debug_message("saindo")
+				//show_debug_message("saindo")
 				scr_devolver_palavra(p.palavra.original)
 				p.palavra.original = ""
 				p.palavra.texto = ""

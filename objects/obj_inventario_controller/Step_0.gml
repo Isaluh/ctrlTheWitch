@@ -10,7 +10,7 @@ if (keyboard_check(vk_tab))
         {
             var index = i;
 			
-			show_debug_message(index < ds_list_size(global.inventario))
+			//show_debug_message(index < ds_list_size(global.inventario))
 
             if (index < ds_list_size(global.inventario))
             {

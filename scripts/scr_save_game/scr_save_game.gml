@@ -40,11 +40,11 @@ function scr_save_game(fasesalvar, dadosFase)
         ini_write_real(sec, "npc_restantes", dadosFase.npc_restantes);
         ini_write_real(sec, "fase_completa", dadosFase.fase_completa);
 
-        show_debug_message("Save atualizado!");
+        //show_debug_message("Save atualizado!");
     }
     else
     {
-        show_debug_message("Save ignorado. Mana anterior era melhor.");
+        //show_debug_message("Save ignorado. Mana anterior era melhor.");
     }
 
     ini_close();
