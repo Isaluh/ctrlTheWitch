@@ -367,7 +367,9 @@ menu_guia_conteudo = {
             "Caps Lock:",
             "Indica o estado da tecla Caps Lock durante a digitação.",
             "Tab:",
-            "Quando o jogador quiser descartar um item do inventário, basta pressionar a tecla Tab junto com o número correspondente ao slot em que o item está armazenado."
+            "Quando o jogador quiser descartar um item do inventário, basta pressionar a tecla Tab junto com o número correspondente ao slot em que o item está armazenado.",
+			"Setas e Enter:",
+			"As teclas de seta para a direita, seta para a esquerda e Enter são utilizadas em momentos específicos do jogo, principalmente durante os minigames, mantendo suas funções convencionais de navegação e confirmação de ações."
         ]
     },
 	
