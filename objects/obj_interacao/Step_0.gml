@@ -148,27 +148,64 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 		        // =========================
 
 		        else if (!seguindo)
-		        {
-		            path_end();
+				{
+					path_end();
 
-		            mp_grid_clear_all(obj_path_controller.grid);
-		            mp_grid_add_instances(obj_path_controller.grid, obj_colisao, false);
+					var grid = obj_path_controller.grid;
 
-		            mp_grid_path(
-		                obj_path_controller.grid,
-		                caminho,
-		                x,
-		                y,
-		                alvo_x,
-		                alvo_y,
-		                true
-		            );
+					mp_grid_clear_all(grid);
+					mp_grid_add_instances(grid, obj_colisao, false);
 
-		            path_start(caminho, velocidade, path_action_stop, false);
+					// Posição inicial na grid
+					var sx = x div 16;
+					var sy = y div 16;
 
-		            seguindo = true;
-		        }
-		    }
+					// Posição final na grid
+					var ex = alvo_x div 16;
+					var ey = alvo_y div 16;
+
+					// Libera região próxima ao NPC
+					for (var xx = -2; xx <= 2; xx++)
+					{
+						for (var yy = -2; yy <= 2; yy++)
+						{
+						    mp_grid_clear_cell(grid, sx + xx, sy + yy);
+						}
+					}
+
+					// Libera região próxima ao destino
+					for (var xx = -2; xx <= 2; xx++)
+					{
+						for (var yy = -2; yy <= 2; yy++)
+						{
+						    mp_grid_clear_cell(grid, ex + xx, ey + yy);
+						}
+					}
+
+					var encontrou = mp_grid_path(
+						grid,
+						caminho,
+						x,
+						y,
+						alvo_x,
+						alvo_y,
+						true
+					);
+
+					if (encontrou)
+					{
+						path_start(caminho, velocidade, path_action_stop, true);
+						seguindo = true;
+					}
+					else
+					{
+						seguindo = false;
+						speed = 0;
+
+						show_debug_message("FALHA AO ENCONTRAR CAMINHO PARA O CAIXA!");
+					}
+				}
+			}
 		}
 		break;
 
