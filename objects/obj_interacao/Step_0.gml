@@ -201,8 +201,6 @@ if(tipo_interacao == TIPO_INTERACAO.NPC && global.estado_atual_jogo == ESTADO_JO
 					{
 						seguindo = false;
 						speed = 0;
-
-						show_debug_message("FALHA AO ENCONTRAR CAMINHO PARA O CAIXA!");
 					}
 				}
 			}
